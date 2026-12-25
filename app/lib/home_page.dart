@@ -132,7 +132,7 @@ class HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     final d = data;
-    return ColoredBox(
+    return Material(
       color: C.bg,
       child: SafeArea(
         child: Column(
