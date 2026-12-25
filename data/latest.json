@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T17:39:36+08:00",
+ "generatedAt": "2026-12-25T17:52:14+08:00",
  "marketDate": "2026-12-24",
  "indices": [
   {
@@ -83,9 +83,9 @@
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 50134.92,
-   "chg": 1556.12,
-   "chgPct": 3.2,
+   "value": 50314.62,
+   "chg": 1735.82,
+   "chgPct": 3.57,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -191,9 +191,9 @@
    "chgPct": 0.72,
    "heat": 80.0,
    "heatPrev": 0.0,
-   "tradeIndex": 86.0,
+   "tradeIndex": 87.0,
    "searchIndex": 66.0,
-   "newsIndex": 87.0,
+   "newsIndex": 88.0,
    "newsTitle": "英伟达、SpaceX加入“前沿模型论坛”，特朗普政府推动AI巨头建立事故上报机制"
   },
   {
@@ -228,7 +228,7 @@
    "name": "闪迪",
    "price": 87.46,
    "chgPct": 0.17,
-   "heat": 26.0,
+   "heat": 27.0,
    "heatPrev": 2.0,
    "tradeIndex": 29.0,
    "searchIndex": 24.0,
@@ -236,7 +236,7 @@
    "newsTitle": null
   }
  ],
- "hotAt": "2026-12-25T17:39:36+08:00",
+ "hotAt": "2026-12-25T17:52:14+08:00",
  "watchlist": [
   {
    "code": "AAPL",
@@ -507,6 +507,12 @@
    "source": "CNBC Markets"
   },
   {
+   "title": "降本增效出实招！上期所及上期能源、郑商所、大商所、中金所，同日发布通知",
+   "url": "https://finance.sina.com.cn/money/future/2026-12-25/doc-inkfivmi7118739.shtml",
+   "ts": 1798191908,
+   "source": "新浪财经"
+  },
+  {
    "title": "和而泰三季度净利润骤降9成、经营现金流净额转负 实控人刘建伟业绩变脸前“精准”套现5.31亿元？",
    "url": "https://finance.sina.com.cn/stock/observe/2026-12-25/doc-inkfivmf6527794.shtml",
    "ts": 1798191237,
@@ -561,6 +567,12 @@
    "source": "新浪财经"
   },
   {
+   "title": "上棉棉花日报（12.25）：商业库存高企叠加需求疲弱，短期承压偏弱运行",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-25/doc-inkfivmf6518245.shtml",
+   "ts": 1798189609,
+   "source": "新浪财经"
+  },
+  {
    "title": "人气软件股突然爆发，尾盘30分钟猛拉涨停",
    "url": "https://finance.sina.com.cn/stock/s/2026-12-25/doc-inkfivky7076677.shtml",
    "ts": 1798189483,
@@ -576,18 +588,6 @@
    "title": "日本未来五年承担的驻日美军费用将增加五成",
    "url": "https://finance.sina.com.cn/world/2026-12-25/doc-inkfivky7062242.shtml",
    "ts": 1798189047,
-   "source": "新浪财经"
-  },
-  {
-   "title": "比特币盘中一度突破5万美元，抗量子研究进展提振圣诞反弹",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfivmi7084171.shtml",
-   "ts": 1798189038,
-   "source": "新浪财经"
-  },
-  {
-   "title": "SpaceX百万颗AI卫星获批后遭环保组织申诉阻击",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfivks0877951.shtml",
-   "ts": 1798188665,
    "source": "新浪财经"
   }
  ],
