@@ -26,6 +26,7 @@ class HomePageState extends State<HomePage> {
   bool edBusy = false;
   bool edIsSample = false;
   String? edError;
+  final Set<String> _expanded = {};
   List<String>? wlOverride;
   Map<String, dynamic> extras = {};
   String? wlMsg;
@@ -210,6 +211,90 @@ class HomePageState extends State<HomePage> {
     await Store.setCachedEditorial(dateKey, jsonEncode(res.data));
   }
 
+  void _toggle(String key) {
+    setState(() {
+      if (_expanded.contains(key)) {
+        _expanded.remove(key);
+      } else {
+        _expanded.add(key);
+      }
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _keys[key]?.currentContext;
+      if (ctx != null && _expanded.contains(key)) {
+        Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 250), curve: Curves.easeInOut, alignment: 0.02);
+      }
+    });
+  }
+
+  /// 收起时标题栏下面那一行关键数字摘要
+  String _summaryFor(String key) {
+    final d = data;
+    if (d == null) return '';
+    try {
+      switch (key) {
+        case 'm1':
+          final idx = (d['indices'] as List? ?? []).cast<Map>();
+          Map? find(String id) {
+            for (final i in idx) {
+              if (i['id'] == id) return i;
+            }
+            return null;
+          }
+
+          final sp = find('INX');
+          final nq = find('IXIC');
+          final vix = d['vix'] as Map?;
+          final parts = <String>[];
+          if (sp != null) parts.add('标普 ${fmtPct(sp['chgPct'] as num?)}');
+          if (nq != null) parts.add('纳指 ${fmtPct(nq['chgPct'] as num?)}');
+          if (vix?['value'] != null) parts.add('VIX ${(vix!['value'] as num).toStringAsFixed(2)}');
+          return parts.join(' · ');
+        case 'm2':
+          final ev = ed?['events'] as List?;
+          if (ev == null || ev.isEmpty) return '点评待生成';
+          return '${ev.length} 件大事';
+        case 'm3':
+          final sectors = (d['sectors'] as List? ?? []).cast<Map>();
+          final hot = (d['hot'] as List? ?? []).cast<Map>();
+          final parts = <String>[];
+          if (sectors.isNotEmpty) parts.add('领涨 ${sectors.first['name']} ${fmtPct(sectors.first['chgPct'] as num?)}');
+          if (hot.isNotEmpty) parts.add('热度 #1 ${hot.first['code']}');
+          return parts.join(' · ');
+        case 'm4':
+          final wl = effectiveWatchlist;
+          if (wl.isEmpty) return '空';
+          final first = wl.first;
+          return '${wl.length} 只 · ${first['code']} ${fmtPct(first['chgPct'] as num?)}';
+        case 'm5':
+          final cal = (d['calendar'] as List? ?? []).cast<Map>();
+          if (cal.isEmpty) return '暂无日程';
+          final today = DateTime.now();
+          Map? next;
+          for (final c in cal) {
+            final dt = DateTime.tryParse(c['date'].toString());
+            if (dt != null && !dt.isBefore(DateTime(today.year, today.month, today.day))) {
+              next = c;
+              break;
+            }
+          }
+          final c = next ?? cal.first;
+          return '${c['md']} ${c['weekday']} ${c['title']}';
+        case 'm6':
+          final m = (d['metrics'] as Map?) ?? {};
+          final parts = <String>[];
+          final t10 = m['us10y'] as Map?;
+          if (t10 != null) parts.add('10Y ${(t10['value'] as num).toStringAsFixed(2)}%');
+          final g = m['gold'] as Map?;
+          if (g?['value'] != null) parts.add('金 \$${fmtNum(g!['value'] as num?, d: 0)}');
+          final b = m['btc'] as Map?;
+          if (b?['value'] != null) parts.add('币 \$${fmtNum(b!['value'] as num?, d: 0)}');
+          return parts.join(' · ');
+      }
+    } catch (_) {}
+    return '';
+  }
+
   void _jumpTo(String key) {
     final ctx = _keys[key]?.currentContext;
     if (ctx != null) {
@@ -250,6 +335,9 @@ class HomePageState extends State<HomePage> {
                         children: [
                           _ModuleCard(
                             key: _keys['m1'],
+                            expanded: _expanded.contains('m1'),
+                            onToggle: () => _toggle('m1'),
+                            summary: _summaryFor('m1'),
                             num: '01',
                             en: 'Market Pulse',
                             title: '昨夜市场怎么样？',
@@ -257,6 +345,9 @@ class HomePageState extends State<HomePage> {
                           ),
                           _ModuleCard(
                             key: _keys['m2'],
+                            expanded: _expanded.contains('m2'),
+                            onToggle: () => _toggle('m2'),
+                            summary: _summaryFor('m2'),
                             num: '02',
                             en: 'What Moved the Market',
                             title: '发生了什么大事？',
@@ -264,6 +355,9 @@ class HomePageState extends State<HomePage> {
                           ),
                           _ModuleCard(
                             key: _keys['m3'],
+                            expanded: _expanded.contains('m3'),
+                            onToggle: () => _toggle('m3'),
+                            summary: _summaryFor('m3'),
                             num: '03',
                             en: 'Market Theme',
                             title: '大家在交易和关注什么？',
@@ -271,6 +365,9 @@ class HomePageState extends State<HomePage> {
                           ),
                           _ModuleCard(
                             key: _keys['m4'],
+                            expanded: _expanded.contains('m4'),
+                            onToggle: () => _toggle('m4'),
+                            summary: _summaryFor('m4'),
                             num: '04',
                             en: 'Watchlist',
                             title: '我的自选股怎么样了？',
@@ -287,6 +384,9 @@ class HomePageState extends State<HomePage> {
                           ),
                           _ModuleCard(
                             key: _keys['m5'],
+                            expanded: _expanded.contains('m5'),
+                            onToggle: () => _toggle('m5'),
+                            summary: _summaryFor('m5'),
                             num: '05',
                             en: 'Coming Up',
                             title: '接下来要注意什么？',
@@ -294,6 +394,9 @@ class HomePageState extends State<HomePage> {
                           ),
                           _ModuleCard(
                             key: _keys['m6'],
+                            expanded: _expanded.contains('m6'),
+                            onToggle: () => _toggle('m6'),
+                            summary: _summaryFor('m6'),
                             num: '06',
                             en: 'Dashboard',
                             title: '核心指标仪表盘',
@@ -447,11 +550,18 @@ class _ModuleCard extends StatelessWidget {
   final String num;
   final String en;
   final String title;
+  final String? summary;
+  final bool expanded;
+  final VoidCallback onToggle;
   final Widget child;
-  const _ModuleCard({super.key, required this.num, required this.en, required this.title, required this.child});
+  const _ModuleCard({
+    super.key, required this.num, required this.en, required this.title, required this.child,
+    required this.expanded, required this.onToggle, this.summary,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final showSummary = !expanded && (summary ?? '').isNotEmpty;
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
@@ -464,32 +574,62 @@ class _ModuleCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
-            decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: C.border))),
-            child: Row(
-              children: [
-                Container(
-                  width: 42,
-                  height: 42,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(color: C.ink, shape: BoxShape.circle),
-                  child: Text(num, style: serif(18, w: FontWeight.w900, color: Colors.white)),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(en.toUpperCase(), style: sans(10, w: FontWeight.w600, color: C.inkLight, ls: 1.4)),
-                      Text(title, style: serif(19, w: FontWeight.w700, h: 1.3)),
-                    ],
+          InkWell(
+            onTap: onToggle,
+            child: Container(
+              padding: EdgeInsets.fromLTRB(18, expanded ? 18 : 14, 12, expanded ? 14 : 14),
+              decoration: BoxDecoration(
+                border: expanded ? const Border(bottom: BorderSide(color: C.border)) : null,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 42,
+                    height: 42,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(color: C.ink, shape: BoxShape.circle),
+                    child: Text(num, style: serif(18, w: FontWeight.w900, color: Colors.white)),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(en.toUpperCase(), style: sans(10, w: FontWeight.w600, color: C.inkLight, ls: 1.4)),
+                        Text(title, style: serif(19, w: FontWeight.w700, h: 1.3)),
+                        if (showSummary) ...[
+                          const SizedBox(height: 4),
+                          Text(summary!, style: mono(11.5, w: FontWeight.w500, color: C.inkSec, h: 1.5)),
+                        ],
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: AnimatedRotation(
+                      turns: expanded ? 0.5 : 0,
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeInOut,
+                      child: const Icon(Icons.keyboard_arrow_down, size: 22, color: C.inkLight),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-          Padding(padding: const EdgeInsets.fromLTRB(18, 18, 18, 20), child: child),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeInOut,
+            alignment: Alignment.topCenter,
+            child: expanded
+                ? Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
+                    child: child,
+                  )
+                : const SizedBox(width: double.infinity, height: 0),
+          ),
         ],
       ),
     );
