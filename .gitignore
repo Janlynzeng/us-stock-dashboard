@@ -1,0 +1,17 @@
+# Flutter / Dart
+app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/android/.gradle/
+app/android/local.properties
+app/android/app/release/
+*.iml
+.idea/
+
+# macOS
+.DS_Store
+
+# python
+__pycache__/
+*.pyc

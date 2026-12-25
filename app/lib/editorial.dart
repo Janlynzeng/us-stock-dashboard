@@ -1,0 +1,204 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'store.dart';
+
+class EditorialResult {
+  final Map<String, dynamic>? data;
+  final List<String> numberIssues;
+  final String? error;
+  EditorialResult(this.data, this.numberIssues, this.error);
+}
+
+const String _systemPrompt = '''你是「美股新手看板」的编辑。每天美东收盘后，你要把当天美股的变化翻译成完全不懂金融的人也能看懂的投资线索。
+
+硬性规则：
+1. 只能使用【快照】里出现的数字。快照里没有的数字（点位、涨跌、百分比、日期、指标值）一律不许写。不确定就换一种说法，不带数字。
+2. 不推荐买卖、不给目标价、不预测点位。
+3. 每一段解释都按同一个套路：先说结论 → 再说机制（为什么）→ 最后说「看什么 / 验证什么」。
+4. 短句、白话。专业名词第一次出现时，用一句人话解释（例：「贴现率，也就是把未来钱折回今天的尺子」）。
+5. 只输出一个 JSON 对象，不要 markdown 代码块、不要注释、不要多余文字。''';
+
+String _schema() => '''{
+ "pulse": {"one": "一句话总结今天（≤150字）", "source": "来源标签，如：新华社、东方财富"},
+ "indexNotes": {"INX": "标普一句话点评（≤80字）", "IXIC": "纳指点评", "DJI": "道指点评"},
+ "vixNote": "VIX 解读（≤110字，含读法/阈值）",
+ "fngNote": "加密恐惧贪婪解读（≤110字）",
+ "sentimentSummary": "两个情绪指标合起来说明什么（≤110字）",
+ "events": [ {"title": "事件标题（≤22字）", "what": "发生了什么（≤140字）", "soWhat": "所以呢（≤180字）", "source": "来源"},
+             {"title": "", "what": "", "soWhat": "", "source": ""},
+             {"title": "", "what": "", "soWhat": "", "source": ""} ],
+ "theme": {"main": "主线（≤160字，用快照里的板块涨跌与热度榜变化说话）", "source": "来源"},
+ "hotWhy": [ {"code": "对应快照热度榜的代码", "why": "为什么热（≤55字）"} ],
+ "tips": ["提醒一（≤75字）", "提醒二（≤75字）"],
+ "stocks": {"代码": {"latest": "最新动态（≤110字）", "fundamental": "生意与关键变量（≤130字）", "peNote": "估值贵不贵（≤65字）", "verdict": "结论先行：位置+对什么敏感+往后看什么（≤170字）"}},
+ "calendarImpacts": ["与快照 calendar 同顺序的「所以呢」（≤140字）"],
+ "metrics": {"us10y": "10年期解读（≤110字）", "us2y": "2年期解读", "dxy": "美元指数解读", "corePce": "核心PCE解读",
+             "fedFunds": "联邦基金利率解读", "spread": "2Y-10Y利差解读", "wti": "WTI解读", "gold": "黄金解读", "btc": "比特币解读",
+             "sum1": "第一组三句话（≤120字）", "sum2": "第二组三句话（≤120字）", "sum3": "第三组三句话（≤120字）",
+             "chain": "记一条链就够了（≤120字）"}
+}''';
+
+Map<String, dynamic> buildSnapshot(Map<String, dynamic> d) {
+  final m = (d['metrics'] as Map?)?.cast<String, dynamic>() ?? {};
+  return {
+    'marketDate': d['marketDate'],
+    'indices': (d['indices'] as List? ?? []).map((e) => {
+          'id': e['id'], 'name': e['name'], 'value': e['value'], 'chg': e['chg'], 'chgPct': e['chgPct'],
+        }).toList(),
+    'vix': {'value': d['vix']?['value'], 'chgPct': d['vix']?['chgPct']},
+    'cryptoFng': d['cryptoFng'] == null ? null : {'value': d['cryptoFng']['value'], 'label': d['cryptoFng']['label'], 'prev': d['cryptoFng']['prev']},
+    'metrics': {
+      'us10y': m['us10y'] == null ? null : {'value': m['us10y']['value'], 'chgPp': m['us10y']['chgPp']},
+      'us2y': m['us2y'] == null ? null : {'value': m['us2y']['value'], 'chgPp': m['us2y']['chgPp']},
+      'spread': m['spread'] == null ? null : m['spread']['value'],
+      'dxy': m['dxy']?['value'], 'wti': m['wti']?['value'], 'wtiChgPct': m['wti']?['chgPct'],
+      'gold': m['gold']?['value'], 'goldChgPct': m['gold']?['chgPct'],
+      'btc': m['btc']?['value'], 'btcChgPct': m['btc']?['chgPct'],
+      'fedFunds': m['fedFunds'], 'corePce': m['corePce'],
+    },
+    'sectors': d['sectors'],
+    'hot': (d['hot'] as List? ?? []).map((e) => {'rank': e['rank'], 'code': e['code'], 'name': e['name'], 'price': e['price'], 'chgPct': e['chgPct'], 'heat': e['heat']}).toList(),
+    'watchlist': (d['watchlist'] as List? ?? []).map((e) => {
+          'code': e['code'], 'name': e['name'], 'price': e['price'], 'chgPct': e['chgPct'], 'hi52': e['hi52'], 'lo52': e['lo52'],
+          'pos52': e['pos52'], 'pe': e['pe'], 'ma5': e['ma5'], 'ma20': e['ma20'], 'ma60': e['ma60'],
+          'vol': e['vol'], 'volAvg5': e['volAvg5'],
+        }).toList(),
+    'calendar': (d['calendar'] as List? ?? []).map((e) => {'date': e['date'], 'title': e['title'], 'desc': e['desc']}).toList(),
+  };
+}
+
+List<Map<String, String>> buildMessages(Map<String, dynamic> data) {
+  final snap = jsonEncode(buildSnapshot(data));
+  final news = (data['news'] as List? ?? []).take(24).map((e) => '- [${e['source']}] ${e['title']}').join('\n');
+  final user = '''【快照】（唯一允许使用的数字来源）
+$snap
+
+【今日新闻标题】（用来判断"发生了什么"，标题里没有的事不要编）
+$news
+
+请按下面的 JSON 结构输出今天的内容（键名必须一致；stocks 的键必须是快照 watchlist 里每一只股票的代码；hotWhy 的 code 必须是热度榜里的代码；calendarImpacts 顺序与 calendar 一致）：
+${_schema()}''';
+  return [
+    {'role': 'system', 'content': _systemPrompt},
+    {'role': 'user', 'content': user},
+  ];
+}
+
+/// 从返回文本里抠出 JSON 对象
+Map<String, dynamic>? extractJson(String text) {
+  var t = text.trim();
+  final fence = RegExp(r'```(?:json)?\s*([\s\S]*?)```').firstMatch(t);
+  if (fence != null) t = fence.group(1)!.trim();
+  final start = t.indexOf('{');
+  final end = t.lastIndexOf('}');
+  if (start < 0 || end <= start) return null;
+  try {
+    final j = jsonDecode(t.substring(start, end + 1));
+    if (j is Map<String, dynamic>) return j;
+  } catch (_) {}
+  return null;
+}
+
+Set<String> _collectNumbers(dynamic v, Set<String> out) {
+  if (v is num) {
+    out.add(_norm(v.toString()));
+    out.add(_norm(v.toStringAsFixed(2)));
+    out.add(_norm(v.toStringAsFixed(1)));
+    out.add(_norm(v.toStringAsFixed(0)));
+  } else if (v is String) {
+    for (final m in RegExp(r'-?\d[\d,]*(?:\.\d+)?').allMatches(v)) {
+      out.add(_norm(m.group(0)!));
+    }
+  } else if (v is List) {
+    for (final e in v) {
+      _collectNumbers(e, out);
+    }
+  } else if (v is Map) {
+    for (final e in v.values) {
+      _collectNumbers(e, out);
+    }
+  }
+  return out;
+}
+
+String _norm(String s) {
+  var t = s.replaceAll(',', '').replaceAll('+', '').replaceAll('%', '');
+  if (t.startsWith('-')) t = t.substring(1);
+  if (t.contains('.')) {
+    t = t.replaceFirst(RegExp(r'0+$'), '');
+    t = t.replaceFirst(RegExp(r'\.$'), '');
+  }
+  return t;
+}
+
+/// 文字里出现的「大数字」（带小数或 ≥100）必须能在快照里找到
+List<String> checkNumbers(Map<String, dynamic> editorial, Map<String, dynamic> data) {
+  final allowed = <String>{};
+  _collectNumbers(buildSnapshot(data), allowed);
+  // 允许常见小整数 & 年份/日期/字数
+  for (var i = 0; i <= 40; i++) {
+    allowed.add('$i');
+  }
+  for (var y = 2020; y <= 2032; y++) {
+    allowed.add('$y');
+  }
+  final issues = <String>{};
+  void scan(dynamic v) {
+    if (v is String) {
+      for (final m in RegExp(r'\d[\d,]*(?:\.\d+)?').allMatches(v)) {
+        final raw = _norm(m.group(0)!);
+        final isBig = raw.contains('.') || (double.tryParse(raw) ?? 0) >= 100;
+        if (isBig && !allowed.contains(raw)) {
+          issues.add(m.group(0)!);
+        }
+      }
+    } else if (v is List) {
+      for (final e in v) {
+        scan(e);
+      }
+    } else if (v is Map) {
+      for (final e in v.values) {
+        scan(e);
+      }
+    }
+  }
+
+  scan(editorial);
+  return issues.toList();
+}
+
+Future<EditorialResult> generateEditorial(Map<String, dynamic> data, AppSettings s, {String extra = ''}) async {
+  if (s.apiKey.trim().isEmpty) {
+    return EditorialResult(null, [], '还没有填 API Key');
+  }
+  final base = s.baseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+  final uri = Uri.parse('$base/chat/completions');
+  try {
+    final messages = buildMessages(data);
+    if (extra.isNotEmpty) {
+      messages.last['content'] = (messages.last['content'] ?? '') + '\n\n【额外要求】' + extra;
+    }
+    final r = await http
+        .post(
+          uri,
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ${s.apiKey.trim()}',
+          },
+          body: jsonEncode({'model': s.model.trim(), 'messages': messages, 'temperature': 0.4, 'stream': false}),
+        )
+        .timeout(const Duration(seconds: 180));
+    if (r.statusCode != 200) {
+      return EditorialResult(null, [], '接口返回 ${r.statusCode}：${utf8.decode(r.bodyBytes).substring(0, utf8.decode(r.bodyBytes).length.clamp(0, 160))}');
+    }
+    final j = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
+    final content = (((j['choices'] as List).first as Map)['message'] as Map)['content'] as String?;
+    if (content == null) return EditorialResult(null, [], '接口没有返回内容');
+    final ed = extractJson(content);
+    if (ed == null) return EditorialResult(null, [], '模型输出不是合法 JSON');
+    final issues = checkNumbers(ed, data);
+    return EditorialResult(ed, issues, null);
+  } catch (e) {
+    return EditorialResult(null, [], '请求失败：$e');
+  }
+}

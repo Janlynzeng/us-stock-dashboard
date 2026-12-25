@@ -1,0 +1,1351 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
+
+import 'editorial.dart';
+import 'store.dart';
+import 'theme.dart';
+
+class HomePage extends StatefulWidget {
+  final VoidCallback onOpenSettings;
+  const HomePage({super.key, required this.onOpenSettings});
+
+  @override
+  State<HomePage> createState() => HomePageState();
+}
+
+class HomePageState extends State<HomePage> {
+  Map<String, dynamic>? data;
+  Map<String, dynamic>? ed;
+  List<String> numberIssues = [];
+  AppSettings? settings;
+  bool loading = true;
+  bool offline = false;
+  bool edBusy = false;
+  bool edIsSample = false;
+  String? edError;
+
+  final ScrollController _scroll = ScrollController();
+  final Map<String, GlobalKey> _keys = {
+    for (final k in ['m1', 'm2', 'm3', 'm4', 'm5', 'm6']) k: GlobalKey(),
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    settings = await Store.load();
+    final fb = await loadFallbackData();
+    if (mounted) {
+      setState(() {
+        data = fb;
+        loading = false;
+      });
+    }
+    await refreshRemote();
+    await loadEditorial();
+  }
+
+  Future<void> refreshRemote() async {
+    final s = settings;
+    if (s == null) return;
+    final r = await fetchRemoteData(s.dataUrl);
+    if (!mounted) return;
+    setState(() {
+      if (r != null) {
+        data = r;
+        offline = false;
+      } else {
+        offline = true;
+      }
+    });
+  }
+
+  String get dateKey => (data?['marketDate'] ?? 'unknown').toString();
+
+  Future<void> loadEditorial() async {
+    final cached = await Store.cachedEditorial(dateKey);
+    if (cached != null) {
+      try {
+        final j = jsonDecodeOrNull(cached);
+        if (j != null) {
+          if (mounted) setState(() => ed = j);
+          return;
+        }
+      } catch (_) {}
+    }
+    if ((settings?.apiKey ?? '').trim().isNotEmpty) {
+      await generate();
+      return;
+    }
+    // 没填 Key 也先给一份内置样例（同一份快照生成的），只是标明是样例
+    try {
+      final s = await rootBundle.loadString('assets/sample_editorial.json');
+      final j = jsonDecodeOrNull(s);
+      if (j != null && mounted) {
+        setState(() {
+          ed = j;
+          edIsSample = true;
+        });
+      }
+    } catch (_) {}
+  }
+
+  Future<void> generate({String extra = ''}) async {
+    final s = settings;
+    final d = data;
+    if (s == null || d == null || edBusy) return;
+    if (s.apiKey.trim().isEmpty) {
+      setState(() => edError = '还没有填 API Key（右上角 ⚙ 设置里填）');
+      return;
+    }
+    setState(() {
+      edBusy = true;
+      edError = null;
+    });
+    final res = await generateEditorial(d, s, extra: extra);
+    if (!mounted) return;
+    setState(() => edBusy = false);
+    if (res.data == null) {
+      setState(() => edError = res.error);
+      return;
+    }
+    setState(() {
+      ed = res.data;
+      edIsSample = false;
+      numberIssues = res.numberIssues;
+    });
+    await Store.setCachedEditorial(dateKey, jsonEncode(res.data));
+  }
+
+  void _jumpTo(String key) {
+    final ctx = _keys[key]?.currentContext;
+    if (ctx != null) {
+      Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 400), curve: Curves.easeInOut, alignment: 0.02);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final d = data;
+    return ColoredBox(
+      color: C.bg,
+      child: SafeArea(
+        child: Column(
+          children: [
+            _Header(
+              data: d,
+              offline: offline,
+              edBusy: edBusy,
+              onSettings: widget.onOpenSettings,
+              onRefresh: () async {
+                await refreshRemote();
+              },
+              onGenerate: () => generate(),
+            ),
+            _NavBar(onTap: _jumpTo),
+            Expanded(
+              child: loading || d == null
+                  ? const Center(child: CircularProgressIndicator(color: C.accent))
+                  : RefreshIndicator(
+                      color: C.accent,
+                      onRefresh: () async {
+                        await refreshRemote();
+                      },
+                      child: ListView(
+                        controller: _scroll,
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+                        children: [
+                          _ModuleCard(
+                            key: _keys['m1'],
+                            num: '01',
+                            en: 'Market Pulse',
+                            title: '昨夜市场怎么样？',
+                            child: _Module1(data: d, ed: ed),
+                          ),
+                          _ModuleCard(
+                            key: _keys['m2'],
+                            num: '02',
+                            en: 'What Moved the Market',
+                            title: '发生了什么大事？',
+                            child: _Module2(ed: ed, onGenerate: () => generate(), edBusy: edBusy),
+                          ),
+                          _ModuleCard(
+                            key: _keys['m3'],
+                            num: '03',
+                            en: 'Market Theme',
+                            title: '大家在交易和关注什么？',
+                            child: _Module3(data: d, ed: ed),
+                          ),
+                          _ModuleCard(
+                            key: _keys['m4'],
+                            num: '04',
+                            en: 'Watchlist',
+                            title: '我的自选股怎么样了？',
+                            child: _Module4(data: d, ed: ed),
+                          ),
+                          _ModuleCard(
+                            key: _keys['m5'],
+                            num: '05',
+                            en: 'Coming Up',
+                            title: '接下来要注意什么？',
+                            child: _Module5(data: d, ed: ed),
+                          ),
+                          _ModuleCard(
+                            key: _keys['m6'],
+                            num: '06',
+                            en: 'Dashboard',
+                            title: '核心指标仪表盘',
+                            child: _Module6(data: d, ed: ed),
+                          ),
+                          if (numberIssues.isNotEmpty) _IssueBanner(issues: numberIssues),
+                          _EditorialStatus(edError: edError, edBusy: edBusy, isSample: edIsSample),
+                          _Footer(data: d),
+                        ],
+                      ),
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Map<String, dynamic>? jsonDecodeOrNull(String s) {
+  try {
+    final d = jsonDecode(s);
+    return d is Map<String, dynamic> ? d : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+// ---------- 头部 ----------
+class _Header extends StatelessWidget {
+  final Map<String, dynamic>? data;
+  final bool offline;
+  final bool edBusy;
+  final VoidCallback onSettings;
+  final Future<void> Function() onRefresh;
+  final VoidCallback onGenerate;
+  const _Header({required this.data, required this.offline, required this.edBusy, required this.onSettings, required this.onRefresh, required this.onGenerate});
+
+  @override
+  Widget build(BuildContext context) {
+    final md = data?['marketDate'] as String?;
+    String mdLabel = '最近交易日';
+    if (md != null) {
+      final dt = DateTime.tryParse(md);
+      if (dt != null) {
+        const wd = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+        mdLabel = '最近交易日：${dt.year}年${dt.month}月${dt.day}日（${wd[dt.weekday - 1]}）';
+      }
+    }
+    return Container(
+      decoration: const BoxDecoration(
+        color: C.bg,
+        border: Border(bottom: BorderSide(color: C.borderDark)),
+      ),
+      padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(8)),
+            child: Text('M', style: serif(18, w: FontWeight.w900, color: Colors.white)),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('美股新手看板', style: serif(23, w: FontWeight.w900, h: 1.1, ls: -0.3)),
+                Text('US MARKET DAILY BRIEFING', style: sans(10, w: FontWeight.w500, color: C.inkLight, ls: 1.4)),
+                const SizedBox(height: 4),
+                Text('把美股的变化，翻译成小白也能看懂的投资线索', style: sans(12.5, color: C.inkSec)),
+                const SizedBox(height: 6),
+                Text(mdLabel, style: sans(13, w: FontWeight.w600, color: C.ink)),
+                Text(
+                  '价格数据基于美东时间最近一个交易日收盘 · 本页 ${data?['generatedAt'] != null ? (data!['generatedAt'] as String).substring(0, 10) : '—'} 更新${offline ? ' · 当前离线（用缓存）' : ''}',
+                  style: sans(11.5, color: C.inkSec, h: 1.5),
+                ),
+                Row(
+                  children: [
+                    Container(width: 7, height: 7, decoration: const BoxDecoration(color: C.down, shape: BoxShape.circle)),
+                    const SizedBox(width: 5),
+                    Text('每次打开自动刷新最新数据', style: sans(11, w: FontWeight.w500, color: C.down)),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: '设置',
+            onPressed: onSettings,
+            icon: const Icon(Icons.settings_outlined, color: C.inkSec, size: 22),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NavBar extends StatelessWidget {
+  final void Function(String key) onTap;
+  const _NavBar({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    const items = [
+      ['m1', '01', '昨晚市场'],
+      ['m2', '02', '发生什么大事'],
+      ['m3', '03', '大家在交易什么'],
+      ['m4', '04', '我的自选股'],
+      ['m5', '05', '接下来注意什么'],
+      ['m6', '06', '核心指标'],
+    ];
+    return Container(
+      height: 46,
+      color: C.bg,
+      child: ListView.separated(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        scrollDirection: Axis.horizontal,
+        itemCount: items.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        itemBuilder: (ctx, i) {
+          return GestureDetector(
+            onTap: () => onTap(items[i][0]),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: C.card,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: C.border),
+              ),
+              child: Row(
+                children: [
+                  Text(items[i][1], style: mono(10.5, w: FontWeight.w500, color: C.inkLight)),
+                  const SizedBox(width: 5),
+                  Text(items[i][2], style: sans(12.5, w: FontWeight.w500, color: C.inkSec)),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _ModuleCard extends StatelessWidget {
+  final String num;
+  final String en;
+  final String title;
+  final Widget child;
+  const _ModuleCard({super.key, required this.num, required this.en, required this.title, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 20),
+      decoration: BoxDecoration(
+        color: C.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: C.border),
+        boxShadow: const [BoxShadow(color: Color(0x0F1A1A2E), blurRadius: 12, offset: Offset(0, 2))],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
+            decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: C.border))),
+            child: Row(
+              children: [
+                Container(
+                  width: 42,
+                  height: 42,
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(color: C.ink, shape: BoxShape.circle),
+                  child: Text(num, style: serif(18, w: FontWeight.w900, color: Colors.white)),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(en.toUpperCase(), style: sans(10, w: FontWeight.w600, color: C.inkLight, ls: 1.4)),
+                      Text(title, style: serif(19, w: FontWeight.w700, h: 1.3)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(padding: const EdgeInsets.fromLTRB(18, 18, 18, 20), child: child),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------- 通用小组件 ----------
+Widget _dimSpan(String text) => Text(text, style: sans(12, color: C.inkLight));
+
+class _DarkCard extends StatelessWidget {
+  final String label;
+  final Widget child;
+  final Color? color;
+  const _DarkCard({required this.label, required this.child, this.color});
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+      decoration: BoxDecoration(color: color ?? C.ink, borderRadius: BorderRadius.circular(8)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label.toUpperCase(), style: sans(11, w: FontWeight.w600, color: Colors.white54, ls: 1.2)),
+          const SizedBox(height: 8),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+class _SubTitle extends StatelessWidget {
+  final String text;
+  const _SubTitle(this.text);
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 10, top: 4),
+        child: Text(text.toUpperCase(), style: sans(12, w: FontWeight.w600, color: C.inkLight, ls: 1.0)),
+      );
+}
+
+class _GenerateHint extends StatelessWidget {
+  final VoidCallback? onTap;
+  final String text;
+  const _GenerateHint({this.onTap, this.text = '设置 API Key 生成点评'});
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: C.bgSec,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: C.border),
+        ),
+        child: Text(text, style: sans(12, w: FontWeight.w500, color: C.accent)),
+      ),
+    );
+  }
+}
+
+// ---------- 模块 1 ----------
+class _Module1 extends StatelessWidget {
+  final Map<String, dynamic> data;
+  final Map<String, dynamic>? ed;
+  const _Module1({required this.data, required this.ed});
+
+  @override
+  Widget build(BuildContext context) {
+    final indices = (data['indices'] as List? ?? []).cast<Map<String, dynamic>>();
+    final pulse = ed?['pulse'] as Map?;
+    final notes = (ed?['indexNotes'] as Map?) ?? {};
+    final vix = data['vix'] as Map? ?? {};
+    final fng = data['cryptoFng'] as Map?;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _DarkCard(
+          label: '一句话',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                pulse?['one']?.toString() ?? '还没有今日点评 —— 填好 API Key 后点右上角 ⚙ →「重新生成今日点评」，AI 会把今天的行情翻译成小白能看懂的人话。',
+                style: sans(15.5, color: Colors.white, h: 1.7),
+              ),
+              if (pulse?['source'] != null) ...[
+                const SizedBox(height: 6),
+                Text('（来源：${pulse!['source']}）', style: sans(12, color: Colors.white60)),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 18),
+        const _SubTitle('三大指数'),
+        ...indices.map((ix) {
+          final c = chgColor(ix['chgPct'] as num?);
+          return Container(
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: C.bg,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: C.border),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Text(ix['name'] ?? '', style: sans(12, w: FontWeight.w600, color: C.inkSec)),
+                    const SizedBox(width: 6),
+                    Text(ix['en'] ?? '', style: sans(11, color: C.inkLight)),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(fmtNum(ix['value'] as num?), style: mono(26, w: FontWeight.w600, h: 1.0)),
+                const SizedBox(height: 5),
+                Text(fmtPct(ix['chgPct'] as num?), style: mono(14, w: FontWeight.w600, color: c)),
+                if (notes[ix['id']] != null) ...[
+                  const SizedBox(height: 9),
+                  Text(notes[ix['id']].toString(), style: sans(12.5, color: C.inkSec, h: 1.55)),
+                ],
+              ],
+            ),
+          );
+        }),
+        const SizedBox(height: 10),
+        const _SubTitle('市场情绪'),
+        _SentimentCard(
+          label: 'VIX 恐慌指数',
+          hint: '（越低，市场越"不怕"）',
+          value: vix['value'] == null ? '—' : (vix['value'] as num).toStringAsFixed(2),
+          valueColor: (vix['value'] as num? ?? 20) >= 20 ? C.up : C.down,
+          change: fmtPct(vix['chgPct'] as num?),
+          changeColor: chgColor(vix['chgPct'] as num?),
+          pointer: (((vix['value'] as num? ?? 15) - 10) / 20).clamp(0.0, 1.0).toDouble(),
+          labels: const ['恐慌', '中性', '麻木'],
+          explain: (ed?['vixNote'] ?? '').toString(),
+        ),
+        const SizedBox(height: 12),
+        if (fng != null)
+          _SentimentCard(
+            label: '加密恐惧贪婪',
+            hint: '（CMC，0=极度恐惧）',
+            value: '${fng['value']}',
+            valueColor: C.accent,
+            change: fng['prev'] != null ? '前值 ${fng['prev']}' : '',
+            changeColor: C.inkLight,
+            pointer: ((fng['value'] as num) / 100).clamp(0.0, 1.0).toDouble(),
+            labels: const ['极度恐惧', '恐惧', '中性', '贪婪', '极度贪婪'],
+            explain: (ed?['fngNote'] ?? '').toString(),
+          ),
+        if (ed?['sentimentSummary'] != null) ...[
+          const SizedBox(height: 14),
+          Container(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            decoration: BoxDecoration(
+              color: C.bgSec,
+              border: const Border(left: BorderSide(color: C.accent, width: 4)),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: RichText(
+              text: TextSpan(
+                style: sans(14, h: 1.75, color: C.ink),
+                children: [
+                  TextSpan(text: '情绪总结：', style: sans(14, w: FontWeight.w700, color: C.accent)),
+                  TextSpan(text: ed!['sentimentSummary'].toString()),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _SentimentCard extends StatelessWidget {
+  final String label;
+  final String hint;
+  final String value;
+  final Color valueColor;
+  final String change;
+  final Color changeColor;
+  final double pointer;
+  final List<String> labels;
+  final String explain;
+  const _SentimentCard({
+    required this.label, required this.hint, required this.value, required this.valueColor,
+    required this.change, required this.changeColor, required this.pointer, required this.labels, required this.explain,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: C.bg, borderRadius: BorderRadius.circular(8), border: Border.all(color: C.border)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(label, style: sans(13, w: FontWeight.w600))),
+              Text(value, style: mono(23, w: FontWeight.w700, color: valueColor)),
+            ],
+          ),
+          Text(hint, style: sans(11, color: C.inkLight)),
+          if (change.isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Text(change, style: mono(12, w: FontWeight.w600, color: changeColor)),
+          ],
+          const SizedBox(height: 12),
+          LayoutBuilder(builder: (ctx, cst) {
+            final w = cst.maxWidth;
+            return SizedBox(
+              height: 16,
+              child: Stack(
+                alignment: Alignment.centerLeft,
+                children: [
+                  Container(
+                    height: 8,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      gradient: const LinearGradient(colors: [C.down, Color(0xFFE88000), Color(0xFF999999), Color(0xFF00A050), C.up]),
+                    ),
+                  ),
+                  Positioned(
+                    left: (w * pointer - 1.5).clamp(0.0, w - 3),
+                    child: Container(width: 3, height: 16, decoration: BoxDecoration(color: C.ink, borderRadius: BorderRadius.circular(2))),
+                  ),
+                ],
+              ),
+            );
+          }),
+          const SizedBox(height: 4),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: labels.map((t) => Text(t, style: sans(9.5, color: C.inkLight))).toList(),
+          ),
+          if (explain.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(explain, style: sans(12.5, color: C.inkSec, h: 1.6)),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+// ---------- 模块 2 ----------
+class _Module2 extends StatelessWidget {
+  final Map<String, dynamic>? ed;
+  final VoidCallback onGenerate;
+  final bool edBusy;
+  const _Module2({required this.ed, required this.onGenerate, required this.edBusy});
+
+  @override
+  Widget build(BuildContext context) {
+    final events = (ed?['events'] as List? ?? []).cast<Map>();
+    if (events.isEmpty) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('今天的大事还没生成。', style: sans(13.5, color: C.inkSec)),
+          const SizedBox(height: 10),
+          _GenerateHint(onTap: edBusy ? null : onGenerate, text: edBusy ? 'AI 正在写…' : '用 AI 生成今日点评'),
+        ],
+      );
+    }
+    return Column(
+      children: List.generate(events.length, (i) {
+        final e = events[i];
+        return Container(
+          margin: EdgeInsets.only(bottom: i == events.length - 1 ? 0 : 14),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+          decoration: BoxDecoration(
+            color: C.card,
+            borderRadius: BorderRadius.circular(8),
+            border: const Border(left: BorderSide(color: C.accent, width: 4)),
+            boxShadow: const [BoxShadow(color: Color(0x0A1A1A2E), blurRadius: 4)],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('${i + 1}. ${e['title'] ?? ''}', style: serif(17, w: FontWeight.w700, h: 1.4)),
+              const SizedBox(height: 10),
+              _evRow('发生了什么：', e['what']?.toString() ?? '', e['source']?.toString()),
+              const SizedBox(height: 8),
+              _evRow('所以呢：', e['soWhat']?.toString() ?? '', null),
+            ],
+          ),
+        );
+      }),
+    );
+  }
+
+  Widget _evRow(String label, String text, String? src) {
+    return Text.rich(
+      TextSpan(
+        style: sans(14, h: 1.7, color: C.ink),
+        children: [
+          TextSpan(text: label, style: sans(14, w: FontWeight.w700, color: C.accent)),
+          TextSpan(text: text),
+          if (src != null && src.isNotEmpty) TextSpan(text: '（来源：$src）', style: sans(12, color: C.inkLight)),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------- 模块 3 ----------
+class _Module3 extends StatelessWidget {
+  final Map<String, dynamic> data;
+  final Map<String, dynamic>? ed;
+  const _Module3({required this.data, required this.ed});
+
+  @override
+  Widget build(BuildContext context) {
+    final sectors = (data['sectors'] as List? ?? []).cast<Map<String, dynamic>>();
+    final gain = sectors.take(2).toList();
+    final loss = sectors.reversed.take(2).toList().reversed.toList();
+    final hot = (data['hot'] as List? ?? []).cast<Map<String, dynamic>>();
+    final hotWhy = <String, String>{};
+    if (ed?['hotWhy'] is List) {
+      for (final x in (ed!['hotWhy'] as List)) {
+        if (x is Map && x['code'] != null && x['why'] != null) hotWhy[x['code'].toString()] = x['why'].toString();
+      }
+    }
+    final theme = ed?['theme'] as Map?;
+    final tips = (ed?['tips'] as List? ?? []).map((e) => e.toString()).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          decoration: BoxDecoration(color: C.bg, borderRadius: BorderRadius.circular(8), border: Border.all(color: C.border)),
+          child: Text.rich(
+            TextSpan(
+              style: sans(14, h: 1.75),
+              children: [
+                TextSpan(text: '主线：', style: sans(14, w: FontWeight.w700, color: C.accent)),
+                TextSpan(text: theme?['main']?.toString() ?? '今日主线待 AI 生成（填好 API Key 后自动出现）。'),
+                if (theme?['source'] != null) TextSpan(text: '（来源：${theme!['source']}）', style: sans(12, color: C.inkLight)),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: _sectorCol('领涨', gain, true)),
+            const SizedBox(width: 12),
+            Expanded(child: _sectorCol('下跌', loss, false)),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Row(
+          children: [
+            Text('🔥 今日热度最高的 5 只个股', style: sans(13, w: FontWeight.w700, color: C.inkSec)),
+            const SizedBox(width: 6),
+            Expanded(child: Text('数据源：富途综合热度榜', style: sans(10.5, color: C.inkLight))),
+          ],
+        ),
+        const SizedBox(height: 8),
+        ...hot.map((h) {
+          final i = (h['rank'] as num? ?? 1).toInt();
+          return Container(
+            margin: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            decoration: BoxDecoration(color: C.bg, borderRadius: BorderRadius.circular(8), border: Border.all(color: C.border)),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 26, height: 26, alignment: Alignment.center,
+                  decoration: BoxDecoration(color: i == 1 ? C.accent : C.ink, shape: BoxShape.circle),
+                  child: Text('$i', style: mono(12, w: FontWeight.w700, color: Colors.white)),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(h['code'].toString(), style: mono(13.5, w: FontWeight.w700)),
+                          const SizedBox(width: 6),
+                          Expanded(child: Text(h['name'].toString(), style: sans(12, color: C.inkSec), overflow: TextOverflow.ellipsis)),
+                          Text('\$${fmtNum(h['price'] as num?)}', style: mono(13, w: FontWeight.w600)),
+                          const SizedBox(width: 6),
+                          Text(fmtPct(h['chgPct'] as num?), style: mono(12.5, w: FontWeight.w700, color: chgColor(h['chgPct'] as num?))),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          Text('热度 ${h['heat']}', style: mono(10.5, color: C.inkLight)),
+                        ],
+                      ),
+                      if (hotWhy[h['code']] != null || h['newsTitle'] != null) ...[
+                        const SizedBox(height: 4),
+                        Text(hotWhy[h['code']] ?? h['newsTitle'].toString(), style: sans(12.5, color: C.inkSec, h: 1.5), maxLines: 3, overflow: TextOverflow.ellipsis),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
+        if (tips.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Container(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            decoration: BoxDecoration(color: C.tipBg, borderRadius: BorderRadius.circular(8), border: Border.all(color: C.tipBorder)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('两个提醒', style: serif(16, w: FontWeight.w700, color: C.tipInk)),
+                const SizedBox(height: 8),
+                ...tips.map((t) => Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('⚠ ', style: sans(13, w: FontWeight.w700, color: C.gold)),
+                          Expanded(child: Text(t, style: sans(13, color: C.ink, h: 1.65))),
+                        ],
+                      ),
+                    )),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _sectorCol(String title, List<Map<String, dynamic>> items, bool up) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: sans(12, w: FontWeight.w700, color: C.inkLight, ls: 1.0)),
+        const SizedBox(height: 8),
+        ...items.map((s) => Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+              decoration: BoxDecoration(
+                color: C.bg,
+                borderRadius: BorderRadius.circular(8),
+                border: Border(
+                  left: BorderSide(color: up ? C.up : C.down, width: 3),
+                  top: const BorderSide(color: C.border),
+                  right: const BorderSide(color: C.border),
+                  bottom: const BorderSide(color: C.border),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Expanded(child: Text(s['name'].toString(), style: sans(13, w: FontWeight.w600), overflow: TextOverflow.ellipsis)),
+                  Text(fmtPct(s['chgPct'] as num?), style: mono(12.5, w: FontWeight.w700, color: up ? C.up : C.down)),
+                ],
+              ),
+            )),
+      ],
+    );
+  }
+}
+
+// ---------- 模块 4 ----------
+class _Module4 extends StatelessWidget {
+  final Map<String, dynamic> data;
+  final Map<String, dynamic>? ed;
+  const _Module4({required this.data, required this.ed});
+
+  @override
+  Widget build(BuildContext context) {
+    final watch = (data['watchlist'] as List? ?? []).cast<Map<String, dynamic>>();
+    final stocks = (ed?['stocks'] as Map?) ?? {};
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          margin: const EdgeInsets.only(bottom: 14),
+          decoration: BoxDecoration(color: C.bgSec, borderRadius: BorderRadius.circular(8), border: Border.all(color: C.border)),
+          child: Text('💡 价格、涨跌幅、均线位置、成交量、52 周位置随数据快照刷新；文字点评基于最近一个交易日收盘信息。',
+              style: sans(12.5, color: C.inkSec, h: 1.6)),
+        ),
+        ...watch.map((w) {
+          final code = w['code'].toString();
+          final note = stocks[code] as Map?;
+          return Container(
+            margin: const EdgeInsets.only(bottom: 14),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), border: Border.all(color: C.border)),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                  decoration: const BoxDecoration(color: C.bg, border: Border(bottom: BorderSide(color: C.border))),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(w['name'].toString(), style: serif(18, w: FontWeight.w700)),
+                          const SizedBox(width: 8),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(4), border: Border.all(color: C.border)),
+                            child: Text(code, style: mono(11.5, color: C.inkLight)),
+                          ),
+                          const Spacer(),
+                          Text('\$${fmtNum(w['price'] as num?)}', style: mono(20, w: FontWeight.w600)),
+                          const SizedBox(width: 8),
+                          Text(fmtPct(w['chgPct'] as num?), style: mono(13.5, w: FontWeight.w700, color: chgColor(w['chgPct'] as num?))),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (note != null) ...[
+                        _stockRow('最新动态：', note['latest']?.toString() ?? ''),
+                        _stockRow('基本面：', note['fundamental']?.toString() ?? ''),
+                        _stockRow('估值：', note['peNote']?.toString() ?? ''),
+                        _stockRow('结论：', note['verdict']?.toString() ?? ''),
+                      ] else
+                        _stockRow('最新动态：', '填好 API Key 后，AI 会为每只自选股写「最新动态 / 基本面 / 估值 / 结论」。'),
+                      const Divider(height: 22, color: C.border),
+                      _stockRow('技术面：', _tech(w)),
+                      _stockRow('资金面：', _funds(w)),
+                      _stockRow('52 周位置：', _pos(w) + (w['pe'] != null ? '；PE（滚动）约 ${(w['pe'] as num).toStringAsFixed(1)} 倍。' : '')),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+  Widget _stockRow(String label, String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Text.rich(
+        TextSpan(
+          style: sans(13.5, h: 1.7),
+          children: [
+            TextSpan(text: label, style: sans(13.5, w: FontWeight.w700, color: C.accent)),
+            TextSpan(text: text),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _tech(Map<String, dynamic> w) {
+    final price = w['price'] as num?;
+    final ma5 = w['ma5'] as num?, ma20 = w['ma20'] as num?, ma60 = w['ma60'] as num?;
+    if (price == null || ma5 == null || ma20 == null) return '均线数据不足。';
+    int above = 0;
+    for (final m in [ma5, ma20, ma60]) {
+      if (m != null && price >= m) above++;
+    }
+    final mas = '5日线 \$${ma5.toStringAsFixed(1)}、20日线 \$${ma20.toStringAsFixed(1)}${ma60 != null ? '、60日线 \$${ma60.toStringAsFixed(1)}' : ''}';
+    if (above == 3) return '股价运行在 5/20/60 日所有均线上方（$mas），短中期趋势偏强。';
+    if (above == 0) return '股价跌破 5/20/60 日所有均线（$mas），短中期趋势偏弱。';
+    return '股价站上 $above/3 条均线（$mas），方向还没定。';
+  }
+
+  String _funds(Map<String, dynamic> w) {
+    final vol = w['vol'] as num?;
+    final avg = w['volAvg5'] as num?;
+    if (vol == null || avg == null || avg == 0) return '成交量数据不足。';
+    final r = vol / avg;
+    final v = vol >= 1e8 ? '${(vol / 1e8).toStringAsFixed(2)} 亿股' : '${(vol / 1e6).toStringAsFixed(0)} 百万股';
+    if (r >= 1.3) return '成交量 $v，是前 5 日均量的 ${r.toStringAsFixed(1)} 倍，明显放量。';
+    if (r <= 0.7) return '成交量 $v，只有前 5 日均量的 ${r.toStringAsFixed(1)} 倍，缩量。';
+    return '成交量 $v，约为前 5 日均量的 ${r.toStringAsFixed(1)} 倍，量能平稳。';
+  }
+
+  String _pos(Map<String, dynamic> w) {
+    final pos = w['pos52'] as num?;
+    final hi = w['hi52'] as num?, lo = w['lo52'] as num?;
+    if (pos == null) return '52 周区间数据不足。';
+    String where;
+    if (pos >= 85) where = '靠近 52 周高位';
+    else if (pos >= 60) where = '偏高位';
+    else if (pos >= 40) where = '区间中段';
+    else if (pos >= 15) where = '偏低位';
+    else where = '贴近 52 周底';
+    return '$where（${pos.toStringAsFixed(0)}%，区间 \$${fmtNum(lo)} – \$${fmtNum(hi)}）。';
+  }
+}
+
+// ---------- 模块 5 ----------
+class _Module5 extends StatelessWidget {
+  final Map<String, dynamic> data;
+  final Map<String, dynamic>? ed;
+  const _Module5({required this.data, required this.ed});
+
+  @override
+  Widget build(BuildContext context) {
+    final cal = (data['calendar'] as List? ?? []).cast<Map<String, dynamic>>();
+    final impacts = (ed?['calendarImpacts'] as List? ?? []).map((e) => e.toString()).toList();
+    if (cal.isEmpty) return Text('近期没有已登记的日程。', style: sans(13, color: C.inkSec));
+    return Column(
+      children: List.generate(cal.length, (i) {
+        final c = cal[i];
+        return Container(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          decoration: BoxDecoration(border: Border(bottom: i == cal.length - 1 ? BorderSide.none : const BorderSide(color: C.border))),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 62,
+                padding: const EdgeInsets.symmetric(vertical: 7),
+                decoration: BoxDecoration(color: C.ink, borderRadius: BorderRadius.circular(8)),
+                child: Column(
+                  children: [
+                    Text(c['md'].toString(), style: mono(14, w: FontWeight.w700, color: Colors.white)),
+                    Text(c['weekday'].toString(), style: sans(10.5, color: Colors.white70)),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(c['title'].toString(), style: sans(15, w: FontWeight.w700)),
+                    const SizedBox(height: 2),
+                    Text(c['desc'].toString(), style: sans(12.5, color: C.inkSec, h: 1.6)),
+                    if (i < impacts.length && impacts[i].isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text.rich(
+                        TextSpan(
+                          style: sans(12.5, h: 1.6),
+                          children: [
+                            TextSpan(text: '所以呢：', style: sans(12.5, w: FontWeight.w700, color: C.accent)),
+                            TextSpan(text: impacts[i]),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      }),
+    );
+  }
+}
+
+// ---------- 模块 6 ----------
+Color _invColor(Map? m, String k) {
+  final v = m?[k];
+  if (v is num) return chgColor(-v);
+  return C.inkLight;
+}
+
+class _Module6 extends StatelessWidget {
+  final Map<String, dynamic> data;
+  final Map<String, dynamic>? ed;
+  const _Module6({required this.data, required this.ed});
+
+  @override
+  Widget build(BuildContext context) {
+    final m = (data['metrics'] as Map?) ?? {};
+    final n = (ed?['metrics'] as Map?) ?? {};
+    final tr = m['us10y'] as Map?;
+    final t2 = m['us2y'] as Map?;
+    final sp = m['spread'] as Map?;
+    final dxy = m['dxy'] as Map? ?? {};
+    final wti = m['wti'] as Map? ?? {};
+    final gold = m['gold'] as Map? ?? {};
+    final btc = m['btc'] as Map? ?? {};
+    final fed = m['fedFunds'] as Map?;
+    final pce = m['corePce'] as Map?;
+
+    String bp(num? pp) => pp == null ? '—' : '${pp >= 0 ? '+' : ''}${(pp * 100).toStringAsFixed(1)}bp';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _groupTitle('第一组：资金成本与美元（股票贵不贵）'),
+        _MetricCard(
+          name: '10 年期美债收益率', hint: '（全球资产的基准利率）',
+          value: tr == null ? '—' : '${(tr['value'] as num).toStringAsFixed(2)}%',
+          change: tr == null ? '—' : bp(tr['chgPp'] as num?),
+          changeColor: _invColor(tr, 'chgPp'),
+          macro: true,
+          explain: n['us10y']?.toString() ?? '',
+          source: tr == null ? '' : '美国财政部 CMT（${tr['date']}）',
+        ),
+        _MetricCard(
+          name: '2 年期美债收益率', hint: '（短端的决心）',
+          value: t2 == null ? '—' : '${(t2['value'] as num).toStringAsFixed(2)}%',
+          change: t2 == null ? '—' : bp(t2['chgPp'] as num?),
+          changeColor: _invColor(t2, 'chgPp'),
+          macro: true,
+          explain: n['us2y']?.toString() ?? '',
+          source: t2 == null ? '' : '美国财政部 CMT（${t2['date']}）',
+        ),
+        _MetricCard(
+          name: '美元指数 DXY', hint: '（美元强弱）',
+          value: dxy['value'] == null ? '—' : (dxy['value'] as num).toStringAsFixed(3),
+          change: fmtPct(dxy['chgPct'] as num?),
+          changeColor: _invColor(dxy, 'chgPct'),
+          explain: n['dxy']?.toString() ?? '',
+          source: 'ICE 美元指数（CNBC）',
+        ),
+        const SizedBox(height: 6),
+        _groupTitle('第二组：经济周期与政策预期（会不会再加息）'),
+        _MetricCard(
+          name: '核心 PCE 同比', hint: '（通胀底色）',
+          value: pce == null ? '—' : '${pce['yoy']}%',
+          change: pce == null ? '' : '${pce['month']} 数据',
+          changeColor: C.inkLight,
+          macro: true,
+          explain: n['corePce']?.toString() ?? '',
+          source: '美国 BEA${m['corePceSource'] != null ? '（${m['corePceSource']}）' : ''}',
+        ),
+        _MetricCard(
+          name: '联邦基金利率', hint: '（政策利率）',
+          value: fed == null ? '—' : fed['range'].toString(),
+          change: '',
+          changeColor: C.inkLight,
+          macro: true,
+          explain: n['fedFunds']?.toString() ?? '',
+          source: '美联储 FOMC 声明${fed?['note'] != null ? '（${fed!['note']}）' : ''}',
+        ),
+        _MetricCard(
+          name: '2Y-10Y 美债利差', hint: '（衰退预警灯）',
+          value: sp == null ? '—' : '${(sp['value'] as num) >= 0 ? '+' : ''}${(sp['value'] as num).toStringAsFixed(2)}%',
+          change: sp == null ? '' : '10Y − 2Y',
+          changeColor: C.inkLight,
+          macro: true,
+          explain: n['spread']?.toString() ?? '',
+          source: '10Y − 2Y（美国财政部 CMT）',
+        ),
+        const SizedBox(height: 6),
+        _groupTitle('第三组：通胀、地缘与风险偏好（有没有黑天鹅）'),
+        _MetricCard(
+          name: 'WTI 原油', hint: '（通胀与地缘供给）',
+          value: wti['value'] == null ? '—' : '\$${(wti['value'] as num).toStringAsFixed(2)}',
+          change: fmtPct(wti['chgPct'] as num?),
+          changeColor: chgColor(wti['chgPct'] as num?),
+          explain: n['wti']?.toString() ?? '',
+          source: 'NYMEX WTI（CNBC）',
+        ),
+        _MetricCard(
+          name: '黄金', hint: '（避险/抗通胀）',
+          value: gold['value'] == null ? '—' : '\$${fmtNum(gold['value'] as num?)}',
+          change: fmtPct(gold['chgPct'] as num?),
+          changeColor: chgColor(gold['chgPct'] as num?),
+          explain: n['gold']?.toString() ?? '',
+          source: 'COMEX 黄金（CNBC）',
+        ),
+        _MetricCard(
+          name: '比特币 BTC', hint: '（风险偏好/流动性）',
+          value: btc['value'] == null ? '—' : '\$${fmtNum(btc['value'] as num?, d: 0)}',
+          change: fmtPct(btc['chgPct'] as num?),
+          changeColor: chgColor(btc['chgPct'] as num?),
+          explain: n['btc']?.toString() ?? '',
+          source: 'CoinGecko / CNBC',
+        ),
+        const SizedBox(height: 18),
+        _DarkCard(
+          label: '三句话串起来看',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (n['sum1'] != null) _darkPara('第一组', n['sum1'].toString()),
+              if (n['sum2'] != null) _darkPara('第二组', n['sum2'].toString()),
+              if (n['sum3'] != null) _darkPara('第三组', n['sum3'].toString()),
+              if (n['chain'] != null) _darkPara('记一条链就够了', n['chain'].toString()),
+              if (n['sum1'] == null) Text('填好 API Key 后，AI 会把这三组指标串成三句话。', style: sans(13.5, color: Colors.white70, h: 1.7)),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _darkPara(String head, String body) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Text.rich(
+        TextSpan(
+          style: sans(14, h: 1.8, color: Colors.white),
+          children: [
+            TextSpan(text: '$head：', style: sans(14, w: FontWeight.w700, color: C.goldLight)),
+            TextSpan(text: body),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _groupTitle(String t) => Padding(
+        padding: const EdgeInsets.only(bottom: 10, top: 6),
+        child: Text(t, style: sans(12, w: FontWeight.w700, color: C.inkLight, ls: 0.6)),
+      );
+}
+
+class _MetricCard extends StatelessWidget {
+  final String name;
+  final String hint;
+  final String value;
+  final String change;
+  final Color changeColor;
+  final String explain;
+  final String source;
+  final bool macro;
+  const _MetricCard({
+    required this.name, required this.hint, required this.value, required this.change,
+    required this.changeColor, required this.explain, required this.source, this.macro = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: macro ? C.macroBg : C.bg,
+        borderRadius: BorderRadius.circular(8),
+        border: Border(
+          left: macro ? const BorderSide(color: C.gold, width: 3) : const BorderSide(color: C.border),
+          top: const BorderSide(color: C.border),
+          right: const BorderSide(color: C.border),
+          bottom: const BorderSide(color: C.border),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text.rich(TextSpan(children: [
+            TextSpan(text: name, style: sans(12, w: FontWeight.w600, color: C.inkSec)),
+            TextSpan(text: ' $hint', style: sans(11, color: C.inkLight)),
+          ])),
+          const SizedBox(height: 5),
+          Text(value, style: mono(23, w: FontWeight.w700, h: 1.1)),
+          if (change.isNotEmpty) Text(change, style: mono(12.5, w: FontWeight.w700, color: changeColor)),
+          if (explain.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(explain, style: sans(12.5, color: C.inkSec, h: 1.55)),
+          ],
+          if (source.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text('来源：$source', style: sans(11, color: C.inkLight)),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+// ---------- 其他 ----------
+class _IssueBanner extends StatelessWidget {
+  final List<String> issues;
+  const _IssueBanner({required this.issues});
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: const Color(0xFFFDF1F1), borderRadius: BorderRadius.circular(8), border: Border.all(color: const Color(0xFFE7C0C0))),
+      child: Text('⚠ 点评里有 ${issues.length} 个数字没在数据快照里出现（可能编造）：${issues.take(6).join('、')}。建议点设置里「重新生成今日点评」。',
+          style: sans(12, color: const Color(0xFFA04040), h: 1.6)),
+    );
+  }
+}
+
+class _EditorialStatus extends StatelessWidget {
+  final String? edError;
+  final bool edBusy;
+  final bool isSample;
+  const _EditorialStatus({required this.edError, required this.edBusy, this.isSample = false});
+  @override
+  Widget build(BuildContext context) {
+    if (edBusy) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: Row(children: [
+          const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: C.accent)),
+          const SizedBox(width: 10),
+          Text('AI 正在生成今日点评（约 30–90 秒）…', style: sans(12.5, color: C.inkSec)),
+        ]),
+      );
+    }
+    if (edError != null) {
+      return Container(
+        margin: const EdgeInsets.only(bottom: 14),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(color: C.bgSec, borderRadius: BorderRadius.circular(8), border: Border.all(color: C.border)),
+        child: Text('点评生成失败：$edError', style: sans(12.5, color: C.accent, h: 1.6)),
+      );
+    }
+    if (isSample) {
+      return Container(
+        margin: const EdgeInsets.only(bottom: 14),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(color: C.bgSec, borderRadius: BorderRadius.circular(8), border: Border.all(color: C.border)),
+        child: Text('以上点评是内置样例（和当天的数据快照一起生成）。填好 API Key 后，右上角 ⚙ →「保存并生成今日点评」，就会换成你自己的模型写的版本。',
+            style: sans(12.5, color: C.inkSec, h: 1.6)),
+      );
+    }
+    return const SizedBox.shrink();
+  }
+}
+
+class _Footer extends StatelessWidget {
+  final Map<String, dynamic> data;
+  const _Footer({required this.data});
+  @override
+  Widget build(BuildContext context) {
+    final sources = (data['sources'] as List? ?? []).map((e) => e.toString()).join(' · ');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(color: C.bgSec, borderRadius: BorderRadius.circular(8), border: Border.all(color: C.border)),
+          child: Text.rich(TextSpan(style: sans(12.5, color: C.inkSec, h: 1.7), children: [
+            TextSpan(text: '免责声明：', style: sans(12.5, w: FontWeight.w700, color: C.accent)),
+            const TextSpan(text: '本页所有内容仅为信息整理与科普，不构成投资建议。AI 生成的解读可能存在错误，请以原始数据为准；投资有风险，决策请自行判断。'),
+          ])),
+        ),
+        const SizedBox(height: 10),
+        Text('数据来源：$sources', style: sans(11.5, color: C.inkLight, h: 1.7)),
+        const SizedBox(height: 4),
+        Text('数据生成时间：${data['generatedAt'] ?? '—'}', style: sans(11.5, color: C.inkLight)),
+      ],
+    );
+  }
+}
