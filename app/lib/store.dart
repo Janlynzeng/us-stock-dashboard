@@ -128,3 +128,41 @@ Future<Map<String, dynamic>?> loadFallbackData() async {
     return null;
   }
 }
+
+/// 用用户的 Key 拉 OpenAI 兼容的 /models 列表
+class ModelListResult {
+  final List<String> models;
+  final String? error;
+  ModelListResult(this.models, this.error);
+}
+
+Future<ModelListResult> fetchModels(String baseUrl, String apiKey) async {
+  final base = baseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+  if (apiKey.trim().isEmpty) return ModelListResult([], '先填 API Key');
+  try {
+    final r = await http
+        .get(Uri.parse('$base/models'), headers: {'Authorization': 'Bearer ${apiKey.trim()}', 'Accept': 'application/json'})
+        .timeout(const Duration(seconds: 20));
+    if (r.statusCode != 200) {
+      final body = utf8.decode(r.bodyBytes);
+      return ModelListResult([], '接口返回 ${r.statusCode}：${body.length > 120 ? body.substring(0, 120) : body}');
+    }
+    final j = jsonDecode(utf8.decode(r.bodyBytes));
+    final out = <String>[];
+    if (j is Map && j['data'] is List) {
+      for (final m in j['data'] as List) {
+        if (m is Map && m['id'] != null) out.add(m['id'].toString());
+      }
+    } else if (j is List) {
+      for (final m in j) {
+        if (m is String) out.add(m);
+        if (m is Map && m['id'] != null) out.add(m['id'].toString());
+      }
+    }
+    out.sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    if (out.isEmpty) return ModelListResult([], '这个接口没有返回任何模型');
+    return ModelListResult(out, null);
+  } catch (e) {
+    return ModelListResult([], '请求失败：$e');
+  }
+}

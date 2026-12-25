@@ -12,6 +12,9 @@ class SettingsPage extends StatefulWidget {
 class _SettingsPageState extends State<SettingsPage> {
   late TextEditingController _dataUrl, _baseUrl, _model, _key;
   bool _showKey = false;
+  List<String> _models = [];
+  bool _modelsBusy = false;
+  String? _modelsMsg;
 
   @override
   void initState() {
@@ -70,8 +73,6 @@ class _SettingsPageState extends State<SettingsPage> {
             ],
           ),
           const SizedBox(height: 14),
-          _field('模型名', _model, hint: '例：deepseek-chat'),
-          const SizedBox(height: 4),
           _field('API Key', _key, obscure: !_showKey, hint: 'sk-…'),
           Align(
             alignment: Alignment.centerRight,
@@ -80,6 +81,38 @@ class _SettingsPageState extends State<SettingsPage> {
               child: Text(_showKey ? '隐藏' : '显示', style: sans(12, color: C.accent)),
             ),
           ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Expanded(child: Text('模型', style: sans(12.5, w: FontWeight.w600, color: C.inkSec))),
+              if (_models.isNotEmpty)
+                TextButton(
+                  onPressed: () => _pickModel(_models),
+                  child: Text('从 ${_models.length} 个模型里选', style: sans(12, w: FontWeight.w500, color: C.accent)),
+                ),
+            ],
+          ),
+          Row(
+            children: [
+              Expanded(child: _field('', _model, hint: '填好 Key 后点右边「获取模型」')),
+              const SizedBox(width: 8),
+              OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: C.accent,
+                  side: const BorderSide(color: C.accent),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                ),
+                onPressed: _modelsBusy ? null : _fetchModels,
+                child: Text(_modelsBusy ? '获取中…' : '获取模型', style: sans(13, w: FontWeight.w600, color: C.accent)),
+              ),
+            ],
+          ),
+          if (_modelsMsg != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(_modelsMsg!, style: sans(12, color: C.accent, h: 1.5)),
+            ),
           const SizedBox(height: 10),
           Row(
             children: [
@@ -107,6 +140,84 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
+  Future<void> _fetchModels() async {
+    final base = _baseUrl.text.trim().isEmpty ? kDefaultBaseUrl : _baseUrl.text.trim();
+    final key = _key.text.trim();
+    if (key.isEmpty) {
+      setState(() => _modelsMsg = '先在下面填 API Key，再点「获取模型」');
+      return;
+    }
+    setState(() {
+      _modelsBusy = true;
+      _modelsMsg = null;
+    });
+    final res = await fetchModels(base, key);
+    if (!mounted) return;
+    setState(() {
+      _modelsBusy = false;
+      _models = res.models;
+      _modelsMsg = res.error ?? '拿到 ${res.models.length} 个模型，点上面那行或下面列表选一个';
+    });
+    if (res.models.isNotEmpty) {
+      await _pickModel(res.models);
+    }
+  }
+
+  Future<void> _pickModel(List<String> models) async {
+    final chosen = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: C.bg,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+      builder: (ctx) {
+        return SizedBox(
+          height: MediaQuery.of(ctx).size.height * 0.72,
+          child: Column(
+            children: [
+              const SizedBox(height: 10),
+              Container(width: 36, height: 4, decoration: BoxDecoration(color: C.borderDark, borderRadius: BorderRadius.circular(2))),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
+                child: Row(
+                  children: [
+                    Text('选择模型', style: serif(18, w: FontWeight.w700)),
+                    const SizedBox(width: 8),
+                    Text('共 ${models.length} 个', style: sans(12, color: C.inkLight)),
+                    const Spacer(),
+                    TextButton(onPressed: () => Navigator.pop(ctx), child: Text('取消', style: sans(13, color: C.inkSec))),
+                  ],
+                ),
+              ),
+              const Divider(height: 1, color: C.border),
+              Expanded(
+                child: ListView.separated(
+                  itemCount: models.length,
+                  separatorBuilder: (_, __) => const Divider(height: 1, color: C.border),
+                  itemBuilder: (_, i) {
+                    final m = models[i];
+                    final sel = m == _model.text.trim();
+                    return ListTile(
+                      dense: true,
+                      title: Text(m, style: mono(13.5, w: sel ? FontWeight.w700 : FontWeight.w500, color: sel ? C.accent : C.ink)),
+                      trailing: sel ? const Icon(Icons.check, size: 18, color: C.accent) : null,
+                      onTap: () => Navigator.pop(ctx, m),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    if (chosen != null && mounted) {
+      setState(() {
+        _model.text = chosen;
+        _modelsMsg = '已选：$chosen';
+      });
+    }
+  }
+
   Widget _section(String t) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
         child: Text(t, style: serif(16, w: FontWeight.w700)),
@@ -122,8 +233,10 @@ class _SettingsPageState extends State<SettingsPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: sans(12.5, w: FontWeight.w600, color: C.inkSec)),
-            const SizedBox(height: 6),
+            if (label.isNotEmpty) ...[
+              Text(label, style: sans(12.5, w: FontWeight.w600, color: C.inkSec)),
+              const SizedBox(height: 6),
+            ],
             TextField(
               controller: c,
               obscureText: obscure,
