@@ -15,3 +15,6 @@ app/android/app/release/
 # python
 __pycache__/
 *.pyc
+
+# kotlin
+app/android/.kotlin/
