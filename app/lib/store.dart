@@ -56,6 +56,38 @@ class Store {
     await p.setString('last_data', json);
   }
 
+  static Future<List<String>?> loadWatchlistOverride() async {
+    final p = await SharedPreferences.getInstance();
+    final s = p.getString('watchlist_override');
+    if (s == null || s.trim().isEmpty) return null;
+    return s.split(',').map((e) => e.trim().toUpperCase()).where((e) => e.isNotEmpty).toList();
+  }
+
+  static Future<void> saveWatchlistOverride(List<String>? codes) async {
+    final p = await SharedPreferences.getInstance();
+    if (codes == null) {
+      await p.remove('watchlist_override');
+    } else {
+      await p.setString('watchlist_override', codes.join(','));
+    }
+  }
+
+  static Future<Map<String, dynamic>> loadExtras() async {
+    final p = await SharedPreferences.getInstance();
+    final s = p.getString('local_watch_extras');
+    if (s == null) return {};
+    try {
+      final j = jsonDecode(s);
+      if (j is Map && j['items'] is Map) return Map<String, dynamic>.from(j['items'] as Map);
+    } catch (_) {}
+    return {};
+  }
+
+  static Future<void> saveExtras(Map<String, dynamic> items) async {
+    final p = await SharedPreferences.getInstance();
+    await p.setString('local_watch_extras', jsonEncode({'at': DateTime.now().toIso8601String(), 'items': items}));
+  }
+
   static Future<String?> cachedEditorial(String dateKey) async {
     final p = await SharedPreferences.getInstance();
     return p.getString('editorial_$dateKey');

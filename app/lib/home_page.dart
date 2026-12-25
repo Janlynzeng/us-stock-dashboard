@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import 'editorial.dart';
 import 'store.dart';
+import 'watchlist.dart';
 import 'theme.dart';
 
 class HomePage extends StatefulWidget {
@@ -25,6 +26,10 @@ class HomePageState extends State<HomePage> {
   bool edBusy = false;
   bool edIsSample = false;
   String? edError;
+  List<String>? wlOverride;
+  Map<String, dynamic> extras = {};
+  String? wlMsg;
+  bool wlBusy = false;
 
   final ScrollController _scroll = ScrollController();
   final Map<String, GlobalKey> _keys = {
@@ -39,6 +44,8 @@ class HomePageState extends State<HomePage> {
 
   Future<void> _load() async {
     settings = await Store.load();
+    wlOverride = await Store.loadWatchlistOverride();
+    extras = await Store.loadExtras();
     final fb = await loadFallbackData();
     if (mounted) {
       setState(() {
@@ -63,6 +70,87 @@ class HomePageState extends State<HomePage> {
         offline = true;
       }
     });
+    await _ensureExtras();
+  }
+
+  /// 自选股 = 服务器快照里的默认 5 只，除非用户改过（wlOverride）
+  List<Map<String, dynamic>> get effectiveWatchlist {
+    final server = (data?['watchlist'] as List? ?? []).cast<Map<String, dynamic>>();
+    final codes = wlOverride ?? server.map((e) => e['code'].toString()).toList();
+    return codes.map((c) {
+      for (final s in server) {
+        if (s['code'] == c) return s;
+      }
+      final ex = extras[c];
+      if (ex is Map) return Map<String, dynamic>.from(ex);
+      return <String, dynamic>{'code': c, 'name': c, 'pending': true};
+    }).toList();
+  }
+
+  Future<void> _ensureExtras({bool force = false}) async {
+    final codes = wlOverride;
+    final d = data;
+    if (codes == null || d == null) return;
+    final serverCodes = (d['watchlist'] as List? ?? []).map((e) => e['code'].toString()).toSet();
+    final need = codes.where((c) => !serverCodes.contains(c) && (force || !extras.containsKey(c))).toList();
+    if (need.isEmpty) return;
+    final got = await Future.wait(need.map((c) => fetchStock(c)));
+    var changed = false;
+    for (var i = 0; i < need.length; i++) {
+      if (got[i] != null) {
+        extras[need[i]] = got[i]!;
+        changed = true;
+      }
+    }
+    if (changed) {
+      await Store.saveExtras(extras);
+      if (mounted) setState(() {});
+    }
+  }
+
+  Future<void> addStock(String raw) async {
+    final code = raw.trim().toUpperCase();
+    if (code.isEmpty || wlBusy) return;
+    final cur = effectiveWatchlist.map((e) => e['code'].toString()).toList();
+    if (cur.contains(code)) {
+      setState(() => wlMsg = '$code 已经在自选里了');
+      return;
+    }
+    setState(() {
+      wlBusy = true;
+      wlMsg = '正在获取 $code 的行情…';
+    });
+    final q = await fetchStock(code);
+    if (!mounted) return;
+    if (q == null) {
+      setState(() {
+        wlBusy = false;
+        wlMsg = '拿不到 $code 的行情：检查代码拼写（如 AAPL、MSFT、BRK.B）';
+      });
+      return;
+    }
+    extras[code] = q;
+    wlOverride = [...cur, code];
+    await Store.saveExtras(extras);
+    await Store.saveWatchlistOverride(wlOverride);
+    if (!mounted) return;
+    setState(() {
+      wlBusy = false;
+      wlMsg = '已添加 $code（${q['name']}）';
+    });
+  }
+
+  Future<void> removeStock(String code) async {
+    final cur = effectiveWatchlist.map((e) => e['code'].toString()).toList()..remove(code);
+    wlOverride = cur;
+    await Store.saveWatchlistOverride(cur);
+    if (mounted) setState(() => wlMsg = '已移除 $code');
+  }
+
+  Future<void> resetWatchlist() async {
+    wlOverride = null;
+    await Store.saveWatchlistOverride(null);
+    if (mounted) setState(() => wlMsg = '已恢复默认自选（AAPL / TSLA / NVDA / MSFT / AMZN）');
   }
 
   String get dateKey => (data?['marketDate'] ?? 'unknown').toString();
@@ -107,7 +195,7 @@ class HomePageState extends State<HomePage> {
       edBusy = true;
       edError = null;
     });
-    final res = await generateEditorial(d, s, extra: extra);
+    final res = await generateEditorial(d, s, extra: extra, watchlist: effectiveWatchlist);
     if (!mounted) return;
     setState(() => edBusy = false);
     if (res.data == null) {
@@ -186,7 +274,16 @@ class HomePageState extends State<HomePage> {
                             num: '04',
                             en: 'Watchlist',
                             title: '我的自选股怎么样了？',
-                            child: _Module4(data: d, ed: ed),
+                            child: _Module4(
+                              watchlist: effectiveWatchlist,
+                              ed: ed,
+                              onAdd: addStock,
+                              onRemove: removeStock,
+                              onReset: resetWatchlist,
+                              msg: wlMsg,
+                              busy: wlBusy,
+                              isCustom: wlOverride != null,
+                            ),
                           ),
                           _ModuleCard(
                             key: _keys['m5'],
@@ -869,28 +966,103 @@ class _Module3 extends StatelessWidget {
 }
 
 // ---------- 模块 4 ----------
-class _Module4 extends StatelessWidget {
-  final Map<String, dynamic> data;
+class _Module4 extends StatefulWidget {
+  final List<Map<String, dynamic>> watchlist;
   final Map<String, dynamic>? ed;
-  const _Module4({required this.data, required this.ed});
+  final Future<void> Function(String code) onAdd;
+  final Future<void> Function(String code) onRemove;
+  final Future<void> Function() onReset;
+  final String? msg;
+  final bool busy;
+  final bool isCustom;
+  const _Module4({
+    required this.watchlist, required this.ed, required this.onAdd, required this.onRemove,
+    required this.onReset, required this.msg, required this.busy, required this.isCustom,
+  });
+
+  @override
+  State<_Module4> createState() => _Module4State();
+}
+
+class _Module4State extends State<_Module4> {
+  final _ctrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _add() async {
+    final code = _ctrl.text.trim().toUpperCase();
+    if (code.isEmpty) return;
+    _ctrl.clear();
+    FocusScope.of(context).unfocus();
+    await widget.onAdd(code);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final watch = (data['watchlist'] as List? ?? []).cast<Map<String, dynamic>>();
-    final stocks = (ed?['stocks'] as Map?) ?? {};
+    final stocks = (widget.ed?['stocks'] as Map?) ?? {};
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _ctrl,
+                textCapitalization: TextCapitalization.characters,
+                onSubmitted: (_) => _add(),
+                style: sans(14),
+                decoration: InputDecoration(
+                  isDense: true,
+                  hintText: '加一只美股：输入代码，如 GOOG',
+                  hintStyle: sans(13, color: C.inkLight),
+                  filled: true,
+                  fillColor: C.card,
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: C.border)),
+                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: C.accent)),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: C.accent, foregroundColor: Colors.white, elevation: 0,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              ),
+              onPressed: widget.busy ? null : _add,
+              child: Text(widget.busy ? '…' : '添加', style: sans(13.5, w: FontWeight.w600, color: Colors.white)),
+            ),
+            if (widget.isCustom) ...[
+              const SizedBox(width: 6),
+              TextButton(
+                onPressed: widget.onReset,
+                child: Text('恢复默认', style: sans(12, color: C.inkSec)),
+              ),
+            ],
+          ],
+        ),
+        if (widget.msg != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6, bottom: 2),
+            child: Text(widget.msg!, style: sans(12.5, color: C.accent)),
+          ),
+        const SizedBox(height: 10),
         Container(
           padding: const EdgeInsets.all(12),
           margin: const EdgeInsets.only(bottom: 14),
           decoration: BoxDecoration(color: C.bgSec, borderRadius: BorderRadius.circular(8), border: Border.all(color: C.border)),
-          child: Text('💡 价格、涨跌幅、均线位置、成交量、52 周位置随数据快照刷新；文字点评基于最近一个交易日收盘信息。',
+          child: Text('💡 自选股存在这台手机上：默认 5 只来自云端快照，自己加的股票由 App 直接拉腾讯行情（均线 / 52 周位置 / PE 照算）。价格、涨跌幅、均线位置、成交量随快照刷新；文字点评基于最近一个交易日收盘信息。',
               style: sans(12.5, color: C.inkSec, h: 1.6)),
         ),
-        ...watch.map((w) {
+        ...widget.watchlist.map((w) {
           final code = w['code'].toString();
           final note = stocks[code] as Map?;
+          final pending = w['pending'] == true;
           return Container(
             margin: const EdgeInsets.only(bottom: 14),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), border: Border.all(color: C.border)),
@@ -899,7 +1071,7 @@ class _Module4 extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Container(
-                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                  padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
                   decoration: const BoxDecoration(color: C.bg, border: Border(bottom: BorderSide(color: C.border))),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -913,34 +1085,51 @@ class _Module4 extends StatelessWidget {
                             decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(4), border: Border.all(color: C.border)),
                             child: Text(code, style: mono(11.5, color: C.inkLight)),
                           ),
+                          if (w['local'] == true) ...[
+                            const SizedBox(width: 6),
+                            Text('本机', style: sans(10, color: C.inkLight)),
+                          ],
                           const Spacer(),
-                          Text('\$${fmtNum(w['price'] as num?)}', style: mono(20, w: FontWeight.w600)),
-                          const SizedBox(width: 8),
-                          Text(fmtPct(w['chgPct'] as num?), style: mono(13.5, w: FontWeight.w700, color: chgColor(w['chgPct'] as num?))),
+                          if (!pending) ...[
+                            Text('\$${fmtNum(w['price'] as num?)}', style: mono(20, w: FontWeight.w600)),
+                            const SizedBox(width: 8),
+                            Text(fmtPct(w['chgPct'] as num?), style: mono(13.5, w: FontWeight.w700, color: chgColor(w['chgPct'] as num?))),
+                          ] else
+                            Text('加载中…', style: sans(12, color: C.inkLight)),
+                          const SizedBox(width: 4),
+                          InkWell(
+                            borderRadius: BorderRadius.circular(6),
+                            onTap: () => widget.onRemove(code),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                              child: Text('删除', style: sans(11.5, color: C.inkLight)),
+                            ),
+                          ),
                         ],
                       ),
                     ],
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (note != null) ...[
-                        _stockRow('最新动态：', note['latest']?.toString() ?? ''),
-                        _stockRow('基本面：', note['fundamental']?.toString() ?? ''),
-                        _stockRow('估值：', note['peNote']?.toString() ?? ''),
-                        _stockRow('结论：', note['verdict']?.toString() ?? ''),
-                      ] else
-                        _stockRow('最新动态：', '填好 API Key 后，AI 会为每只自选股写「最新动态 / 基本面 / 估值 / 结论」。'),
-                      const Divider(height: 22, color: C.border),
-                      _stockRow('技术面：', _tech(w)),
-                      _stockRow('资金面：', _funds(w)),
-                      _stockRow('52 周位置：', _pos(w) + (w['pe'] != null ? '；PE（滚动）约 ${(w['pe'] as num).toStringAsFixed(1)} 倍。' : '')),
-                    ],
+                if (!pending)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (note != null) ...[
+                          _stockRow('最新动态：', note['latest']?.toString() ?? ''),
+                          _stockRow('基本面：', note['fundamental']?.toString() ?? ''),
+                          _stockRow('估值：', note['peNote']?.toString() ?? ''),
+                          _stockRow('结论：', note['verdict']?.toString() ?? ''),
+                        ] else
+                          _stockRow('最新动态：', '填好 API Key 后点「保存并生成今日点评」，AI 会为每只自选股（含新加的）写「最新动态 / 基本面 / 估值 / 结论」。'),
+                        const Divider(height: 22, color: C.border),
+                        _stockRow('技术面：', _tech(w)),
+                        _stockRow('资金面：', _funds(w)),
+                        _stockRow('52 周位置：', _pos(w) + (w['pe'] != null ? '；PE（滚动）约 ${(w['pe'] as num).toStringAsFixed(1)} 倍。' : '')),
+                      ],
+                    ),
                   ),
-                ),
               ],
             ),
           );
@@ -994,11 +1183,17 @@ class _Module4 extends StatelessWidget {
     final hi = w['hi52'] as num?, lo = w['lo52'] as num?;
     if (pos == null) return '52 周区间数据不足。';
     String where;
-    if (pos >= 85) where = '靠近 52 周高位';
-    else if (pos >= 60) where = '偏高位';
-    else if (pos >= 40) where = '区间中段';
-    else if (pos >= 15) where = '偏低位';
-    else where = '贴近 52 周底';
+    if (pos >= 85) {
+      where = '靠近 52 周高位';
+    } else if (pos >= 60) {
+      where = '偏高位';
+    } else if (pos >= 40) {
+      where = '区间中段';
+    } else if (pos >= 15) {
+      where = '偏低位';
+    } else {
+      where = '贴近 52 周底';
+    }
     return '$where（${pos.toStringAsFixed(0)}%，区间 \$${fmtNum(lo)} – \$${fmtNum(hi)}）。';
   }
 }

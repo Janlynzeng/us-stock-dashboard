@@ -38,7 +38,7 @@ String _schema() => '''{
              "chain": "记一条链就够了（≤120字）"}
 }''';
 
-Map<String, dynamic> buildSnapshot(Map<String, dynamic> d) {
+Map<String, dynamic> buildSnapshot(Map<String, dynamic> d, {List<Map<String, dynamic>>? watchlist}) {
   final m = (d['metrics'] as Map?)?.cast<String, dynamic>() ?? {};
   return {
     'marketDate': d['marketDate'],
@@ -58,7 +58,7 @@ Map<String, dynamic> buildSnapshot(Map<String, dynamic> d) {
     },
     'sectors': d['sectors'],
     'hot': (d['hot'] as List? ?? []).map((e) => {'rank': e['rank'], 'code': e['code'], 'name': e['name'], 'price': e['price'], 'chgPct': e['chgPct'], 'heat': e['heat']}).toList(),
-    'watchlist': (d['watchlist'] as List? ?? []).map((e) => {
+    'watchlist': (watchlist ?? (d['watchlist'] as List? ?? []).cast<Map<String, dynamic>>()).map((e) => {
           'code': e['code'], 'name': e['name'], 'price': e['price'], 'chgPct': e['chgPct'], 'hi52': e['hi52'], 'lo52': e['lo52'],
           'pos52': e['pos52'], 'pe': e['pe'], 'ma5': e['ma5'], 'ma20': e['ma20'], 'ma60': e['ma60'],
           'vol': e['vol'], 'volAvg5': e['volAvg5'],
@@ -67,8 +67,8 @@ Map<String, dynamic> buildSnapshot(Map<String, dynamic> d) {
   };
 }
 
-List<Map<String, String>> buildMessages(Map<String, dynamic> data) {
-  final snap = jsonEncode(buildSnapshot(data));
+List<Map<String, String>> buildMessages(Map<String, dynamic> data, {List<Map<String, dynamic>>? watchlist}) {
+  final snap = jsonEncode(buildSnapshot(data, watchlist: watchlist));
   final news = (data['news'] as List? ?? []).take(24).map((e) => '- [${e['source']}] ${e['title']}').join('\n');
   final user = '''【快照】（唯一允许使用的数字来源）
 $snap
@@ -132,9 +132,9 @@ String _norm(String s) {
 }
 
 /// 文字里出现的「大数字」（带小数或 ≥100）必须能在快照里找到
-List<String> checkNumbers(Map<String, dynamic> editorial, Map<String, dynamic> data) {
+List<String> checkNumbers(Map<String, dynamic> editorial, Map<String, dynamic> data, {List<Map<String, dynamic>>? watchlist}) {
   final allowed = <String>{};
-  _collectNumbers(buildSnapshot(data), allowed);
+  _collectNumbers(buildSnapshot(data, watchlist: watchlist), allowed);
   // 允许常见小整数 & 年份/日期/字数
   for (var i = 0; i <= 40; i++) {
     allowed.add('$i');
@@ -167,14 +167,14 @@ List<String> checkNumbers(Map<String, dynamic> editorial, Map<String, dynamic> d
   return issues.toList();
 }
 
-Future<EditorialResult> generateEditorial(Map<String, dynamic> data, AppSettings s, {String extra = ''}) async {
+Future<EditorialResult> generateEditorial(Map<String, dynamic> data, AppSettings s, {String extra = '', List<Map<String, dynamic>>? watchlist}) async {
   if (s.apiKey.trim().isEmpty) {
     return EditorialResult(null, [], '还没有填 API Key');
   }
   final base = s.baseUrl.trim().replaceAll(RegExp(r'/+$'), '');
   final uri = Uri.parse('$base/chat/completions');
   try {
-    final messages = buildMessages(data);
+    final messages = buildMessages(data, watchlist: watchlist);
     if (extra.isNotEmpty) {
       messages.last['content'] = (messages.last['content'] ?? '') + '\n\n【额外要求】' + extra;
     }
@@ -196,7 +196,7 @@ Future<EditorialResult> generateEditorial(Map<String, dynamic> data, AppSettings
     if (content == null) return EditorialResult(null, [], '接口没有返回内容');
     final ed = extractJson(content);
     if (ed == null) return EditorialResult(null, [], '模型输出不是合法 JSON');
-    final issues = checkNumbers(ed, data);
+    final issues = checkNumbers(ed, data, watchlist: watchlist);
     return EditorialResult(ed, issues, null);
   } catch (e) {
     return EditorialResult(null, [], '请求失败：$e');
