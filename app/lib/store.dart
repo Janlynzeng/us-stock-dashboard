@@ -4,7 +4,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-const String kDefaultDataUrl = 'https://banoni1.github.io/us-stock-dashboard/data.json';
+const String kDefaultDataUrl = 'https://janlynzeng.github.io/us-stock-dashboard/data.json';
 const String kDefaultBaseUrl = 'https://cf.api.fan/v1';
 const String kDefaultModel = 'deepseek-chat';
 
