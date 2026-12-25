@@ -574,8 +574,12 @@ class _ModuleCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          InkWell(
+          Material(
+            color: Colors.transparent,
+            child: InkWell(
             onTap: onToggle,
+            splashColor: C.accent.withValues(alpha: 0.06),
+            highlightColor: C.bgSec.withValues(alpha: 0.5),
             child: Container(
               padding: EdgeInsets.fromLTRB(18, expanded ? 18 : 14, 12, expanded ? 14 : 14),
               decoration: BoxDecoration(
@@ -618,6 +622,7 @@ class _ModuleCard extends StatelessWidget {
                 ],
               ),
             ),
+          ),
           ),
           AnimatedSize(
             duration: const Duration(milliseconds: 220),
