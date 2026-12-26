@@ -1,0 +1,602 @@
+{
+ "generatedAt": "2026-12-26T10:29:35+08:00",
+ "marketDate": "2026-12-24",
+ "indices": [
+  {
+   "id": "INX",
+   "name": "标普500",
+   "en": "S&P 500",
+   "value": 7430.93,
+   "prev": 7378.44,
+   "chg": 52.49,
+   "chgPct": 0.71,
+   "high": 7436.59,
+   "low": 7393.87
+  },
+  {
+   "id": "IXIC",
+   "name": "纳斯达克",
+   "en": "NASDAQ",
+   "value": 25187.15,
+   "prev": 25028.96,
+   "chg": 158.19,
+   "chgPct": 0.63,
+   "high": 25258.41,
+   "low": 25108.72
+  },
+  {
+   "id": "DJI",
+   "name": "道琼斯",
+   "en": "Dow Jones",
+   "value": 50539.15,
+   "prev": 50106.46,
+   "chg": 432.69,
+   "chgPct": 0.86,
+   "high": 50554.51,
+   "low": 50223.47
+  }
+ ],
+ "vix": {
+  "value": 14.82,
+  "chg": null,
+  "chgPct": 0.0,
+  "prev": null
+ },
+ "cryptoFng": {
+  "value": 15,
+  "label": "Extreme Fear",
+  "prev": 15
+ },
+ "metrics": {
+  "us10y": {
+   "value": 5.04,
+   "chgPp": 0.01,
+   "date": "12/24/2026"
+  },
+  "us2y": {
+   "value": 4.85,
+   "chgPp": -0.01,
+   "date": "12/24/2026"
+  },
+  "spread": {
+   "value": 0.19
+  },
+  "dxy": {
+   "value": 106.064,
+   "chg": null,
+   "chgPct": null,
+   "decimals": 3,
+   "name": "ICE U.S. Dollar Index"
+  },
+  "wti": {
+   "value": 80.63,
+   "chg": -0.66,
+   "chgPct": -0.81,
+   "decimals": 2,
+   "name": "WTI Crude (Feb'27)"
+  },
+  "gold": {
+   "value": 3651.5,
+   "chg": 32.9,
+   "chgPct": 0.91,
+   "decimals": 2,
+   "name": "Gold COMEX (Feb'27)"
+  },
+  "btc": {
+   "value": 50040.6,
+   "chg": 255.47,
+   "chgPct": 0.51,
+   "decimals": 0,
+   "name": "Bitcoin/US Dollar FX Spot Rate"
+  },
+  "fedFunds": {
+   "range": "4.00-4.25%",
+   "note": "12/9 加息 25 基点，年内第二次"
+  },
+  "effr": null,
+  "corePce": {
+   "month": "2026-10",
+   "yoy": 3.3,
+   "note": "10 月数据，2023/11 来最快（BEA，手动月度更新）"
+  },
+  "corePceSource": "BEA（config 兜底）"
+ },
+ "sectors": [
+  {
+   "code": "XLC",
+   "name": "通信服务",
+   "price": 118.03,
+   "chgPct": 1.21
+  },
+  {
+   "code": "XLRE",
+   "name": "房地产",
+   "price": 45.17,
+   "chgPct": 1.19
+  },
+  {
+   "code": "XLF",
+   "name": "金融",
+   "price": 56.1,
+   "chgPct": 1.04
+  },
+  {
+   "code": "XLV",
+   "name": "医疗保健",
+   "price": 181.48,
+   "chgPct": 0.96
+  },
+  {
+   "code": "XLE",
+   "name": "能源",
+   "price": 62.08,
+   "chgPct": 0.88
+  },
+  {
+   "code": "XLB",
+   "name": "原材料",
+   "price": 49.73,
+   "chgPct": 0.85
+  },
+  {
+   "code": "XLU",
+   "name": "公用事业",
+   "price": 43.69,
+   "chgPct": 0.78
+  },
+  {
+   "code": "XLP",
+   "name": "必需消费",
+   "price": 89.01,
+   "chgPct": 0.72
+  },
+  {
+   "code": "XLI",
+   "name": "工业",
+   "price": 169.66,
+   "chgPct": 0.65
+  },
+  {
+   "code": "XLY",
+   "name": "可选消费",
+   "price": 119.01,
+   "chgPct": 0.52
+  },
+  {
+   "code": "XLK",
+   "name": "信息技术",
+   "price": 167.56,
+   "chgPct": 0.45
+  }
+ ],
+ "hot": [
+  {
+   "rank": 1,
+   "code": "NVDA",
+   "name": "英伟达",
+   "price": 141.83,
+   "chgPct": 0.72,
+   "heat": 89.0,
+   "heatPrev": 1.0,
+   "tradeIndex": 100.0,
+   "searchIndex": 67.0,
+   "newsIndex": 100.0,
+   "newsTitle": "英伟达RTX 60系新显卡爆料密集涌现，两周后会有惊喜吗？"
+  },
+  {
+   "rank": 2,
+   "code": "ANT",
+   "name": "Anthropic",
+   "price": 157.05,
+   "chgPct": 2.71,
+   "heat": 79.0,
+   "heatPrev": -1.0,
+   "tradeIndex": 85.0,
+   "searchIndex": 100.0,
+   "newsIndex": 53.0,
+   "newsTitle": "斯坦福研究员称Claude Opus悄悄删掉蛋白质训练序列，既不拒答也不提示"
+  },
+  {
+   "rank": 3,
+   "code": "SPCX",
+   "name": "SpaceX",
+   "price": 155.15,
+   "chgPct": 0.15,
+   "heat": 38.0,
+   "heatPrev": -1.0,
+   "tradeIndex": 45.0,
+   "searchIndex": 35.0,
+   "newsIndex": 34.0,
+   "newsTitle": "英伟达、SpaceX加入“前沿模型论坛”，特朗普政府推动AI巨头建立事故上报机制"
+  },
+  {
+   "rank": 4,
+   "code": "TSLA",
+   "name": "特斯拉",
+   "price": 393.52,
+   "chgPct": -0.13,
+   "heat": 30.0,
+   "heatPrev": 3.0,
+   "tradeIndex": 41.0,
+   "searchIndex": 27.0,
+   "newsIndex": 21.0,
+   "newsTitle": null
+  },
+  {
+   "rank": 5,
+   "code": "GOOG",
+   "name": "谷歌-C",
+   "price": 289.2,
+   "chgPct": 1.3,
+   "heat": 25.0,
+   "heatPrev": 6.0,
+   "tradeIndex": 45.0,
+   "searchIndex": 20.0,
+   "newsIndex": 9.0,
+   "newsTitle": null
+  }
+ ],
+ "hotAt": "2026-12-26T10:29:35+08:00",
+ "watchlist": [
+  {
+   "code": "AAPL",
+   "name": "苹果",
+   "enName": "Apple Inc.",
+   "price": 345.67,
+   "prev": 342.43,
+   "chg": 3.24,
+   "chgPct": 0.95,
+   "hi52": 360.83,
+   "lo52": 242.57,
+   "pe": 38.49,
+   "mktCap": 50233.39352,
+   "ma5": 341.88,
+   "ma20": 343.42,
+   "ma60": 344.23,
+   "vol": 12929927.0,
+   "volAvg5": 60982692,
+   "pos52": 87.2,
+   "bars": 70
+  },
+  {
+   "code": "TSLA",
+   "name": "特斯拉",
+   "enName": "Tesla, Inc.",
+   "price": 393.52,
+   "prev": 394.02,
+   "chg": -0.5,
+   "chgPct": -0.13,
+   "hi52": 489.09,
+   "lo52": 297.38,
+   "pe": 364.37,
+   "mktCap": 15554.89307,
+   "ma5": 392.91,
+   "ma20": 385.5,
+   "ma60": 381.47,
+   "vol": 13762933.0,
+   "volAvg5": 30105505,
+   "pos52": 50.1,
+   "bars": 70
+  },
+  {
+   "code": "NVDA",
+   "name": "英伟达",
+   "enName": "Nvidia Corporation",
+   "price": 141.83,
+   "prev": 140.81,
+   "chg": 1.02,
+   "chgPct": 0.72,
+   "hi52": 242.98,
+   "lo52": 118.25,
+   "pe": 28.94,
+   "mktCap": 34039.2,
+   "ma5": 140.05,
+   "ma20": 137.58,
+   "ma60": 177.95,
+   "vol": 116821516.0,
+   "volAvg5": 283874323,
+   "pos52": 18.9,
+   "bars": 70
+  },
+  {
+   "code": "MSFT",
+   "name": "微软",
+   "enName": "Microsoft Corporation",
+   "price": 466.63,
+   "prev": 460.21,
+   "chg": 6.42,
+   "chgPct": 1.4,
+   "hi52": 558.09,
+   "lo52": 347.87,
+   "pe": 26.0,
+   "mktCap": 34652.85164,
+   "ma5": 459.33,
+   "ma20": 456.63,
+   "ma60": 501.22,
+   "vol": 7264202.0,
+   "volAvg5": 31545590,
+   "pos52": 56.5,
+   "bars": 70
+  },
+  {
+   "code": "AMZN",
+   "name": "亚马逊",
+   "enName": "Amazon.Com, Inc.",
+   "price": 274.21,
+   "prev": 273.24,
+   "chg": 0.97,
+   "chgPct": 0.35,
+   "hi52": 287.2,
+   "lo52": 196.0,
+   "pe": 38.24,
+   "mktCap": 29650.70655,
+   "ma5": 270.86,
+   "ma20": 259.69,
+   "ma60": 257.35,
+   "vol": 13949829.0,
+   "volAvg5": 48479733,
+   "pos52": 85.8,
+   "bars": 70
+  }
+ ],
+ "calendar": [
+  {
+   "date": "2026-12-23",
+   "md": "12/23",
+   "weekday": "周三",
+   "title": "核心 PCE + Q3 GDP 二次值",
+   "desc": "21:30 公布三季度 GDP 二次值、个人收支与 11 月核心 PCE 通胀。",
+   "source": "新华社、Vista Partners"
+  },
+  {
+   "date": "2026-12-24",
+   "md": "12/24",
+   "weekday": "周四",
+   "title": "圣诞前夕半日市",
+   "desc": "美股提前收盘，假期流动性偏薄，成交集中在少数权重股。",
+   "source": "东方财富"
+  },
+  {
+   "date": "2026-12-25",
+   "md": "12/25",
+   "weekday": "周五",
+   "title": "圣诞节休市",
+   "desc": "美股全天休市，无交易，消息面积累到开盘一次性反映。",
+   "source": "东方财富"
+  },
+  {
+   "date": "2027-01-27",
+   "md": "1/27",
+   "weekday": "周三",
+   "title": "2027 年首次 FOMC",
+   "desc": "CME 数据显示 1 月加息 25 个基点概率约 85%，3 月再加约 60%。",
+   "source": "汇通网、CME FedWatch"
+  }
+ ],
+ "news": [
+  {
+   "title": "AI is accelerating cyberattacks. The playbook looks familiar",
+   "url": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
+   "ts": "Fri, 25 Dec 2026 12:00:01 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
+   "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
+   "ts": "Fri, 25 Dec 2026 00:22:25 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
+   "url": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
+   "ts": "Thu, 24 Dec 2026 16:34:28 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "12 anonymous executives predict the events that will shake up sports and media in 2027",
+   "url": "https://www.cnbc.com/2026/12/24/12-executives-predict-events-that-will-shake-up-sports-media-in-2027.html",
+   "ts": "Thu, 24 Dec 2026 14:18:35 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Business is booming in the year-round Christmas town",
+   "url": "https://www.cnbc.com/2026/12/24/frankenmuth-michigan-christmas-tourism.html",
+   "ts": "Thu, 24 Dec 2026 22:35:24 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "States launch home energy rebates after hiatus — some consumers can get $14,000 or more",
+   "url": "https://www.cnbc.com/2026/12/23/states-home-energy-rebates-rollout.html",
+   "ts": "Wed, 23 Dec 2026 13:15:02 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
+   "url": "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html",
+   "ts": "Thu, 24 Dec 2026 13:43:10 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Copper faces a $332 billion mining investment gap even as prices slide",
+   "url": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
+   "ts": "Fri, 25 Dec 2026 02:26:05 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
+   "url": "https://www.cnbc.com/2026/12/23/trump-crypto-world-liberty-financial-uae-spy-sheikh.html",
+   "ts": "Wed, 23 Dec 2026 16:40:33 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "From ‘Home Alone’ to ‘The Santa Clause,’ what Christmas movies reveal about an insurance gap",
+   "url": "https://www.cnbc.com/2026/12/24/christmas-movies-long-term-disability-insurance.html",
+   "ts": "Thu, 24 Dec 2026 13:15:01 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Trump signs farm bill into law, shoring up ag safety net and delaying SNAP cuts",
+   "url": "https://www.cnbc.com/2026/12/23/trump-farm-bill.html",
+   "ts": "Wed, 23 Dec 2026 22:19:53 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
+   "url": "https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html",
+   "ts": "Wed, 23 Dec 2026 21:55:01 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Republicans are losing faith in the economy under Trump, surveys show",
+   "url": "https://www.cnbc.com/2026/12/23/republicans-economy-confidence-trump.html",
+   "ts": "Wed, 23 Dec 2026 15:03:18 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "The controversial Rosebank oil field in Britain highlights a global energy tension",
+   "url": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
+   "ts": "Thu, 24 Dec 2026 06:07:43 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
+   "url": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
+   "ts": "Thu, 24 Dec 2026 06:41:17 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+   "ts": "Wed, 23 Dec 2026 15:16:06 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "Japan’s megabanks are betting billions on India’s credit boom",
+   "url": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
+   "ts": "Wed, 23 Dec 2026 05:07:39 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "China&apos;s record-low bond yields are stoking worries of a Japan-style stagnation",
+   "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+   "ts": "Tue, 22 Dec 2026 02:48:32 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
+   "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+   "ts": "Fri, 18 Dec 2026 03:58:03 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
+   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+   "ts": "Thu, 17 Dec 2026 15:09:51 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse",
+   "url": "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html",
+   "ts": "Thu, 17 Dec 2026 08:56:23 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "Singapore non-oil exports growth plunges in November, missing expectations by a wide margin",
+   "url": "https://www.cnbc.com/2026/12/17/singapore-nodx-exports-trade.html",
+   "ts": "Thu, 17 Dec 2026 03:52:12 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "黄金高点回撤34%、创十三年最惨！但华尔街依然看好：2027年或重返5000美元",
+   "url": "https://finance.sina.com.cn/stock/hkstock/hkstocknews/2026-12-26/doc-inkfminp6092466.shtml",
+   "ts": 1798247941,
+   "source": "新浪财经"
+  },
+  {
+   "title": "日本邮政银行称国际汇款系统遭入侵 客户数据泄露",
+   "url": "https://finance.sina.com.cn/world/2026-12-26/doc-inkfminr6665493.shtml",
+   "ts": 1798247676,
+   "source": "新浪财经"
+  },
+  {
+   "title": "经济大省，密集部署！",
+   "url": "https://finance.sina.com.cn/wm/2026-12-26/doc-inkfminr6656732.shtml",
+   "ts": 1798246149,
+   "source": "新浪财经"
+  },
+  {
+   "title": "2027年财政政策更加积极有效重点抓好十方面工作",
+   "url": "https://finance.sina.com.cn/jjxw/2026-12-26/doc-inkfmcet6707819.shtml",
+   "ts": 1798237720,
+   "source": "新浪财经"
+  },
+  {
+   "title": "12月26日隔夜要闻：美股圣诞休市 汇市清淡交投 伊朗寻求摆脱对原油出口的依赖",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfmcek6742923.shtml",
+   "ts": 1798237137,
+   "source": "新浪财经"
+  },
+  {
+   "title": "京冀首条跨省域地铁正式通车",
+   "url": "https://finance.sina.com.cn/jjxw/2026-12-26/doc-inkfmcer6100420.shtml",
+   "ts": 1798234500,
+   "source": "新浪财经"
+  },
+  {
+   "title": "伊拉克武装组织称周四袭击科威特",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfkwwn6828172.shtml",
+   "ts": 1798232508,
+   "source": "新浪财经"
+  },
+  {
+   "title": "伊朗称又有两艘油轮在霍尔木兹海峡附近触雷",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfkwwt6218014.shtml",
+   "ts": 1798232477,
+   "source": "新浪财经"
+  },
+  {
+   "title": "12月26日外盘头条：伊朗旨在摆脱对原油出口的依赖 OpenAI呼吁全面实施AI监管 华尔街看好2027黄金回升",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfkwwn6812640.shtml",
+   "ts": 1798232407,
+   "source": "新浪财经"
+  },
+  {
+   "title": "Coinbase确认企业资金遭黑客攻击",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfkwwv6773332.shtml",
+   "ts": 1798228567,
+   "source": "新浪财经"
+  },
+  {
+   "title": "SpaceX大模型训练按下快进键 马斯克：原本6个多月的任务现在约20天就能完成",
+   "url": "https://finance.sina.com.cn/roll/2026-12-26/doc-inkfksqh0726768.shtml",
+   "ts": 1798224527,
+   "source": "新浪财经"
+  },
+  {
+   "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
+   "url": "https://finance.sina.com.cn/roll/2026-12-26/doc-inkfksqx6845791.shtml",
+   "ts": 1798220026,
+   "source": "新浪财经"
+  },
+  {
+   "title": "圣诞节美股债市全天休市，汇市清淡交投，下周一恢复交易",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfksqh0681560.shtml",
+   "ts": 1798219172,
+   "source": "新浪财经"
+  },
+  {
+   "title": "意大利支付巨头Nexi遭黑客入侵：银行卡详情等交易数据外泄，事态已获控制",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfksqx6833436.shtml",
+   "ts": 1798217896,
+   "source": "新浪财经"
+  }
+ ],
+ "sources": [
+  "腾讯自选股",
+  "CNBC",
+  "美国财政部",
+  "Alternative.me",
+  "富途牛牛",
+  "FRED"
+ ]
+}
