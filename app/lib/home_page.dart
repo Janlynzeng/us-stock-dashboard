@@ -295,13 +295,6 @@ class HomePageState extends State<HomePage> {
     return '';
   }
 
-  void _jumpTo(String key) {
-    final ctx = _keys[key]?.currentContext;
-    if (ctx != null) {
-      Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 400), curve: Curves.easeInOut, alignment: 0.02);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final d = data;
@@ -313,14 +306,8 @@ class HomePageState extends State<HomePage> {
             _Header(
               data: d,
               offline: offline,
-              edBusy: edBusy,
               onSettings: widget.onOpenSettings,
-              onRefresh: () async {
-                await refreshRemote();
-              },
-              onGenerate: () => generate(),
             ),
-            _NavBar(onTap: _jumpTo),
             Expanded(
               child: loading || d == null
                   ? const Center(child: CircularProgressIndicator(color: C.accent))
@@ -429,11 +416,8 @@ Map<String, dynamic>? jsonDecodeOrNull(String s) {
 class _Header extends StatelessWidget {
   final Map<String, dynamic>? data;
   final bool offline;
-  final bool edBusy;
   final VoidCallback onSettings;
-  final Future<void> Function() onRefresh;
-  final VoidCallback onGenerate;
-  const _Header({required this.data, required this.offline, required this.edBusy, required this.onSettings, required this.onRefresh, required this.onGenerate});
+  const _Header({required this.data, required this.offline, required this.onSettings});
 
   @override
   Widget build(BuildContext context) {
@@ -446,101 +430,54 @@ class _Header extends StatelessWidget {
         mdLabel = '最近交易日：${dt.year}年${dt.month}月${dt.day}日（${wd[dt.weekday - 1]}）';
       }
     }
+    final gen = (data?['generatedAt'] as String?) ?? '';
+    String upd = '更新于 —';
+    if (gen.length >= 16) {
+      final d = gen.substring(0, 10);
+      final t = gen.substring(11, 16);
+      upd = '更新于 $d $t';
+    }
     return Container(
       decoration: const BoxDecoration(
         color: C.bg,
         border: Border(bottom: BorderSide(color: C.borderDark)),
       ),
-      padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
-      child: Row(
+      padding: const EdgeInsets.fromLTRB(16, 10, 10, 10),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(8)),
-            child: Text('M', style: serif(18, w: FontWeight.w900, color: Colors.white)),
+          Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(8)),
+                child: Text('M', style: serif(18, w: FontWeight.w900, color: Colors.white)),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(mdLabel, style: sans(14, w: FontWeight.w600, color: C.ink), overflow: TextOverflow.ellipsis),
+              ),
+              IconButton(
+                tooltip: '设置',
+                onPressed: onSettings,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(Icons.settings_outlined, color: C.inkSec, size: 22),
+              ),
+            ],
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('美股新手看板', style: serif(23, w: FontWeight.w900, h: 1.1, ls: -0.3)),
-                Text('US MARKET DAILY BRIEFING', style: sans(10, w: FontWeight.w500, color: C.inkLight, ls: 1.4)),
-                const SizedBox(height: 4),
-                Text('把美股的变化，翻译成小白也能看懂的投资线索', style: sans(12.5, color: C.inkSec)),
-                const SizedBox(height: 6),
-                Text(mdLabel, style: sans(13, w: FontWeight.w600, color: C.ink)),
-                Text(
-                  '价格数据基于美东时间最近一个交易日收盘 · 本页 ${data?['generatedAt'] != null ? (data!['generatedAt'] as String).substring(0, 10) : '—'} 更新${offline ? ' · 当前离线（用缓存）' : ''}',
-                  style: sans(11.5, color: C.inkSec, h: 1.5),
-                ),
-                Row(
-                  children: [
-                    Container(width: 7, height: 7, decoration: const BoxDecoration(color: C.down, shape: BoxShape.circle)),
-                    const SizedBox(width: 5),
-                    Text('每次打开自动刷新最新数据', style: sans(11, w: FontWeight.w500, color: C.down)),
-                  ],
-                ),
-              ],
+          Padding(
+            padding: const EdgeInsets.only(left: 48),
+            child: Text(
+              '$upd${offline ? ' · 当前离线（用缓存）' : ''}',
+              style: sans(11.5, color: C.inkSec, h: 1.4),
             ),
-          ),
-          IconButton(
-            tooltip: '设置',
-            onPressed: onSettings,
-            icon: const Icon(Icons.settings_outlined, color: C.inkSec, size: 22),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _NavBar extends StatelessWidget {
-  final void Function(String key) onTap;
-  const _NavBar({required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    const items = [
-      ['m1', '01', '昨晚市场'],
-      ['m2', '02', '发生什么大事'],
-      ['m3', '03', '大家在交易什么'],
-      ['m4', '04', '我的自选股'],
-      ['m5', '05', '接下来注意什么'],
-      ['m6', '06', '核心指标'],
-    ];
-    return Container(
-      height: 46,
-      color: C.bg,
-      child: ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        scrollDirection: Axis.horizontal,
-        itemCount: items.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
-        itemBuilder: (ctx, i) {
-          return GestureDetector(
-            onTap: () => onTap(items[i][0]),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: C.card,
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: C.border),
-              ),
-              child: Row(
-                children: [
-                  Text(items[i][1], style: mono(10.5, w: FontWeight.w500, color: C.inkLight)),
-                  const SizedBox(width: 5),
-                  Text(items[i][2], style: sans(12.5, w: FontWeight.w500, color: C.inkSec)),
-                ],
-              ),
-            ),
-          );
-        },
       ),
     );
   }
