@@ -219,12 +219,6 @@ class HomePageState extends State<HomePage> {
         _expanded.add(key);
       }
     });
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final ctx = _keys[key]?.currentContext;
-      if (ctx != null && _expanded.contains(key)) {
-        Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 250), curve: Curves.easeInOut, alignment: 0.02);
-      }
-    });
   }
 
   /// 收起时标题栏下面那一行关键数字摘要
@@ -483,7 +477,7 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _ModuleCard extends StatelessWidget {
+class _ModuleCard extends StatefulWidget {
   final String num;
   final String en;
   final String title;
@@ -497,8 +491,48 @@ class _ModuleCard extends StatelessWidget {
   });
 
   @override
+  State<_ModuleCard> createState() => _ModuleCardState();
+}
+
+class _ModuleCardState extends State<_ModuleCard> with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl;
+  late final Animation<double> _size;
+  late final Animation<double> _fade;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 280),
+      value: widget.expanded ? 1 : 0,
+    );
+    _size = CurvedAnimation(parent: _ctrl, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
+    _fade = CurvedAnimation(parent: _ctrl, curve: const Interval(0.15, 1.0, curve: Curves.easeOut), reverseCurve: const Interval(0.0, 0.85, curve: Curves.easeIn));
+  }
+
+  @override
+  void didUpdateWidget(covariant _ModuleCard old) {
+    super.didUpdateWidget(old);
+    if (widget.expanded != old.expanded) {
+      if (widget.expanded) {
+        _ctrl.forward();
+      } else {
+        _ctrl.reverse();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final showSummary = !expanded && (summary ?? '').isNotEmpty;
+    final expanded = widget.expanded;
+    final showSummary = !expanded && (widget.summary ?? '').isNotEmpty;
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
@@ -514,63 +548,71 @@ class _ModuleCard extends StatelessWidget {
           Material(
             color: Colors.transparent,
             child: InkWell(
-            onTap: onToggle,
-            splashColor: C.accent.withValues(alpha: 0.06),
-            highlightColor: C.bgSec.withValues(alpha: 0.5),
-            child: Container(
-              padding: EdgeInsets.fromLTRB(18, expanded ? 18 : 14, 12, expanded ? 14 : 14),
-              decoration: BoxDecoration(
-                border: expanded ? const Border(bottom: BorderSide(color: C.border)) : null,
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 42,
-                    height: 42,
-                    alignment: Alignment.center,
-                    decoration: const BoxDecoration(color: C.ink, shape: BoxShape.circle),
-                    child: Text(num, style: serif(18, w: FontWeight.w900, color: Colors.white)),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(en.toUpperCase(), style: sans(10, w: FontWeight.w600, color: C.inkLight, ls: 1.4)),
-                        Text(title, style: serif(19, w: FontWeight.w700, h: 1.3)),
-                        if (showSummary) ...[
-                          const SizedBox(height: 4),
-                          Text(summary!, style: mono(11.5, w: FontWeight.w500, color: C.inkSec, h: 1.5)),
+              onTap: widget.onToggle,
+              splashColor: C.accent.withValues(alpha: 0.06),
+              highlightColor: C.bgSec.withValues(alpha: 0.5),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 280),
+                curve: Curves.easeOutCubic,
+                padding: const EdgeInsets.fromLTRB(18, 14, 12, 14),
+                decoration: BoxDecoration(
+                  border: Border(bottom: BorderSide(color: expanded ? C.border : Colors.transparent)),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 42,
+                      height: 42,
+                      alignment: Alignment.center,
+                      decoration: const BoxDecoration(color: C.ink, shape: BoxShape.circle),
+                      child: Text(widget.num, style: serif(18, w: FontWeight.w900, color: Colors.white)),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(widget.en.toUpperCase(), style: sans(10, w: FontWeight.w600, color: C.inkLight, ls: 1.4)),
+                          Text(widget.title, style: serif(19, w: FontWeight.w700, h: 1.3)),
+                          if (showSummary) ...[
+                            const SizedBox(height: 4),
+                            Text(widget.summary!, style: mono(11.5, w: FontWeight.w500, color: C.inkSec, h: 1.5)),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 6),
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: AnimatedRotation(
-                      turns: expanded ? 0.5 : 0,
-                      duration: const Duration(milliseconds: 220),
-                      curve: Curves.easeInOut,
-                      child: const Icon(Icons.keyboard_arrow_down, size: 22, color: C.inkLight),
+                    const SizedBox(width: 6),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: AnimatedBuilder(
+                        animation: _ctrl,
+                        builder: (_, __) => Transform.rotate(
+                          angle: _ctrl.value * 3.141592653589793,
+                          child: const Icon(Icons.keyboard_arrow_down, size: 22, color: C.inkLight),
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
-          ),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeInOut,
-            alignment: Alignment.topCenter,
-            child: expanded
-                ? Padding(
+          ClipRect(
+            child: SizeTransition(
+              sizeFactor: _size,
+              axisAlignment: -1.0,
+              child: FadeTransition(
+                opacity: _fade,
+                child: IgnorePointer(
+                  ignoring: !expanded,
+                  child: Padding(
                     padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
-                    child: child,
-                  )
-                : const SizedBox(width: double.infinity, height: 0),
+                    child: widget.child,
+                  ),
+                ),
+              ),
+            ),
           ),
         ],
       ),
@@ -1133,14 +1175,7 @@ class _Module4State extends State<_Module4> {
             padding: const EdgeInsets.only(top: 6, bottom: 2),
             child: Text(widget.msg!, style: sans(12.5, color: C.accent)),
           ),
-        const SizedBox(height: 10),
-        Container(
-          padding: const EdgeInsets.all(12),
-          margin: const EdgeInsets.only(bottom: 14),
-          decoration: BoxDecoration(color: C.bgSec, borderRadius: BorderRadius.circular(8), border: Border.all(color: C.border)),
-          child: Text('💡 自选股存在这台手机上：默认 5 只来自云端快照，自己加的股票由 App 直接拉腾讯行情（均线 / 52 周位置 / PE 照算）。价格、涨跌幅、均线位置、成交量随快照刷新；文字点评基于最近一个交易日收盘信息。',
-              style: sans(12.5, color: C.inkSec, h: 1.6)),
-        ),
+        const SizedBox(height: 4),
         ...widget.watchlist.map((w) {
           final code = w['code'].toString();
           final note = stocks[code] as Map?;
@@ -1153,32 +1188,37 @@ class _Module4State extends State<_Module4> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Container(
-                  padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+                  padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
                   decoration: const BoxDecoration(color: C.bg, border: Border(bottom: BorderSide(color: C.border))),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Row(
                         children: [
-                          Text(w['name'].toString(), style: serif(18, w: FontWeight.w700)),
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(4), border: Border.all(color: C.border)),
-                            child: Text(code, style: mono(11.5, color: C.inkLight)),
+                          Expanded(
+                            child: Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    w['name'].toString(),
+                                    style: serif(18, w: FontWeight.w700),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(4), border: Border.all(color: C.border)),
+                                  child: Text(code, style: mono(11.5, color: C.inkLight)),
+                                ),
+                                if (w['local'] == true) ...[
+                                  const SizedBox(width: 6),
+                                  Text('本机', style: sans(10, color: C.inkLight)),
+                                ],
+                              ],
+                            ),
                           ),
-                          if (w['local'] == true) ...[
-                            const SizedBox(width: 6),
-                            Text('本机', style: sans(10, color: C.inkLight)),
-                          ],
-                          const Spacer(),
-                          if (!pending) ...[
-                            Text('\$${fmtNum(w['price'] as num?)}', style: mono(20, w: FontWeight.w600)),
-                            const SizedBox(width: 8),
-                            Text(fmtPct(w['chgPct'] as num?), style: mono(13.5, w: FontWeight.w700, color: chgColor(w['chgPct'] as num?))),
-                          ] else
-                            Text('加载中…', style: sans(12, color: C.inkLight)),
-                          const SizedBox(width: 4),
                           InkWell(
                             borderRadius: BorderRadius.circular(6),
                             onTap: () => widget.onRemove(code),
@@ -1189,6 +1229,18 @@ class _Module4State extends State<_Module4> {
                           ),
                         ],
                       ),
+                      const SizedBox(height: 6),
+                      if (!pending)
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Text('\$${fmtNum(w['price'] as num?)}', style: mono(20, w: FontWeight.w600)),
+                            const SizedBox(width: 8),
+                            Text(fmtPct(w['chgPct'] as num?), style: mono(13.5, w: FontWeight.w700, color: chgColor(w['chgPct'] as num?))),
+                          ],
+                        )
+                      else
+                        Text('加载中…', textAlign: TextAlign.right, style: sans(12, color: C.inkLight)),
                     ],
                   ),
                 ),
