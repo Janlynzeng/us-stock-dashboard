@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T10:29:35+08:00",
+ "generatedAt": "2026-12-27T09:45:37+08:00",
  "marketDate": "2026-12-24",
  "indices": [
   {
@@ -43,7 +43,7 @@
   "prev": null
  },
  "cryptoFng": {
-  "value": 15,
+  "value": 16,
   "label": "Extreme Fear",
   "prev": 15
  },
@@ -83,9 +83,9 @@
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 50040.6,
-   "chg": 255.47,
-   "chgPct": 0.51,
+   "value": 49242.42,
+   "chg": 41.05,
+   "chgPct": 0.08,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -176,10 +176,10 @@
    "name": "英伟达",
    "price": 141.83,
    "chgPct": 0.72,
-   "heat": 89.0,
-   "heatPrev": 1.0,
-   "tradeIndex": 100.0,
-   "searchIndex": 67.0,
+   "heat": 67.0,
+   "heatPrev": 0.0,
+   "tradeIndex": 0.0,
+   "searchIndex": 100.0,
    "newsIndex": 100.0,
    "newsTitle": "英伟达RTX 60系新显卡爆料密集涌现，两周后会有惊喜吗？"
   },
@@ -189,54 +189,54 @@
    "name": "Anthropic",
    "price": 157.05,
    "chgPct": 2.71,
-   "heat": 79.0,
-   "heatPrev": -1.0,
-   "tradeIndex": 85.0,
-   "searchIndex": 100.0,
-   "newsIndex": 53.0,
-   "newsTitle": "斯坦福研究员称Claude Opus悄悄删掉蛋白质训练序列，既不拒答也不提示"
+   "heat": 55.0,
+   "heatPrev": 0.0,
+   "tradeIndex": 0.0,
+   "searchIndex": 95.0,
+   "newsIndex": 70.0,
+   "newsTitle": "Anthropic股价自首次公开募股以来大幅上涨，但2027年关键风险隐现"
   },
   {
    "rank": 3,
+   "code": "MU",
+   "name": "美光科技",
+   "price": 760.19,
+   "chgPct": -1.41,
+   "heat": 24.0,
+   "heatPrev": 21.0,
+   "tradeIndex": 0.0,
+   "searchIndex": 44.0,
+   "newsIndex": 27.0,
+   "newsTitle": "The S&P 500's Earnings Growth Runs Through Nvidia and Micron - for Now"
+  },
+  {
+   "rank": 4,
    "code": "SPCX",
    "name": "SpaceX",
    "price": 155.15,
    "chgPct": 0.15,
-   "heat": 38.0,
-   "heatPrev": -1.0,
-   "tradeIndex": 45.0,
-   "searchIndex": 35.0,
-   "newsIndex": 34.0,
-   "newsTitle": "英伟达、SpaceX加入“前沿模型论坛”，特朗普政府推动AI巨头建立事故上报机制"
-  },
-  {
-   "rank": 4,
-   "code": "TSLA",
-   "name": "特斯拉",
-   "price": 393.52,
-   "chgPct": -0.13,
-   "heat": 30.0,
-   "heatPrev": 3.0,
-   "tradeIndex": 41.0,
-   "searchIndex": 27.0,
-   "newsIndex": 21.0,
-   "newsTitle": null
+   "heat": 21.0,
+   "heatPrev": 21.0,
+   "tradeIndex": 0.0,
+   "searchIndex": 25.0,
+   "newsIndex": 37.0,
+   "newsTitle": "埃隆·马斯克表示，应将Grok机器人视为“超级聪明、敬业的员工”，并希望用户向AI代理提出“最棘手的问题”"
   },
   {
    "rank": 5,
-   "code": "GOOG",
-   "name": "谷歌-C",
-   "price": 289.2,
-   "chgPct": 1.3,
-   "heat": 25.0,
-   "heatPrev": 6.0,
-   "tradeIndex": 45.0,
-   "searchIndex": 20.0,
-   "newsIndex": 9.0,
-   "newsTitle": null
+   "code": "SNDK",
+   "name": "闪迪",
+   "price": 87.46,
+   "chgPct": 0.17,
+   "heat": 16.0,
+   "heatPrev": 24.0,
+   "tradeIndex": 0.0,
+   "searchIndex": 30.0,
+   "newsIndex": 20.0,
+   "newsTitle": "闪迪和超微电脑是标普500指数2027年的最佳 bargain 吗？"
   }
  ],
- "hotAt": "2026-12-26T10:29:35+08:00",
+ "hotAt": "2026-12-27T09:45:37+08:00",
  "watchlist": [
   {
    "code": "AAPL",
@@ -375,9 +375,21 @@
  ],
  "news": [
   {
-   "title": "AI is accelerating cyberattacks. The playbook looks familiar",
-   "url": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
-   "ts": "Fri, 25 Dec 2026 12:00:01 GMT",
+   "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+   "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
+   "ts": "Sat, 26 Dec 2026 06:00:01 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
+   "url": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html",
+   "ts": "Sat, 26 Dec 2026 21:04:40 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Buffett&apos;s children remain in control at Berkshire... for now",
+   "url": "https://www.cnbc.com/2026/12/26/buffetts-children-remain-in-control-at-berkshire-for-now.html",
+   "ts": "Sat, 26 Dec 2026 13:52:10 GMT",
    "source": "CNBC"
   },
   {
@@ -387,21 +399,15 @@
    "source": "CNBC"
   },
   {
-   "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
-   "url": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
-   "ts": "Thu, 24 Dec 2026 16:34:28 GMT",
-   "source": "CNBC"
-  },
-  {
    "title": "12 anonymous executives predict the events that will shake up sports and media in 2027",
    "url": "https://www.cnbc.com/2026/12/24/12-executives-predict-events-that-will-shake-up-sports-media-in-2027.html",
    "ts": "Thu, 24 Dec 2026 14:18:35 GMT",
    "source": "CNBC"
   },
   {
-   "title": "Business is booming in the year-round Christmas town",
-   "url": "https://www.cnbc.com/2026/12/24/frankenmuth-michigan-christmas-tourism.html",
-   "ts": "Thu, 24 Dec 2026 22:35:24 GMT",
+   "title": "Tech CEO’s top interview tip: Be ready to explain how you caught AI mistakes",
+   "url": "https://www.cnbc.com/2026/12/24/job-interview-ai-skills-2027.html",
+   "ts": "Fri, 25 Dec 2026 01:00:01 GMT",
    "source": "CNBC"
   },
   {
@@ -411,9 +417,9 @@
    "source": "CNBC"
   },
   {
-   "title": "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
-   "url": "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html",
-   "ts": "Thu, 24 Dec 2026 13:43:10 GMT",
+   "title": "From ‘Home Alone’ to ‘The Santa Clause,’ what Christmas movies reveal about an insurance gap",
+   "url": "https://www.cnbc.com/2026/12/24/christmas-movies-long-term-disability-insurance.html",
+   "ts": "Thu, 24 Dec 2026 13:15:01 GMT",
    "source": "CNBC"
   },
   {
@@ -423,15 +429,21 @@
    "source": "CNBC"
   },
   {
-   "title": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
-   "url": "https://www.cnbc.com/2026/12/23/trump-crypto-world-liberty-financial-uae-spy-sheikh.html",
-   "ts": "Wed, 23 Dec 2026 16:40:33 GMT",
+   "title": "Business is booming in the year-round Christmas town",
+   "url": "https://www.cnbc.com/2026/12/24/frankenmuth-michigan-christmas-tourism.html",
+   "ts": "Thu, 24 Dec 2026 22:35:24 GMT",
    "source": "CNBC"
   },
   {
-   "title": "From ‘Home Alone’ to ‘The Santa Clause,’ what Christmas movies reveal about an insurance gap",
-   "url": "https://www.cnbc.com/2026/12/24/christmas-movies-long-term-disability-insurance.html",
-   "ts": "Thu, 24 Dec 2026 13:15:01 GMT",
+   "title": "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
+   "url": "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html",
+   "ts": "Thu, 24 Dec 2026 13:43:10 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Decide this for me! Should we ditch NYC with our 2 young kids for life in the countryside?",
+   "url": "https://www.cnbc.com/make-it/2026/12/26/should-we-leave-nyc-and-raise-our-kids-in-the-countryside.html",
+   "ts": "Sat, 26 Dec 2026 14:06:01 GMT",
    "source": "CNBC"
   },
   {
@@ -444,18 +456,6 @@
    "title": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
    "url": "https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html",
    "ts": "Wed, 23 Dec 2026 21:55:01 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "Republicans are losing faith in the economy under Trump, surveys show",
-   "url": "https://www.cnbc.com/2026/12/23/republicans-economy-confidence-trump.html",
-   "ts": "Wed, 23 Dec 2026 15:03:18 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "The controversial Rosebank oil field in Britain highlights a global energy tension",
-   "url": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
-   "ts": "Thu, 24 Dec 2026 06:07:43 GMT",
    "source": "CNBC"
   },
   {
@@ -507,87 +507,87 @@
    "source": "CNBC Markets"
   },
   {
-   "title": "黄金高点回撤34%、创十三年最惨！但华尔街依然看好：2027年或重返5000美元",
-   "url": "https://finance.sina.com.cn/stock/hkstock/hkstocknews/2026-12-26/doc-inkfminp6092466.shtml",
-   "ts": 1798247941,
+   "title": "2026全球股市盘点：赛道风口不再稳赚 多只明星股大起大落",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-27/doc-inkfpssv9879800.shtml",
+   "ts": 1798334732,
    "source": "新浪财经"
   },
   {
-   "title": "日本邮政银行称国际汇款系统遭入侵 客户数据泄露",
-   "url": "https://finance.sina.com.cn/world/2026-12-26/doc-inkfminr6665493.shtml",
-   "ts": 1798247676,
+   "title": "马斯克发文回忆与任宇翔做室友 任宇翔：当时一路自驾横穿美国 无话不谈",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-27/doc-inkfpssv9860543.shtml",
+   "ts": 1798333228,
    "source": "新浪财经"
   },
   {
-   "title": "经济大省，密集部署！",
-   "url": "https://finance.sina.com.cn/wm/2026-12-26/doc-inkfminr6656732.shtml",
-   "ts": 1798246149,
+   "title": "韩股2026年盘点：上半年暴涨下半年暴跌 年内涨幅几乎回吐殆尽",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-27/doc-inkfpnkx9971710.shtml",
+   "ts": 1798331273,
    "source": "新浪财经"
   },
   {
-   "title": "2027年财政政策更加积极有效重点抓好十方面工作",
-   "url": "https://finance.sina.com.cn/jjxw/2026-12-26/doc-inkfmcet6707819.shtml",
-   "ts": 1798237720,
+   "title": "Coinbase圣诞日遭攻击 加密盗窃破百亿美元再度推升网络安全支出",
+   "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-27/doc-inkfpnmh6151429.shtml",
+   "ts": 1798331162,
    "source": "新浪财经"
   },
   {
-   "title": "12月26日隔夜要闻：美股圣诞休市 汇市清淡交投 伊朗寻求摆脱对原油出口的依赖",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfmcek6742923.shtml",
-   "ts": 1798237137,
+   "title": "SK海力士完成HBM4E研发并启动量产 能效提升幅度超20%",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-27/doc-inkfpnmr6025005.shtml",
+   "ts": 1798328711,
    "source": "新浪财经"
   },
   {
-   "title": "京冀首条跨省域地铁正式通车",
-   "url": "https://finance.sina.com.cn/jjxw/2026-12-26/doc-inkfmcer6100420.shtml",
-   "ts": 1798234500,
+   "title": "稳增长 创新高！一组数据看2026中国向上的轨迹",
+   "url": "https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfpnkx9905823.shtml",
+   "ts": 1798323983,
    "source": "新浪财经"
   },
   {
-   "title": "伊拉克武装组织称周四袭击科威特",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfkwwn6828172.shtml",
-   "ts": 1798232508,
+   "title": "贝鲁特机场道路冲突持续 黎军方警告将军事干预",
+   "url": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfphca0029027.shtml",
+   "ts": 1798323781,
    "source": "新浪财经"
   },
   {
-   "title": "伊朗称又有两艘油轮在霍尔木兹海峡附近触雷",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfkwwt6218014.shtml",
-   "ts": 1798232477,
+   "title": "美方加码对古施压 沃尔兹称古巴政权根基不稳",
+   "url": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfphck6203235.shtml",
+   "ts": 1798323067,
    "source": "新浪财经"
   },
   {
-   "title": "12月26日外盘头条：伊朗旨在摆脱对原油出口的依赖 OpenAI呼吁全面实施AI监管 华尔街看好2027黄金回升",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfkwwn6812640.shtml",
-   "ts": 1798232407,
+   "title": "纽约州民主党参议员被指八年拒付房租，遭房东起诉索赔5.6万美元",
+   "url": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfphck6196174.shtml",
+   "ts": 1798322239,
    "source": "新浪财经"
   },
   {
-   "title": "Coinbase确认企业资金遭黑客攻击",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfkwwv6773332.shtml",
-   "ts": 1798228567,
+   "title": "Coinbase遭黑客窃取企业资金 称用户资产未受影响",
+   "url": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfphcr5521868.shtml",
+   "ts": 1798321669,
    "source": "新浪财经"
   },
   {
-   "title": "SpaceX大模型训练按下快进键 马斯克：原本6个多月的任务现在约20天就能完成",
-   "url": "https://finance.sina.com.cn/roll/2026-12-26/doc-inkfksqh0726768.shtml",
-   "ts": 1798224527,
+   "title": "德国2026年工业产出预计连续第五年下降",
+   "url": "https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfphct6094543.shtml",
+   "ts": 1798319409,
    "source": "新浪财经"
   },
   {
-   "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
-   "url": "https://finance.sina.com.cn/roll/2026-12-26/doc-inkfksqx6845791.shtml",
-   "ts": 1798220026,
+   "title": "美军大批空中加油机调往佛罗里达",
+   "url": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfnvpq6346346.shtml",
+   "ts": 1798305151,
    "source": "新浪财经"
   },
   {
-   "title": "圣诞节美股债市全天休市，汇市清淡交投，下周一恢复交易",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfksqh0681560.shtml",
-   "ts": 1798219172,
+   "title": "美国空军十余架空中加油机飞抵佛罗里达州",
+   "url": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfnvpq6313282.shtml",
+   "ts": 1798301183,
    "source": "新浪财经"
   },
   {
-   "title": "意大利支付巨头Nexi遭黑客入侵：银行卡详情等交易数据外泄，事态已获控制",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfksqx6833436.shtml",
-   "ts": 1798217896,
+   "title": "智利矿业部长：英美资源集团尚不满足铜矿复产条件",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfnrfz6352107.shtml",
+   "ts": 1798299610,
    "source": "新浪财经"
   }
  ],
