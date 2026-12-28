@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T17:07:47+08:00",
+ "generatedAt": "2026-12-28T17:09:48+08:00",
  "marketDate": "2026-12-24",
  "indices": [
   {
@@ -37,9 +37,9 @@
   }
  ],
  "vix": {
-  "value": 17.14,
-  "chg": 2.32,
-  "chgPct": 15.65,
+  "value": 17.16,
+  "chg": 2.34,
+  "chgPct": 15.79,
   "prev": 14.82
  },
  "cryptoFng": {
@@ -62,30 +62,30 @@
    "value": 0.19
   },
   "dxy": {
-   "value": 106.433,
-   "chg": 0.369,
-   "chgPct": 0.35,
+   "value": 106.45,
+   "chg": 0.386,
+   "chgPct": 0.36,
    "decimals": 3,
    "name": "ICE U.S. Dollar Index"
   },
   "wti": {
-   "value": 81.24,
-   "chg": 0.31,
-   "chgPct": 0.38,
+   "value": 81.3,
+   "chg": 0.37,
+   "chgPct": 0.46,
    "decimals": 2,
    "name": "WTI Crude (Feb'27)"
   },
   "gold": {
-   "value": 3614.0,
-   "chg": -32.7,
-   "chgPct": -0.9,
+   "value": 3612.4,
+   "chg": -34.3,
+   "chgPct": -0.94,
    "decimals": 2,
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 48165.67,
-   "chg": -1474.85,
-   "chgPct": -2.9711,
+   "value": 48136.35,
+   "chg": -1504.17,
+   "chgPct": -3.0301,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -236,7 +236,7 @@
    "newsTitle": "据报台积电2027年涨价方案确定：先进制程涨5-10%"
   }
  ],
- "hotAt": "2026-12-28T17:07:47+08:00",
+ "hotAt": "2026-12-28T17:09:48+08:00",
  "watchlist": [
   {
    "code": "AAPL",
