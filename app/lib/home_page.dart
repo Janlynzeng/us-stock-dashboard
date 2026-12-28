@@ -240,6 +240,8 @@ class HomePageState extends State<HomePage> {
     await Store.setCachedEditorial(dateKey, jsonEncode(res.data));
   }
 
+  bool _menuOpen = false;
+
   Future<void> _openChat() async {
     final s = settings;
     final d = data;
@@ -261,24 +263,15 @@ class HomePageState extends State<HomePage> {
       return;
     }
     if (!mounted) return;
-    // 右下角向上展开：6 个板块 + 整份报告
-    final scope = await showGeneralDialog<String>(
-      context: context,
-      barrierDismissible: true,
-      barrierLabel: '关闭',
-      barrierColor: const Color(0x6B1A1A2E),
-      transitionDuration: const Duration(milliseconds: 220),
-      pageBuilder: (ctx, _, __) => _ChatMenu(onPick: (id) => Navigator.pop(ctx, id)),
-      transitionBuilder: (ctx, anim, _, child) => FadeTransition(
-        opacity: anim,
-        child: ScaleTransition(
-          alignment: Alignment.bottomRight,
-          scale: Tween<double>(begin: 0.94, end: 1).animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic)),
-          child: child,
-        ),
-      ),
-    );
-    if (scope == null || !mounted) return;
+    // 在当前 FAB 本体上展开（不新画一个按钮，避免与本体错位）
+    setState(() => _menuOpen = true);
+  }
+
+  void _pickScope(String scope) {
+    final s = settings;
+    final d = data;
+    if (s == null || d == null) return;
+    setState(() => _menuOpen = false);
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => ChatPage(data: d, ed: ed, settings: s, watchlist: effectiveWatchlist, scope: scope)),
@@ -460,10 +453,35 @@ class HomePageState extends State<HomePage> {
             ),
           ],
         ),
+            if (_menuOpen)
+              Positioned.fill(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => setState(() => _menuOpen = false),
+                  child: const ColoredBox(color: Color(0x6B1A1A2E)),
+                ),
+              ),
+            Positioned(
+              right: 16,
+              bottom: 84,
+              child: IgnorePointer(
+                ignoring: !_menuOpen,
+                child: AnimatedSlide(
+                  offset: _menuOpen ? Offset.zero : const Offset(0, 0.06),
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeOutCubic,
+                  child: AnimatedOpacity(
+                    opacity: _menuOpen ? 1 : 0,
+                    duration: const Duration(milliseconds: 180),
+                    child: _ChatMenu(onPick: _pickScope),
+                  ),
+                ),
+              ),
+            ),
             Positioned(
               right: 16,
               bottom: 16,
-              child: _ChatFab(onTap: _openChat),
+              child: _ChatFab(onTap: _openChat, open: _menuOpen),
             ),
           ],
         ),
@@ -616,41 +634,14 @@ class _ChatMenu extends StatelessWidget {
         ),
       ),
     ));
-    return Material(
-      color: Colors.transparent,
-      child: Stack(
-        children: [
-          Positioned(
-            right: 16,
-            bottom: 88,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: items),
-          ),
-          Positioned(
-            right: 16,
-            bottom: 20,
-            child: GestureDetector(
-              onTap: () => Navigator.pop(context),
-              child: Container(
-                width: 56,
-                height: 56,
-                decoration: const BoxDecoration(
-                  color: C.accent,
-                  shape: BoxShape.circle,
-                  boxShadow: [BoxShadow(color: Color(0x558B1D3D), blurRadius: 18, offset: Offset(0, 6))],
-                ),
-                child: const Icon(Icons.close, color: Colors.white, size: 26),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+    return Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: items);
   }
 }
 
 class _ChatFab extends StatelessWidget {
   final VoidCallback onTap;
-  const _ChatFab({required this.onTap});
+  final bool open;
+  const _ChatFab({required this.onTap, this.open = false});
 
   @override
   Widget build(BuildContext context) {
@@ -664,7 +655,19 @@ class _ChatFab extends StatelessWidget {
           shape: BoxShape.circle,
           boxShadow: const [BoxShadow(color: Color(0x338B1D3D), blurRadius: 14, offset: Offset(0, 5))],
         ),
-        child: const Icon(Icons.chat_bubble_outline, color: Colors.white, size: 24),
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 200),
+          transitionBuilder: (child, anim) => RotationTransition(
+            turns: Tween<double>(begin: 0.85, end: 1).animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic)),
+            child: FadeTransition(opacity: anim, child: child),
+          ),
+          child: Icon(
+            open ? Icons.close : Icons.chat_bubble_outline,
+            key: ValueKey<bool>(open),
+            color: Colors.white,
+            size: 24,
+          ),
+        ),
       ),
     );
   }
