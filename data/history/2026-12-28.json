@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T17:12:48+08:00",
+ "generatedAt": "2026-12-28T17:15:15+08:00",
  "marketDate": "2026-12-24",
  "indices": [
   {
@@ -37,10 +37,10 @@
   }
  ],
  "vix": {
-  "value": 17.16,
-  "chg": 2.34,
-  "chgPct": 15.79,
-  "prev": 14.82
+  "value": 17.13,
+  "chg": 2.31,
+  "chgPct": 15.59,
+  "prev": 14.819999999999999
  },
  "cryptoFng": {
   "value": 13,
@@ -62,30 +62,30 @@
    "value": 0.19
   },
   "dxy": {
-   "value": 106.406,
-   "chg": 0.342,
-   "chgPct": 0.32,
+   "value": 106.381,
+   "chg": 0.317,
+   "chgPct": 0.3,
    "decimals": 3,
    "name": "ICE U.S. Dollar Index"
   },
   "wti": {
-   "value": 81.2,
-   "chg": 0.27,
-   "chgPct": 0.33,
+   "value": 81.17,
+   "chg": 0.24,
+   "chgPct": 0.3,
    "decimals": 2,
    "name": "WTI Crude (Feb'27)"
   },
   "gold": {
-   "value": 3612.6,
-   "chg": -34.1,
-   "chgPct": -0.94,
+   "value": 3614.0,
+   "chg": -32.7,
+   "chgPct": -0.9,
    "decimals": 2,
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 48138.55,
-   "chg": -1501.97,
-   "chgPct": -3.0257,
+   "value": 48152.86,
+   "chg": -1487.66,
+   "chgPct": -2.9969,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -236,7 +236,7 @@
    "newsTitle": "据报台积电2027年涨价方案确定：先进制程涨5-10%"
   }
  ],
- "hotAt": "2026-12-28T17:12:48+08:00",
+ "hotAt": "2026-12-28T17:15:15+08:00",
  "watchlist": [
   {
    "code": "AAPL",
@@ -514,6 +514,24 @@
    "source": "CNBC Markets"
   },
   {
+   "title": "亚马逊的黑箱",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsswc5142397.shtml",
+   "ts": 1798449296,
+   "source": "新浪财经"
+  },
+  {
+   "title": "韩国公平交易委员会委员长驳回针对Coupang的歧视指控",
+   "url": "https://finance.sina.com.cn/world/2026-12-28/doc-inkfssvz4561812.shtml",
+   "ts": 1798449296,
+   "source": "新浪财经"
+  },
+  {
+   "title": "特朗普称美国军事打击后 古巴“准备谈判”",
+   "url": "https://finance.sina.com.cn/world/2026-12-28/doc-inkfsswh6043148.shtml",
+   "ts": 1798449194,
+   "source": "新浪财经"
+  },
+  {
    "title": "谷歌禁止Gemini协助破解加密",
    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsswf0195602.shtml",
    "ts": 1798449168,
@@ -577,24 +595,6 @@
    "title": "二度被立案账户遭冻结，凯大催化索赔窗口开启",
    "url": "https://finance.sina.com.cn/stock/gmwq/rightscase/2026-12-28/doc-inkfsnqk6142674.shtml",
    "ts": 1798446815,
-   "source": "新浪财经"
-  },
-  {
-   "title": "精艺股份瞒报实控人失信，立案引发股民索赔",
-   "url": "https://finance.sina.com.cn/stock/gmwq/rightscase/2026-12-28/doc-inkfsnqf5240153.shtml",
-   "ts": 1798446812,
-   "source": "新浪财经"
-  },
-  {
-   "title": "特朗普政府对古巴施压行动的关键时间线",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqc4657684.shtml",
-   "ts": 1798446708,
-   "source": "新浪财经"
-  },
-  {
-   "title": "2027年1月1日起，我国对部分商品的进口关税税率和税目进行调整",
-   "url": "https://finance.sina.com.cn/china/2026-12-28/doc-inkfsnqf5242162.shtml",
-   "ts": 1798446607,
    "source": "新浪财经"
   }
  ],
