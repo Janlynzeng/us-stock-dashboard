@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T09:45:37+08:00",
+ "generatedAt": "2026-12-28T10:16:41+08:00",
  "marketDate": "2026-12-24",
  "indices": [
   {
@@ -43,9 +43,9 @@
   "prev": null
  },
  "cryptoFng": {
-  "value": 16,
+  "value": 13,
   "label": "Extreme Fear",
-  "prev": 15
+  "prev": 16
  },
  "metrics": {
   "us10y": {
@@ -62,30 +62,30 @@
    "value": 0.19
   },
   "dxy": {
-   "value": 106.064,
-   "chg": null,
-   "chgPct": null,
+   "value": 106.262,
+   "chg": 0.198,
+   "chgPct": 0.19,
    "decimals": 3,
    "name": "ICE U.S. Dollar Index"
   },
   "wti": {
-   "value": 80.63,
-   "chg": -0.66,
-   "chgPct": -0.81,
+   "value": 80.56,
+   "chg": -0.37,
+   "chgPct": -0.46,
    "decimals": 2,
    "name": "WTI Crude (Feb'27)"
   },
   "gold": {
-   "value": 3651.5,
-   "chg": 32.9,
-   "chgPct": 0.91,
+   "value": 3624.8,
+   "chg": -21.9,
+   "chgPct": -0.6,
    "decimals": 2,
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 49242.42,
-   "chg": 41.05,
-   "chgPct": 0.08,
+   "value": 48668.59,
+   "chg": -971.93,
+   "chgPct": -1.9579,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -176,12 +176,12 @@
    "name": "英伟达",
    "price": 141.83,
    "chgPct": 0.72,
-   "heat": 67.0,
+   "heat": 96.0,
    "heatPrev": 0.0,
-   "tradeIndex": 0.0,
+   "tradeIndex": 89.0,
    "searchIndex": 100.0,
    "newsIndex": 100.0,
-   "newsTitle": "英伟达RTX 60系新显卡爆料密集涌现，两周后会有惊喜吗？"
+   "newsTitle": "特朗普突然变卦！芯片出口管制法案不签也不否决，警告恐引发“第三次世界大战”"
   },
   {
    "rank": 2,
@@ -189,12 +189,12 @@
    "name": "Anthropic",
    "price": 157.05,
    "chgPct": 2.71,
-   "heat": 55.0,
+   "heat": 59.0,
    "heatPrev": 0.0,
-   "tradeIndex": 0.0,
-   "searchIndex": 95.0,
-   "newsIndex": 70.0,
-   "newsTitle": "Anthropic股价自首次公开募股以来大幅上涨，但2027年关键风险隐现"
+   "tradeIndex": 60.0,
+   "searchIndex": 88.0,
+   "newsIndex": 29.0,
+   "newsTitle": "多家中国公司对Anthropic设限"
   },
   {
    "rank": 3,
@@ -202,12 +202,12 @@
    "name": "美光科技",
    "price": 760.19,
    "chgPct": -1.41,
-   "heat": 24.0,
-   "heatPrev": 21.0,
-   "tradeIndex": 0.0,
-   "searchIndex": 44.0,
-   "newsIndex": 27.0,
-   "newsTitle": "The S&P 500's Earnings Growth Runs Through Nvidia and Micron - for Now"
+   "heat": 38.0,
+   "heatPrev": 1.0,
+   "tradeIndex": 60.0,
+   "searchIndex": 25.0,
+   "newsIndex": 28.0,
+   "newsTitle": "特朗普突然变卦！芯片出口管制法案不签也不否决，警告恐引发“第三次世界大战”"
   },
   {
    "rank": 4,
@@ -215,28 +215,28 @@
    "name": "SpaceX",
    "price": 155.15,
    "chgPct": 0.15,
-   "heat": 21.0,
-   "heatPrev": 21.0,
-   "tradeIndex": 0.0,
-   "searchIndex": 25.0,
-   "newsIndex": 37.0,
-   "newsTitle": "埃隆·马斯克表示，应将Grok机器人视为“超级聪明、敬业的员工”，并希望用户向AI代理提出“最棘手的问题”"
+   "heat": 33.0,
+   "heatPrev": -2.0,
+   "tradeIndex": 42.0,
+   "searchIndex": 34.0,
+   "newsIndex": 23.0,
+   "newsTitle": null
   },
   {
    "rank": 5,
-   "code": "SNDK",
-   "name": "闪迪",
-   "price": 87.46,
-   "chgPct": 0.17,
-   "heat": 16.0,
-   "heatPrev": 24.0,
-   "tradeIndex": 0.0,
-   "searchIndex": 30.0,
-   "newsIndex": 20.0,
-   "newsTitle": "闪迪和超微电脑是标普500指数2027年的最佳 bargain 吗？"
+   "code": "TSM",
+   "name": "台积电",
+   "price": 348.11,
+   "chgPct": -0.5,
+   "heat": 24.0,
+   "heatPrev": -1.0,
+   "tradeIndex": 20.0,
+   "searchIndex": 35.0,
+   "newsIndex": 17.0,
+   "newsTitle": "特朗普突然变卦！芯片出口管制法案不签也不否决，警告恐引发“第三次世界大战”"
   }
  ],
- "hotAt": "2026-12-27T09:45:37+08:00",
+ "hotAt": "2026-12-28T10:16:41+08:00",
  "watchlist": [
   {
    "code": "AAPL",
@@ -375,15 +375,33 @@
  ],
  "news": [
   {
-   "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
-   "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
-   "ts": "Sat, 26 Dec 2026 06:00:01 GMT",
+   "title": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
+   "url": "https://www.cnbc.com/2026/12/27/lawmakers-recoil-from-potential-war-with-cuba-as-trump-intensifies-threats.html",
+   "ts": "Sun, 27 Dec 2026 22:45:36 GMT",
    "source": "CNBC"
   },
   {
-   "title": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
-   "url": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html",
-   "ts": "Sat, 26 Dec 2026 21:04:40 GMT",
+   "title": "Trump says he will let export-control bill become law without his signature",
+   "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+   "ts": "Sun, 27 Dec 2026 22:58:31 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Iran&apos;s nuclear activities are &apos;stronger than before,&apos; atomic energy chief says",
+   "url": "https://www.cnbc.com/2026/12/27/irans-nuclear-activities-stronger-than-before-atomic-energy-chief.html",
+   "ts": "Sun, 27 Dec 2026 13:42:06 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Asia’s year in review: Who had it best — and who had it worst — in 2026",
+   "url": "https://www.cnbc.com/2026/12/28/asias-year-in-review-who-had-it-best-and-who-had-it-worst-in-2026.html",
+   "ts": "Mon, 28 Dec 2026 01:54:58 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "China&apos;s lookalike cars are forcing Western automakers into a fight on two fronts",
+   "url": "https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html",
+   "ts": "Sun, 27 Dec 2026 06:00:01 GMT",
    "source": "CNBC"
   },
   {
@@ -393,27 +411,21 @@
    "source": "CNBC"
   },
   {
-   "title": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
-   "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
-   "ts": "Fri, 25 Dec 2026 00:22:25 GMT",
+   "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+   "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
+   "ts": "Sat, 26 Dec 2026 06:00:01 GMT",
    "source": "CNBC"
   },
   {
-   "title": "12 anonymous executives predict the events that will shake up sports and media in 2027",
-   "url": "https://www.cnbc.com/2026/12/24/12-executives-predict-events-that-will-shake-up-sports-media-in-2027.html",
-   "ts": "Thu, 24 Dec 2026 14:18:35 GMT",
+   "title": "Japan’s megabanks are betting billions on India’s credit boom",
+   "url": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
+   "ts": "Mon, 28 Dec 2026 02:01:54 GMT",
    "source": "CNBC"
   },
   {
-   "title": "Tech CEO’s top interview tip: Be ready to explain how you caught AI mistakes",
-   "url": "https://www.cnbc.com/2026/12/24/job-interview-ai-skills-2027.html",
-   "ts": "Fri, 25 Dec 2026 01:00:01 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "States launch home energy rebates after hiatus — some consumers can get $14,000 or more",
-   "url": "https://www.cnbc.com/2026/12/23/states-home-energy-rebates-rollout.html",
-   "ts": "Wed, 23 Dec 2026 13:15:02 GMT",
+   "title": "Why wealthy Asian buyers are spending millions on homes in the Swiss Alps",
+   "url": "https://www.cnbc.com/2026/12/23/swiss-alps-property-asian-buyers.html",
+   "ts": "Tue, 22 Dec 2026 23:45:21 GMT",
    "source": "CNBC"
   },
   {
@@ -423,39 +435,27 @@
    "source": "CNBC"
   },
   {
-   "title": "Copper faces a $332 billion mining investment gap even as prices slide",
-   "url": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
-   "ts": "Fri, 25 Dec 2026 02:26:05 GMT",
+   "title": "States launch home energy rebates after hiatus — some consumers can get $14,000 or more",
+   "url": "https://www.cnbc.com/2026/12/23/states-home-energy-rebates-rollout.html",
+   "ts": "Wed, 23 Dec 2026 13:15:02 GMT",
    "source": "CNBC"
   },
   {
-   "title": "Business is booming in the year-round Christmas town",
-   "url": "https://www.cnbc.com/2026/12/24/frankenmuth-michigan-christmas-tourism.html",
-   "ts": "Thu, 24 Dec 2026 22:35:24 GMT",
+   "title": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
+   "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
+   "ts": "Fri, 25 Dec 2026 00:22:25 GMT",
    "source": "CNBC"
   },
   {
-   "title": "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
-   "url": "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html",
-   "ts": "Thu, 24 Dec 2026 13:43:10 GMT",
+   "title": "2 big things we&apos;re watching in the stock market in the week ahead",
+   "url": "https://www.cnbc.com/investingclub/2026/12/27/2-big-things-were-watching-in-the-stock-market-in-the-week-ahead.html",
+   "ts": "Sun, 27 Dec 2026 22:30:10 GMT",
    "source": "CNBC"
   },
   {
-   "title": "Decide this for me! Should we ditch NYC with our 2 young kids for life in the countryside?",
-   "url": "https://www.cnbc.com/make-it/2026/12/26/should-we-leave-nyc-and-raise-our-kids-in-the-countryside.html",
-   "ts": "Sat, 26 Dec 2026 14:06:01 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "Trump signs farm bill into law, shoring up ag safety net and delaying SNAP cuts",
-   "url": "https://www.cnbc.com/2026/12/23/trump-farm-bill.html",
-   "ts": "Wed, 23 Dec 2026 22:19:53 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
-   "url": "https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html",
-   "ts": "Wed, 23 Dec 2026 21:55:01 GMT",
+   "title": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
+   "url": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
+   "ts": "Thu, 24 Dec 2026 06:41:17 GMT",
    "source": "CNBC"
   },
   {
@@ -473,7 +473,7 @@
   {
    "title": "Japan’s megabanks are betting billions on India’s credit boom",
    "url": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
-   "ts": "Wed, 23 Dec 2026 05:07:39 GMT",
+   "ts": "Mon, 28 Dec 2026 02:01:54 GMT",
    "source": "CNBC Markets"
   },
   {
@@ -507,87 +507,87 @@
    "source": "CNBC Markets"
   },
   {
-   "title": "2026全球股市盘点：赛道风口不再稳赚 多只明星股大起大落",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-27/doc-inkfpssv9879800.shtml",
-   "ts": 1798334732,
+   "title": "先健科技盘中涨超5% IBS可吸收药物洗脱冠脉支架系统获NMPA批准上市",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-28/doc-inkfrzym5224835.shtml",
+   "ts": 1798424172,
    "source": "新浪财经"
   },
   {
-   "title": "马斯克发文回忆与任宇翔做室友 任宇翔：当时一路自驾横穿美国 无话不谈",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-27/doc-inkfpssv9860543.shtml",
-   "ts": 1798333228,
+   "title": "华泰期货：供需矛盾持续，玻碱震荡上涨",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-28/doc-inkfrzyi4643447.shtml",
+   "ts": 1798424127,
    "source": "新浪财经"
   },
   {
-   "title": "韩股2026年盘点：上半年暴涨下半年暴跌 年内涨幅几乎回吐殆尽",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-27/doc-inkfpnkx9971710.shtml",
-   "ts": 1798331273,
+   "title": "野村证券：逢低买盘和避险需求推动美国国债走高",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfrzyq6081208.shtml",
+   "ts": 1798423974,
    "source": "新浪财经"
   },
   {
-   "title": "Coinbase圣诞日遭攻击 加密盗窃破百亿美元再度推升网络安全支出",
-   "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-27/doc-inkfpnmh6151429.shtml",
-   "ts": 1798331162,
+   "title": "金力永磁早盘涨逾4% 稀土行业供给刚性与需求弹性逻辑未变",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-28/doc-inkfrzyi4640334.shtml",
+   "ts": 1798423942,
    "source": "新浪财经"
   },
   {
-   "title": "SK海力士完成HBM4E研发并启动量产 能效提升幅度超20%",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-27/doc-inkfpnmr6025005.shtml",
-   "ts": 1798328711,
+   "title": "亚信科技早盘大涨超26% 正式升级Physical AI产品体系",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-28/doc-inkfrzyp0229937.shtml",
+   "ts": 1798423759,
    "source": "新浪财经"
   },
   {
-   "title": "稳增长 创新高！一组数据看2026中国向上的轨迹",
-   "url": "https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfpnkx9905823.shtml",
-   "ts": 1798323983,
+   "title": "华泰期货：美核心PCE数据升温 贵金属维持震荡",
+   "url": "https://finance.sina.com.cn/money/nmetal/hjzx/2026-12-28/doc-inkfrzym5217747.shtml",
+   "ts": 1798423737,
    "source": "新浪财经"
   },
   {
-   "title": "贝鲁特机场道路冲突持续 黎军方警告将军事干预",
-   "url": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfphca0029027.shtml",
-   "ts": 1798323781,
+   "title": "华新建材早盘涨超3% 公司收购巴西水泥标的获巴方先决条件全部达成",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-28/doc-inkfrzyq6075049.shtml",
+   "ts": 1798423649,
    "source": "新浪财经"
   },
   {
-   "title": "美方加码对古施压 沃尔兹称古巴政权根基不稳",
-   "url": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfphck6203235.shtml",
-   "ts": 1798323067,
+   "title": "有效期最长5年！今起往来港澳人才签注政策实施范围扩大至全国",
+   "url": "https://finance.sina.com.cn/roll/2026-12-28/doc-inkfrzyi4635196.shtml",
+   "ts": 1798423541,
    "source": "新浪财经"
   },
   {
-   "title": "纽约州民主党参议员被指八年拒付房租，遭房东起诉索赔5.6万美元",
-   "url": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfphck6196174.shtml",
-   "ts": 1798322239,
+   "title": "凯大催化、丰原药业、精艺股份遭证监会立案 投资者或可索赔",
+   "url": "https://finance.sina.com.cn/stock/gmwq/rightscase/2026-12-28/doc-inkfrzyq6062703.shtml",
+   "ts": 1798423038,
    "source": "新浪财经"
   },
   {
-   "title": "Coinbase遭黑客窃取企业资金 称用户资产未受影响",
-   "url": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfphcr5521868.shtml",
-   "ts": 1798321669,
+   "title": "华泰期货：宏观及成本拖累，镍价向下突破11万",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-28/doc-inkfrzym5200332.shtml",
+   "ts": 1798422682,
    "source": "新浪财经"
   },
   {
-   "title": "德国2026年工业产出预计连续第五年下降",
-   "url": "https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfphct6094543.shtml",
-   "ts": 1798319409,
+   "title": "华泰期货：橡胶上游原料价格依然坚挺",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-28/doc-inkfrvss6181915.shtml",
+   "ts": 1798422469,
    "source": "新浪财经"
   },
   {
-   "title": "美军大批空中加油机调往佛罗里达",
-   "url": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfnvpq6346346.shtml",
-   "ts": 1798305151,
+   "title": "敦煌种业：四项财务核算不规范致财报信披不准确，被甘肃证监局责令改正",
+   "url": "https://finance.sina.com.cn/jjxw/2026-12-28/doc-inkfrzym5197959.shtml",
+   "ts": 1798422060,
    "source": "新浪财经"
   },
   {
-   "title": "美国空军十余架空中加油机飞抵佛罗里达州",
-   "url": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfnvpq6313282.shtml",
-   "ts": 1798301183,
+   "title": "中信建投期货：12月28日能化日报",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-28/doc-inkfrvsp5319259.shtml",
+   "ts": 1798421995,
    "source": "新浪财经"
   },
   {
-   "title": "智利矿业部长：英美资源集团尚不满足铜矿复产条件",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfnrfz6352107.shtml",
-   "ts": 1798299610,
+   "title": "中信建投期货：12月28日黑色系日报",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-28/doc-inkfrvss6171281.shtml",
+   "ts": 1798421963,
    "source": "新浪财经"
   }
  ],
