@@ -408,15 +408,14 @@ def main():
     for it in sina_news(14):
         news.append({"title": it["title"], "url": it["url"], "ts": it["ts"], "source": "新浪财经"})
 
-    # 日历：只保留最近 N 天内到未来
+    # 日历：只保留今天（香港时间）及以后的条目 —— 过去的日程不显示
     cal = []
-    keep_days = int(cfg.get("calendarKeepDays", 14))
     for c in cfg.get("calendar", []):
         try:
             d = dt.date.fromisoformat(c["date"])
         except Exception:
             continue
-        if d < (NOW.date() - dt.timedelta(days=keep_days)):
+        if d < NOW.date():
             continue
         cal.append({"date": c["date"], "md": f"{d.month}/{d.day}",
                     "weekday": WEEKDAY_ZH[d.weekday()],

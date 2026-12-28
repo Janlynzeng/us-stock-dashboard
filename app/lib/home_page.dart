@@ -154,7 +154,12 @@ class HomePageState extends State<HomePage> {
     if (mounted) setState(() => wlMsg = '已恢复默认自选（AAPL / TSLA / NVDA / MSFT / AMZN）');
   }
 
-  String get dateKey => (data?['marketDate'] ?? 'unknown').toString();
+  String get dateKey {
+    final md = (data?['marketDate'] ?? 'unknown').toString();
+    final cal = (data?['calendar'] as List? ?? []);
+    final sig = cal.isEmpty ? '0' : '${cal.length}@${cal.first['date']}';
+    return '${md}_$sig';
+  }
 
   Future<void> loadEditorial() async {
     final cached = await Store.cachedEditorial(dateKey);
@@ -261,18 +266,9 @@ class HomePageState extends State<HomePage> {
           final first = wl.first;
           return '${wl.length} 只 · ${first['code']} ${fmtPct(first['chgPct'] as num?)}';
         case 'm5':
-          final cal = (d['calendar'] as List? ?? []).cast<Map>();
-          if (cal.isEmpty) return '暂无日程';
-          final today = DateTime.now();
-          Map? next;
-          for (final c in cal) {
-            final dt = DateTime.tryParse(c['date'].toString());
-            if (dt != null && !dt.isBefore(DateTime(today.year, today.month, today.day))) {
-              next = c;
-              break;
-            }
-          }
-          final c = next ?? cal.first;
+          final cal = futureCalendar(d['calendar'] as List? ?? []);
+          if (cal.isEmpty) return '接下来暂无日程';
+          final c = cal.first;
           return '${c['md']} ${c['weekday']} ${c['title']}';
         case 'm6':
           final m = (d['metrics'] as Map?) ?? {};
@@ -397,6 +393,20 @@ class HomePageState extends State<HomePage> {
   }
 }
 
+/// 只保留今天及以后的日历项（App 端兜底，防止 data.json 里混进过期日程）
+List<Map<String, dynamic>> futureCalendar(List raw) {
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final out = <Map<String, dynamic>>[];
+  for (final c in raw) {
+    if (c is! Map) continue;
+    final dt = DateTime.tryParse(c['date'].toString());
+    if (dt == null || dt.isBefore(today)) continue;
+    out.add(Map<String, dynamic>.from(c));
+  }
+  return out;
+}
+
 Map<String, dynamic>? jsonDecodeOrNull(String s) {
   try {
     final d = jsonDecode(s);
@@ -425,6 +435,8 @@ class _Header extends StatelessWidget {
       }
     }
     final gen = (data?['generatedAt'] as String?) ?? '';
+    final mdRaw = md ?? '';
+    final cutoff = mdRaw.length >= 10 ? '${mdRaw.substring(5, 7)}-${mdRaw.substring(8, 10)}' : '';
     String upd = '更新于 —';
     if (gen.length >= 16) {
       final d = gen.substring(0, 10);
@@ -467,7 +479,7 @@ class _Header extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(left: 48),
             child: Text(
-              '$upd${offline ? ' · 当前离线（用缓存）' : ''}',
+              '$upd${cutoff.isEmpty ? '' : ' · 数据截至 $cutoff 收盘'}${offline ? ' · 当前离线（用缓存）' : ''}',
               style: sans(11.5, color: C.inkSec, h: 1.4),
             ),
           ),
@@ -1486,9 +1498,11 @@ class _Module5 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cal = (data['calendar'] as List? ?? []).cast<Map<String, dynamic>>();
-    final impacts = (ed?['calendarImpacts'] as List? ?? []).map((e) => e.toString()).toList();
-    if (cal.isEmpty) return Text('近期没有已登记的日程。', style: sans(13, color: C.inkSec));
+    final cal = futureCalendar(data['calendar'] as List? ?? []);
+    final rawImpacts = (ed?['calendarImpacts'] as List? ?? []).map((e) => e.toString()).toList();
+    // 点评里的日历解读是按顺序对应的；条数对不上就不用（数据换了但点评是旧的）
+    final impacts = rawImpacts.length == cal.length ? rawImpacts : const <String>[];
+    if (cal.isEmpty) return Text('接下来暂无已登记的日程。', style: sans(13, color: C.inkSec));
     return Column(
       children: List.generate(cal.length, (i) {
         final c = cal[i];

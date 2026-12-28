@@ -28,31 +28,24 @@
   },
   "calendar": [
     {
-      "date": "2026-12-23",
-      "title": "核心 PCE + Q3 GDP 二次值",
-      "desc": "21:30 公布三季度 GDP 二次值、个人收支与 11 月核心 PCE 通胀。",
-      "source": "新华社、Vista Partners"
-    },
-    {
-      "date": "2026-12-24",
-      "title": "圣诞前夕半日市",
-      "desc": "美股提前收盘，假期流动性偏薄，成交集中在少数权重股。",
-      "source": "东方财富"
-    },
-    {
-      "date": "2026-12-25",
-      "title": "圣诞节休市",
-      "desc": "美股全天休市，无交易，消息面积累到开盘一次性反映。",
-      "source": "东方财富"
+      "date": "2027-01-01",
+      "title": "元旦休市",
+      "desc": "美股全天休市，无交易。",
+      "source": "NYSE 假日表"
     },
     {
       "date": "2027-01-27",
       "title": "2027 年首次 FOMC",
-      "desc": "CME 数据显示 1 月加息 25 个基点概率约 85%，3 月再加约 60%。",
-      "source": "汇通网、CME FedWatch"
+      "desc": "美联储 1 月 26–27 日议息，27 日公布利率决议。CME 数据显示 1 月加息 25 个基点概率约 85%。",
+      "source": "美联储官网、CME FedWatch"
+    },
+    {
+      "date": "2027-03-17",
+      "title": "FOMC 第二次会议",
+      "desc": "美联储 3 月 16–17 日议息，17 日公布利率决议；此前 CME 数据显示 3 月再加约 60% 概率。",
+      "source": "美联储官网、CME FedWatch"
     }
   ],
-  "calendarKeepDays": 14,
   "corePceFallback": {
     "month": "2026-10",
     "yoy": 3.3,

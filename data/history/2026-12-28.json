@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T10:16:41+08:00",
+ "generatedAt": "2026-12-28T15:55:25+08:00",
  "marketDate": "2026-12-24",
  "indices": [
   {
@@ -62,30 +62,30 @@
    "value": 0.19
   },
   "dxy": {
-   "value": 106.262,
-   "chg": 0.198,
-   "chgPct": 0.19,
+   "value": 106.4,
+   "chg": 0.336,
+   "chgPct": 0.32,
    "decimals": 3,
    "name": "ICE U.S. Dollar Index"
   },
   "wti": {
-   "value": 80.56,
-   "chg": -0.37,
-   "chgPct": -0.46,
+   "value": 81.57,
+   "chg": 0.64,
+   "chgPct": 0.79,
    "decimals": 2,
    "name": "WTI Crude (Feb'27)"
   },
   "gold": {
-   "value": 3624.8,
-   "chg": -21.9,
-   "chgPct": -0.6,
+   "value": 3605.6,
+   "chg": -41.1,
+   "chgPct": -1.13,
    "decimals": 2,
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 48668.59,
-   "chg": -971.93,
-   "chgPct": -1.9579,
+   "value": 47854.12,
+   "chg": -1786.4,
+   "chgPct": -3.5987,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -176,10 +176,10 @@
    "name": "英伟达",
    "price": 141.83,
    "chgPct": 0.72,
-   "heat": 96.0,
+   "heat": 92.0,
    "heatPrev": 0.0,
-   "tradeIndex": 89.0,
-   "searchIndex": 100.0,
+   "tradeIndex": 85.0,
+   "searchIndex": 90.0,
    "newsIndex": 100.0,
    "newsTitle": "特朗普突然变卦！芯片出口管制法案不签也不否决，警告恐引发“第三次世界大战”"
   },
@@ -189,12 +189,12 @@
    "name": "Anthropic",
    "price": 157.05,
    "chgPct": 2.71,
-   "heat": 59.0,
+   "heat": 70.0,
    "heatPrev": 0.0,
-   "tradeIndex": 60.0,
-   "searchIndex": 88.0,
-   "newsIndex": 29.0,
-   "newsTitle": "多家中国公司对Anthropic设限"
+   "tradeIndex": 68.0,
+   "searchIndex": 100.0,
+   "newsIndex": 40.0,
+   "newsTitle": "Anthropic工程师回应Claude桌面端查设备风波：为防批量养号和倒卖，已关闭测试"
   },
   {
    "rank": 3,
@@ -202,11 +202,11 @@
    "name": "美光科技",
    "price": 760.19,
    "chgPct": -1.41,
-   "heat": 38.0,
+   "heat": 40.0,
    "heatPrev": 1.0,
-   "tradeIndex": 60.0,
-   "searchIndex": 25.0,
-   "newsIndex": 28.0,
+   "tradeIndex": 57.0,
+   "searchIndex": 33.0,
+   "newsIndex": 29.0,
    "newsTitle": "特朗普突然变卦！芯片出口管制法案不签也不否决，警告恐引发“第三次世界大战”"
   },
   {
@@ -215,12 +215,12 @@
    "name": "SpaceX",
    "price": 155.15,
    "chgPct": 0.15,
-   "heat": 33.0,
-   "heatPrev": -2.0,
-   "tradeIndex": 42.0,
-   "searchIndex": 34.0,
-   "newsIndex": 23.0,
-   "newsTitle": null
+   "heat": 32.0,
+   "heatPrev": -3.0,
+   "tradeIndex": 49.0,
+   "searchIndex": 28.0,
+   "newsIndex": 19.0,
+   "newsTitle": "SpaceX上市首个完整年该值多少？华尔街分歧悬殊，算力扩张成关键"
   },
   {
    "rank": 5,
@@ -228,15 +228,15 @@
    "name": "台积电",
    "price": 348.11,
    "chgPct": -0.5,
-   "heat": 24.0,
+   "heat": 23.0,
    "heatPrev": -1.0,
-   "tradeIndex": 20.0,
+   "tradeIndex": 18.0,
    "searchIndex": 35.0,
    "newsIndex": 17.0,
-   "newsTitle": "特朗普突然变卦！芯片出口管制法案不签也不否决，警告恐引发“第三次世界大战”"
+   "newsTitle": "据报台积电2027年涨价方案确定：先进制程涨5-10%"
   }
  ],
- "hotAt": "2026-12-28T10:16:41+08:00",
+ "hotAt": "2026-12-28T15:55:25+08:00",
  "watchlist": [
   {
    "code": "AAPL",
@@ -341,49 +341,65 @@
  ],
  "calendar": [
   {
-   "date": "2026-12-23",
-   "md": "12/23",
-   "weekday": "周三",
-   "title": "核心 PCE + Q3 GDP 二次值",
-   "desc": "21:30 公布三季度 GDP 二次值、个人收支与 11 月核心 PCE 通胀。",
-   "source": "新华社、Vista Partners"
-  },
-  {
-   "date": "2026-12-24",
-   "md": "12/24",
-   "weekday": "周四",
-   "title": "圣诞前夕半日市",
-   "desc": "美股提前收盘，假期流动性偏薄，成交集中在少数权重股。",
-   "source": "东方财富"
-  },
-  {
-   "date": "2026-12-25",
-   "md": "12/25",
+   "date": "2027-01-01",
+   "md": "1/1",
    "weekday": "周五",
-   "title": "圣诞节休市",
-   "desc": "美股全天休市，无交易，消息面积累到开盘一次性反映。",
-   "source": "东方财富"
+   "title": "元旦休市",
+   "desc": "美股全天休市，无交易。",
+   "source": "NYSE 假日表"
   },
   {
    "date": "2027-01-27",
    "md": "1/27",
    "weekday": "周三",
    "title": "2027 年首次 FOMC",
-   "desc": "CME 数据显示 1 月加息 25 个基点概率约 85%，3 月再加约 60%。",
-   "source": "汇通网、CME FedWatch"
+   "desc": "美联储 1 月 26–27 日议息，27 日公布利率决议。CME 数据显示 1 月加息 25 个基点概率约 85%。",
+   "source": "美联储官网、CME FedWatch"
+  },
+  {
+   "date": "2027-03-17",
+   "md": "3/17",
+   "weekday": "周三",
+   "title": "FOMC 第二次会议",
+   "desc": "美联储 3 月 16–17 日议息，17 日公布利率决议；此前 CME 数据显示 3 月再加约 60% 概率。",
+   "source": "美联储官网、CME FedWatch"
   }
  ],
  "news": [
   {
-   "title": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
-   "url": "https://www.cnbc.com/2026/12/27/lawmakers-recoil-from-potential-war-with-cuba-as-trump-intensifies-threats.html",
-   "ts": "Sun, 27 Dec 2026 22:45:36 GMT",
+   "title": "Trump says U.S. launched a ‘precision strike’ against Cuba",
+   "url": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html",
+   "ts": "Mon, 28 Dec 2026 07:49:31 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "The Federal Reserve is the &apos;most dangerous enemy&apos; of the U.S., Trump says, calling for lower rates",
+   "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+   "ts": "Mon, 28 Dec 2026 02:29:02 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds",
+   "url": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html",
+   "ts": "Mon, 28 Dec 2026 04:04:59 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "How the world’s super rich are investing in 2027 — and what they’re avoiding",
+   "url": "https://www.cnbc.com/2026/12/28/billionaire-investing-2027.html",
+   "ts": "Mon, 28 Dec 2026 06:00:01 GMT",
    "source": "CNBC"
   },
   {
    "title": "Trump says he will let export-control bill become law without his signature",
    "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
    "ts": "Sun, 27 Dec 2026 22:58:31 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
+   "url": "https://www.cnbc.com/2026/12/27/lawmakers-recoil-from-potential-war-with-cuba-as-trump-intensifies-threats.html",
+   "ts": "Sun, 27 Dec 2026 22:45:36 GMT",
    "source": "CNBC"
   },
   {
@@ -405,15 +421,21 @@
    "source": "CNBC"
   },
   {
-   "title": "Buffett&apos;s children remain in control at Berkshire... for now",
-   "url": "https://www.cnbc.com/2026/12/26/buffetts-children-remain-in-control-at-berkshire-for-now.html",
-   "ts": "Sat, 26 Dec 2026 13:52:10 GMT",
+   "title": "Why wealthy Asian buyers are spending millions on homes in the Swiss Alps",
+   "url": "https://www.cnbc.com/2026/12/23/swiss-alps-property-asian-buyers.html",
+   "ts": "Tue, 22 Dec 2026 23:45:21 GMT",
    "source": "CNBC"
   },
   {
-   "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
-   "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
-   "ts": "Sat, 26 Dec 2026 06:00:01 GMT",
+   "title": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
+   "url": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html",
+   "ts": "Sat, 26 Dec 2026 21:04:40 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Buffett&apos;s children remain in control at Berkshire... for now",
+   "url": "https://www.cnbc.com/2026/12/26/buffetts-children-remain-in-control-at-berkshire-for-now.html",
+   "ts": "Sat, 26 Dec 2026 13:52:10 GMT",
    "source": "CNBC"
   },
   {
@@ -423,45 +445,15 @@
    "source": "CNBC"
   },
   {
-   "title": "Why wealthy Asian buyers are spending millions on homes in the Swiss Alps",
-   "url": "https://www.cnbc.com/2026/12/23/swiss-alps-property-asian-buyers.html",
-   "ts": "Tue, 22 Dec 2026 23:45:21 GMT",
+   "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+   "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
+   "ts": "Sat, 26 Dec 2026 06:00:01 GMT",
    "source": "CNBC"
   },
   {
-   "title": "From ‘Home Alone’ to ‘The Santa Clause,’ what Christmas movies reveal about an insurance gap",
-   "url": "https://www.cnbc.com/2026/12/24/christmas-movies-long-term-disability-insurance.html",
-   "ts": "Thu, 24 Dec 2026 13:15:01 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "States launch home energy rebates after hiatus — some consumers can get $14,000 or more",
-   "url": "https://www.cnbc.com/2026/12/23/states-home-energy-rebates-rollout.html",
-   "ts": "Wed, 23 Dec 2026 13:15:02 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
-   "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
-   "ts": "Fri, 25 Dec 2026 00:22:25 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "2 big things we&apos;re watching in the stock market in the week ahead",
-   "url": "https://www.cnbc.com/investingclub/2026/12/27/2-big-things-were-watching-in-the-stock-market-in-the-week-ahead.html",
-   "ts": "Sun, 27 Dec 2026 22:30:10 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
+   "title": "From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026",
    "url": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
-   "ts": "Thu, 24 Dec 2026 06:41:17 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
-   "url": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
-   "ts": "Thu, 24 Dec 2026 06:41:17 GMT",
+   "ts": "Mon, 28 Dec 2026 03:51:54 GMT",
    "source": "CNBC Markets"
   },
   {
@@ -507,87 +499,87 @@
    "source": "CNBC Markets"
   },
   {
-   "title": "先健科技盘中涨超5% IBS可吸收药物洗脱冠脉支架系统获NMPA批准上市",
-   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-28/doc-inkfrzym5224835.shtml",
-   "ts": 1798424172,
+   "title": "美国对古巴经济的接管行动已持续数月 竟成为古巴最大贸易伙伴",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqk6105107.shtml",
+   "ts": 1798444062,
    "source": "新浪财经"
   },
   {
-   "title": "华泰期货：供需矛盾持续，玻碱震荡上涨",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-28/doc-inkfrzyi4643447.shtml",
-   "ts": 1798424127,
+   "title": "Anthropic CEO达里奥利用Claude辅助公司决策",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqf5188160.shtml",
+   "ts": 1798443275,
    "source": "新浪财经"
   },
   {
-   "title": "野村证券：逢低买盘和避险需求推动美国国债走高",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfrzyq6081208.shtml",
-   "ts": 1798423974,
+   "title": "特朗普宣布已打击古巴 美官员称“规模有限”",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqi0241362.shtml",
+   "ts": 1798443129,
    "source": "新浪财经"
   },
   {
-   "title": "金力永磁早盘涨逾4% 稀土行业供给刚性与需求弹性逻辑未变",
-   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-28/doc-inkfrzyi4640334.shtml",
-   "ts": 1798423942,
+   "title": "外交部：美国出口管制法案损人害己、不得人心",
+   "url": "https://finance.sina.com.cn/china/2026-12-28/doc-inkfsnqk6088873.shtml",
+   "ts": 1798443060,
    "source": "新浪财经"
   },
   {
-   "title": "亚信科技早盘大涨超26% 正式升级Physical AI产品体系",
-   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-28/doc-inkfrzyp0229937.shtml",
-   "ts": 1798423759,
+   "title": "外交部：中俄在包括能源在内的各个领域都保持着良好的合作",
+   "url": "https://finance.sina.com.cn/china/2026-12-28/doc-inkfsnqc4601570.shtml",
+   "ts": 1798442913,
    "source": "新浪财经"
   },
   {
-   "title": "华泰期货：美核心PCE数据升温 贵金属维持震荡",
-   "url": "https://finance.sina.com.cn/money/nmetal/hjzx/2026-12-28/doc-inkfrzym5217747.shtml",
-   "ts": 1798423737,
+   "title": "特朗普重申台湾是中国的一部分，外交部回应",
+   "url": "https://finance.sina.com.cn/china/2026-12-28/doc-inkfsnqk6082170.shtml",
+   "ts": 1798442737,
    "source": "新浪财经"
   },
   {
-   "title": "华新建材早盘涨超3% 公司收购巴西水泥标的获巴方先决条件全部达成",
-   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-28/doc-inkfrzyq6075049.shtml",
-   "ts": 1798423649,
+   "title": "这个“空头”指数，缘何成为华尔街的投资风向标",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqf5179857.shtml",
+   "ts": 1798442730,
    "source": "新浪财经"
   },
   {
-   "title": "有效期最长5年！今起往来港澳人才签注政策实施范围扩大至全国",
-   "url": "https://finance.sina.com.cn/roll/2026-12-28/doc-inkfrzyi4635196.shtml",
-   "ts": 1798423541,
+   "title": "全球超级富豪2027年如何投资，又在回避什么",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqk6080568.shtml",
+   "ts": 1798442645,
    "source": "新浪财经"
   },
   {
-   "title": "凯大催化、丰原药业、精艺股份遭证监会立案 投资者或可索赔",
-   "url": "https://finance.sina.com.cn/stock/gmwq/rightscase/2026-12-28/doc-inkfrzyq6062703.shtml",
-   "ts": 1798423038,
+   "title": "特朗普称不会签署相关芯片法案，外交部回应",
+   "url": "https://finance.sina.com.cn/jjxw/2026-12-28/doc-inkfsnqc4596587.shtml",
+   "ts": 1798442505,
    "source": "新浪财经"
   },
   {
-   "title": "华泰期货：宏观及成本拖累，镍价向下突破11万",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-28/doc-inkfrzym5200332.shtml",
-   "ts": 1798422682,
+   "title": "荷兰、欧盟等领导人反对美出口管制法案，外交部：美方做法损人害己，不得人心",
+   "url": "https://finance.sina.com.cn/jjxw/2026-12-28/doc-inkfsnqc4596521.shtml",
+   "ts": 1798442505,
    "source": "新浪财经"
   },
   {
-   "title": "华泰期货：橡胶上游原料价格依然坚挺",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-28/doc-inkfrvss6181915.shtml",
-   "ts": 1798422469,
+   "title": "金价剧烈波动冲击印度千亿美元黄金贷款市场",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqk6071515.shtml",
+   "ts": 1798442078,
    "source": "新浪财经"
   },
   {
-   "title": "敦煌种业：四项财务核算不规范致财报信披不准确，被甘肃证监局责令改正",
-   "url": "https://finance.sina.com.cn/jjxw/2026-12-28/doc-inkfrzym5197959.shtml",
-   "ts": 1798422060,
+   "title": "特朗普：已指示美军对古巴发动精准打击 摧毁了位于哈瓦那港的军事设施和海军造船厂",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqf5171082.shtml",
+   "ts": 1798442078,
    "source": "新浪财经"
   },
   {
-   "title": "中信建投期货：12月28日能化日报",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-28/doc-inkfrvsp5319259.shtml",
-   "ts": 1798421995,
+   "title": "乌克兰称国产弹道导弹首次投入实战并取得突破",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqk6071005.shtml",
+   "ts": 1798442052,
    "source": "新浪财经"
   },
   {
-   "title": "中信建投期货：12月28日黑色系日报",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-28/doc-inkfrvss6171281.shtml",
-   "ts": 1798421963,
+   "title": "沙特港口在霍尔木兹海峡航运中断期间承接货物流量",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqi0211030.shtml",
+   "ts": 1798441423,
    "source": "新浪财经"
   }
  ],
