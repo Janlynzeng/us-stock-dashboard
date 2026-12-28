@@ -1588,11 +1588,31 @@ class _Module5 extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(c['title'].toString(), style: sans(15, w: FontWeight.w700)),
-                    if ((c['us'] ?? '').toString().isNotEmpty) ...[
+                    if ((c['usChip'] ?? '').toString().isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            decoration: BoxDecoration(color: C.bgSec, borderRadius: BorderRadius.circular(20), border: Border.all(color: C.border)),
+                            child: Text(c['usChip'].toString(), style: sans(11, w: FontWeight.w600, color: C.inkSec)),
+                          ),
+                          Text('→', style: sans(11, color: C.inkLight)),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(20)),
+                            child: Text(c['hkChip'].toString(), style: sans(11, w: FontWeight.w600, color: Colors.white)),
+                          ),
+                        ],
+                      ),
+                    ] else if ((c['us'] ?? '').toString().isNotEmpty) ...[
                       const SizedBox(height: 3),
                       Text('${c['us']} → ${c['hk']}', style: sans(11.5, w: FontWeight.w500, color: C.accent, h: 1.55)),
                     ],
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 4),
                     Text(c['desc'].toString(), style: sans(12.5, color: C.inkSec, h: 1.6)),
                     if (i < impacts.length && impacts[i].isNotEmpty) ...[
                       const SizedBox(height: 4),

@@ -421,6 +421,7 @@ def main():
                     "weekday": WEEKDAY_ZH[d.weekday()],
                     "tz": c.get("tz", "美东"),
                     "us": c.get("us", ""), "hk": c.get("hk", ""),
+                    "usChip": c.get("usChip", ""), "hkChip": c.get("hkChip", ""),
                     "title": c["title"], "desc": c.get("desc", ""), "source": c.get("source", "")})
 
     spread = None
