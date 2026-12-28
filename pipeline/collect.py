@@ -419,6 +419,8 @@ def main():
             continue
         cal.append({"date": c["date"], "md": f"{d.month}/{d.day}",
                     "weekday": WEEKDAY_ZH[d.weekday()],
+                    "tz": c.get("tz", "美东"),
+                    "us": c.get("us", ""), "hk": c.get("hk", ""),
                     "title": c["title"], "desc": c.get("desc", ""), "source": c.get("source", "")})
 
     spread = None

@@ -1578,6 +1578,7 @@ class _Module5 extends StatelessWidget {
                   children: [
                     Text(c['md'].toString(), style: mono(14, w: FontWeight.w700, color: Colors.white)),
                     Text(c['weekday'].toString(), style: sans(10.5, color: Colors.white70)),
+                    Text(c['tz']?.toString() ?? '美东', style: sans(9, color: Colors.white54)),
                   ],
                 ),
               ),
@@ -1587,6 +1588,10 @@ class _Module5 extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(c['title'].toString(), style: sans(15, w: FontWeight.w700)),
+                    if ((c['us'] ?? '').toString().isNotEmpty) ...[
+                      const SizedBox(height: 3),
+                      Text('${c['us']} → ${c['hk']}', style: sans(11.5, w: FontWeight.w500, color: C.accent, h: 1.55)),
+                    ],
                     const SizedBox(height: 2),
                     Text(c['desc'].toString(), style: sans(12.5, color: C.inkSec, h: 1.6)),
                     if (i < impacts.length && impacts[i].isNotEmpty) ...[
