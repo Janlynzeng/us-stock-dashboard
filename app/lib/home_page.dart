@@ -263,8 +263,8 @@ class HomePageState extends State<HomePage> {
       return;
     }
     if (!mounted) return;
-    // 在当前 FAB 本体上展开（不新画一个按钮，避免与本体错位）
-    setState(() => _menuOpen = true);
+    // 在当前 FAB 本体上展开 / 收起（同一个按钮，点一下开、再点一下关）
+    setState(() => _menuOpen = !_menuOpen);
   }
 
   void _pickScope(String scope) {
