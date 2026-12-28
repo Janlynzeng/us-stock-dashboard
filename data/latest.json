@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T17:09:48+08:00",
+ "generatedAt": "2026-12-28T17:12:48+08:00",
  "marketDate": "2026-12-24",
  "indices": [
   {
@@ -62,30 +62,30 @@
    "value": 0.19
   },
   "dxy": {
-   "value": 106.45,
-   "chg": 0.386,
-   "chgPct": 0.36,
+   "value": 106.406,
+   "chg": 0.342,
+   "chgPct": 0.32,
    "decimals": 3,
    "name": "ICE U.S. Dollar Index"
   },
   "wti": {
-   "value": 81.3,
-   "chg": 0.37,
-   "chgPct": 0.46,
+   "value": 81.2,
+   "chg": 0.27,
+   "chgPct": 0.33,
    "decimals": 2,
    "name": "WTI Crude (Feb'27)"
   },
   "gold": {
-   "value": 3612.4,
-   "chg": -34.3,
+   "value": 3612.6,
+   "chg": -34.1,
    "chgPct": -0.94,
    "decimals": 2,
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 48136.35,
-   "chg": -1504.17,
-   "chgPct": -3.0301,
+   "value": 48138.55,
+   "chg": -1501.97,
+   "chgPct": -3.0257,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -176,10 +176,10 @@
    "name": "英伟达",
    "price": 141.83,
    "chgPct": 0.72,
-   "heat": 93.0,
+   "heat": 94.0,
    "heatPrev": 0.0,
    "tradeIndex": 86.0,
-   "searchIndex": 93.0,
+   "searchIndex": 95.0,
    "newsIndex": 100.0,
    "newsTitle": "特朗普突然变卦！芯片出口管制法案不签也不否决，警告恐引发“第三次世界大战”"
   },
@@ -191,7 +191,7 @@
    "chgPct": 2.71,
    "heat": 71.0,
    "heatPrev": 0.0,
-   "tradeIndex": 72.0,
+   "tradeIndex": 71.0,
    "searchIndex": 100.0,
    "newsIndex": 40.0,
    "newsTitle": "前白宫AI主管炮轰Anthropic：最危险的AI公司，建议政府出手监管！"
@@ -204,7 +204,7 @@
    "chgPct": -1.41,
    "heat": 40.0,
    "heatPrev": 1.0,
-   "tradeIndex": 56.0,
+   "tradeIndex": 57.0,
    "searchIndex": 34.0,
    "newsIndex": 30.0,
    "newsTitle": "特朗普突然变卦！芯片出口管制法案不签也不否决，警告恐引发“第三次世界大战”"
@@ -215,9 +215,9 @@
    "name": "SpaceX",
    "price": 155.15,
    "chgPct": 0.15,
-   "heat": 32.0,
-   "heatPrev": -4.0,
-   "tradeIndex": 49.0,
+   "heat": 33.0,
+   "heatPrev": -3.0,
+   "tradeIndex": 50.0,
    "searchIndex": 29.0,
    "newsIndex": 19.0,
    "newsTitle": "SpaceX上市首个完整年该值多少？华尔街分歧悬殊，算力扩张成关键"
@@ -236,7 +236,7 @@
    "newsTitle": "据报台积电2027年涨价方案确定：先进制程涨5-10%"
   }
  ],
- "hotAt": "2026-12-28T17:09:48+08:00",
+ "hotAt": "2026-12-28T17:12:48+08:00",
  "watchlist": [
   {
    "code": "AAPL",
@@ -372,9 +372,9 @@
    "weekday": "周三",
    "tz": "美东",
    "us": "美东 3/17（周三）14:00 公布利率决议（14:30 记者会）",
-   "hk": "香港 3/18（周四）02:00 决议 · 02:30 记者会（夏令时，时差 12 小时）",
+   "hk": "香港 3/18（周四）02:00 决议 · 02:30 记者会",
    "usChip": "美东 3/17 14:00 决议 · 14:30 记者会",
-   "hkChip": "香港 3/18 02:00 决议 · 02:30 记者会（夏令时）",
+   "hkChip": "香港 3/18 02:00 决议 · 02:30 记者会",
    "title": "FOMC 第二次会议",
    "desc": "美联储 3 月 16–17 日议息，17 日公布利率决议；此前 CME 数据显示 3 月再加约 60% 概率。",
    "source": "美联储官网、CME FedWatch"
@@ -514,9 +514,21 @@
    "source": "CNBC Markets"
   },
   {
+   "title": "谷歌禁止Gemini协助破解加密",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsswf0195602.shtml",
+   "ts": 1798449168,
+   "source": "新浪财经"
+  },
+  {
    "title": "特朗普称美联储是美国“最危险的敌人”，再次呼吁降息",
    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsswc5135502.shtml",
    "ts": 1798448777,
+   "source": "新浪财经"
+  },
+  {
+   "title": "年终盘点之美股：逃离七巨头的资金，逃不掉的AI盈利依赖",
+   "url": "https://finance.sina.com.cn/stock/hkstock/hkstocknews/2026-12-28/doc-inkfsswf0192217.shtml",
+   "ts": 1798448529,
    "source": "新浪财经"
   },
   {
@@ -583,18 +595,6 @@
    "title": "2027年1月1日起，我国对部分商品的进口关税税率和税目进行调整",
    "url": "https://finance.sina.com.cn/china/2026-12-28/doc-inkfsnqf5242162.shtml",
    "ts": 1798446607,
-   "source": "新浪财经"
-  },
-  {
-   "title": "SK On将韩国本土电池厂扩产计划推迟至2027年底",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqf5236165.shtml",
-   "ts": 1798446543,
-   "source": "新浪财经"
-  },
-  {
-   "title": "主力资金抢筹牛股！000837，3天2涨停",
-   "url": "https://finance.sina.com.cn/stock/s/2026-12-28/doc-inkfsnqi0294254.shtml",
-   "ts": 1798446467,
    "source": "新浪财经"
   }
  ],

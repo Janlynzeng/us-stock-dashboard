@@ -1600,7 +1600,6 @@ class _Module5 extends StatelessWidget {
                             decoration: BoxDecoration(color: C.bgSec, borderRadius: BorderRadius.circular(20), border: Border.all(color: C.border)),
                             child: Text(c['usChip'].toString(), style: sans(11, w: FontWeight.w600, color: C.inkSec)),
                           ),
-                          Text('→', style: sans(11, color: C.inkLight)),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(20)),
