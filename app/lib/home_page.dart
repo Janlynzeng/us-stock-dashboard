@@ -261,7 +261,28 @@ class HomePageState extends State<HomePage> {
       return;
     }
     if (!mounted) return;
-    Navigator.push(context, MaterialPageRoute(builder: (_) => ChatPage(data: d, ed: ed, settings: s, watchlist: effectiveWatchlist)));
+    // 右下角向上展开：6 个板块 + 整份报告
+    final scope = await showGeneralDialog<String>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: '关闭',
+      barrierColor: const Color(0x6B1A1A2E),
+      transitionDuration: const Duration(milliseconds: 220),
+      pageBuilder: (ctx, _, __) => _ChatMenu(onPick: (id) => Navigator.pop(ctx, id)),
+      transitionBuilder: (ctx, anim, _, child) => FadeTransition(
+        opacity: anim,
+        child: ScaleTransition(
+          alignment: Alignment.bottomRight,
+          scale: Tween<double>(begin: 0.94, end: 1).animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic)),
+          child: child,
+        ),
+      ),
+    );
+    if (scope == null || !mounted) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => ChatPage(data: d, ed: ed, settings: s, watchlist: effectiveWatchlist, scope: scope)),
+    );
   }
 
   void _toggle(String key) {
@@ -537,6 +558,89 @@ class _Header extends StatelessWidget {
             constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
             visualDensity: VisualDensity.compact,
             icon: const Icon(Icons.settings_outlined, color: C.inkSec, size: 22),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 右下角展开的问答入口菜单（V1：整份报告酒红实心，最下面）
+class _ChatMenu extends StatelessWidget {
+  final void Function(String scope) onPick;
+  const _ChatMenu({required this.onPick});
+
+  @override
+  Widget build(BuildContext context) {
+    final items = <Widget>[];
+    for (var i = 0; i < 6; i++) {
+      final sc = ChatScope.modules[i];
+      final num = '0${i + 1}';
+      final title = sc.label.startsWith(num) ? sc.label.substring(2).trim() : sc.label;
+      items.add(GestureDetector(
+        onTap: () => onPick(sc.id),
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          decoration: BoxDecoration(
+            color: C.card,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: C.border),
+            boxShadow: const [BoxShadow(color: Color(0x291A1A2E), blurRadius: 16, offset: Offset(0, 6))],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(width: 22, child: Text(num, style: mono(11, w: FontWeight.w600, color: C.inkLight))),
+              Text(title, style: sans(14, w: FontWeight.w600, color: C.ink)),
+            ],
+          ),
+        ),
+      ));
+    }
+    items.add(GestureDetector(
+      onTap: () => onPick('all'),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: C.accent,
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: const [BoxShadow(color: Color(0x408B1D3D), blurRadius: 16, offset: Offset(0, 6))],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(width: 22, child: Text('✦', style: sans(13, color: Colors.white70))),
+            Text('整份报告', style: sans(14, w: FontWeight.w700, color: Colors.white)),
+          ],
+        ),
+      ),
+    ));
+    return Material(
+      color: Colors.transparent,
+      child: Stack(
+        children: [
+          Positioned(
+            right: 16,
+            bottom: 88,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: items),
+          ),
+          Positioned(
+            right: 16,
+            bottom: 20,
+            child: GestureDetector(
+              onTap: () => Navigator.pop(context),
+              child: Container(
+                width: 56,
+                height: 56,
+                decoration: const BoxDecoration(
+                  color: C.accent,
+                  shape: BoxShape.circle,
+                  boxShadow: [BoxShadow(color: Color(0x558B1D3D), blurRadius: 18, offset: Offset(0, 6))],
+                ),
+                child: const Icon(Icons.close, color: Colors.white, size: 26),
+              ),
+            ),
           ),
         ],
       ),
