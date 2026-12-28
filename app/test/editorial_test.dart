@@ -15,9 +15,12 @@ void main() {
       model: 'packy/deepseek-flash',
       apiKey: 'magpie',
     );
-    final res = await generateEditorial(data, s);
+    final progress = <int>[];
+    final res = await generateEditorial(data, s, onProgress: (c) => progress.add(c));
     // ignore: avoid_print
-    print('error=${res.error} issues=${res.numberIssues} keys=${res.data?.keys.toList()}');
+    print('error=${res.error} issues=${res.numberIssues} progressPoints=${progress.length} lastChars=${progress.isEmpty ? 0 : progress.last}');
+    expect(progress, isNotEmpty, reason: 'streaming should report progress');
+    expect(progress.last, greaterThan(1000));
     expect(res.error, isNull);
     expect(res.data, isNotNull);
     expect(res.data!['pulse'], isNotNull);

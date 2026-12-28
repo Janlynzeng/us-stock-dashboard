@@ -26,6 +26,7 @@ class HomePageState extends State<HomePage> {
   bool edBusy = false;
   bool edIsSample = false;
   String? edError;
+  double _edProgress = 0;
   final Set<String> _expanded = {};
   List<String>? wlOverride;
   Map<String, dynamic> extras = {};
@@ -200,10 +201,27 @@ class HomePageState extends State<HomePage> {
     setState(() {
       edBusy = true;
       edError = null;
+      _edProgress = 0;
     });
-    final res = await generateEditorial(d, s, extra: extra, watchlist: effectiveWatchlist);
+    final res = await generateEditorial(
+      d,
+      s,
+      extra: extra,
+      watchlist: effectiveWatchlist,
+      onProgress: (chars) {
+        if (!mounted) return;
+        // 按 schema 实测约 5500 字符（含 JSON 键；gen_sample + 流式实测 5525）估百分比，封顶 99%
+        final p = (chars / 5500).clamp(0.0, 0.99);
+        if (p - _edProgress >= 0.01) {
+          setState(() => _edProgress = p);
+        }
+      },
+    );
     if (!mounted) return;
-    setState(() => edBusy = false);
+    setState(() {
+      if (res.data != null) _edProgress = 1;
+      edBusy = false;
+    });
     if (res.data == null) {
       setState(() => edError = res.error);
       return;
@@ -298,6 +316,7 @@ class HomePageState extends State<HomePage> {
               offline: offline,
               onSettings: widget.onOpenSettings,
             ),
+            if (edBusy) _GenProgressRow(progress: _edProgress),
             Expanded(
               child: loading || d == null
                   ? const Center(child: CircularProgressIndicator(color: C.accent))
@@ -426,12 +445,12 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final md = data?['marketDate'] as String?;
-    String mdLabel = '最近交易日';
+    String mdValue = '—';
     if (md != null) {
       final dt = DateTime.tryParse(md);
       if (dt != null) {
         const wd = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
-        mdLabel = '最近交易日：${dt.year}年${dt.month}月${dt.day}日（${wd[dt.weekday - 1]}）';
+        mdValue = '${dt.year}年${dt.month}月${dt.day}日（${wd[dt.weekday - 1]}）';
       }
     }
     final gen = (data?['generatedAt'] as String?) ?? '';
@@ -439,9 +458,7 @@ class _Header extends StatelessWidget {
     final cutoff = mdRaw.length >= 10 ? '${mdRaw.substring(5, 7)}-${mdRaw.substring(8, 10)}' : '';
     String upd = '更新于 —';
     if (gen.length >= 16) {
-      final d = gen.substring(0, 10);
-      final t = gen.substring(11, 16);
-      upd = '更新于 $d $t';
+      upd = '更新于 ${gen.substring(0, 10)} ${gen.substring(11, 16)}';
     }
     return Container(
       decoration: const BoxDecoration(
@@ -449,38 +466,73 @@ class _Header extends StatelessWidget {
         border: Border(bottom: BorderSide(color: C.borderDark)),
       ),
       padding: const EdgeInsets.fromLTRB(16, 10, 10, 10),
-      child: Column(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(8)),
+            child: Text('M', style: serif(18, w: FontWeight.w900, color: Colors.white)),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('最近交易日', style: sans(10.5, w: FontWeight.w500, color: C.inkLight, ls: 0.5)),
+                Text(mdValue, style: sans(15, w: FontWeight.w600, color: C.ink, h: 1.35)),
+                const SizedBox(height: 5),
+                Text(upd, style: sans(11.5, color: C.inkSec, h: 1.45)),
+                Text('数据截至 $cutoff 收盘${offline ? ' · 当前离线（用缓存）' : ''}', style: sans(11.5, color: C.inkSec, h: 1.45)),
+              ],
+            ),
+          ),
+          const SizedBox(width: 4),
+          IconButton(
+            tooltip: '设置',
+            onPressed: onSettings,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+            visualDensity: VisualDensity.compact,
+            icon: const Icon(Icons.settings_outlined, color: C.inkSec, size: 22),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _GenProgressRow extends StatelessWidget {
+  final double progress;
+  const _GenProgressRow({required this.progress});
+
+  @override
+  Widget build(BuildContext context) {
+    final pct = (progress.clamp(0.0, 1.0) * 100).round();
+    return Container(
+      color: C.bg,
+      padding: const EdgeInsets.fromLTRB(16, 2, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Container(
-                width: 36,
-                height: 36,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(8)),
-                child: Text('M', style: serif(18, w: FontWeight.w900, color: Colors.white)),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(mdLabel, style: sans(14, w: FontWeight.w600, color: C.ink), overflow: TextOverflow.ellipsis),
-              ),
-              IconButton(
-                tooltip: '设置',
-                onPressed: onSettings,
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-                visualDensity: VisualDensity.compact,
-                icon: const Icon(Icons.settings_outlined, color: C.inkSec, size: 22),
-              ),
+              Text('AI 点评生成中', style: sans(11, w: FontWeight.w600, color: C.accent)),
+              const Spacer(),
+              Text('$pct%', style: mono(11, w: FontWeight.w600, color: C.accent)),
             ],
           ),
-          Padding(
-            padding: const EdgeInsets.only(left: 48),
-            child: Text(
-              '$upd${cutoff.isEmpty ? '' : ' · 数据截至 $cutoff 收盘'}${offline ? ' · 当前离线（用缓存）' : ''}',
-              style: sans(11.5, color: C.inkSec, h: 1.4),
+          const SizedBox(height: 4),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(2),
+            child: LinearProgressIndicator(
+              value: progress <= 0 ? null : progress.clamp(0.0, 1.0),
+              minHeight: 3,
+              backgroundColor: C.border,
+              color: C.accent,
             ),
           ),
         ],
@@ -1782,16 +1834,6 @@ class _EditorialStatus extends StatelessWidget {
   const _EditorialStatus({required this.edError, required this.edBusy, this.isSample = false});
   @override
   Widget build(BuildContext context) {
-    if (edBusy) {
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 14),
-        child: Row(children: [
-          const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: C.accent)),
-          const SizedBox(width: 10),
-          Text('AI 正在生成今日点评（约 30–90 秒）…', style: sans(12.5, color: C.inkSec)),
-        ]),
-      );
-    }
     if (edError != null) {
       return Container(
         margin: const EdgeInsets.only(bottom: 14),

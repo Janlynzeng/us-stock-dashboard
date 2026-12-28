@@ -167,38 +167,82 @@ List<String> checkNumbers(Map<String, dynamic> editorial, Map<String, dynamic> d
   return issues.toList();
 }
 
-Future<EditorialResult> generateEditorial(Map<String, dynamic> data, AppSettings s, {String extra = '', List<Map<String, dynamic>>? watchlist}) async {
+Future<EditorialResult> generateEditorial(
+  Map<String, dynamic> data,
+  AppSettings s, {
+  String extra = '',
+  List<Map<String, dynamic>>? watchlist,
+  void Function(int chars)? onProgress,
+}) async {
   if (s.apiKey.trim().isEmpty) {
     return EditorialResult(null, [], '还没有填 API Key');
   }
   final base = s.baseUrl.trim().replaceAll(RegExp(r'/+$'), '');
   final uri = Uri.parse('$base/chat/completions');
+  final client = http.Client();
   try {
     final messages = buildMessages(data, watchlist: watchlist);
     if (extra.isNotEmpty) {
       messages.last['content'] = (messages.last['content'] ?? '') + '\n\n【额外要求】' + extra;
     }
-    final r = await http
-        .post(
-          uri,
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ${s.apiKey.trim()}',
-          },
-          body: jsonEncode({'model': s.model.trim(), 'messages': messages, 'temperature': 0.4, 'stream': false}),
-        )
-        .timeout(const Duration(seconds: 180));
-    if (r.statusCode != 200) {
-      return EditorialResult(null, [], '接口返回 ${r.statusCode}：${utf8.decode(r.bodyBytes).substring(0, utf8.decode(r.bodyBytes).length.clamp(0, 160))}');
+    final req = http.Request('POST', uri);
+    req.headers.addAll({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ${s.apiKey.trim()}',
+      'Accept': 'text/event-stream',
+    });
+    req.body = jsonEncode({
+      'model': s.model.trim(),
+      'messages': messages,
+      'temperature': 0.4,
+      'stream': true,
+    });
+    final resp = await client.send(req).timeout(const Duration(seconds: 60));
+    if (resp.statusCode != 200) {
+      final body = await resp.stream.bytesToString();
+      final short = body.length > 160 ? body.substring(0, 160) : body;
+      return EditorialResult(null, [], '接口返回 ${resp.statusCode}：$short');
     }
-    final j = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
-    final content = (((j['choices'] as List).first as Map)['message'] as Map)['content'] as String?;
-    if (content == null) return EditorialResult(null, [], '接口没有返回内容');
+    String content = '';
+    final ctype = resp.headers['content-type'] ?? '';
+    if (ctype.contains('event-stream')) {
+      // SSE 流式：边收边数字数，驱动顶栏进度条
+      final buf = StringBuffer();
+      await for (final line in resp.stream
+          .transform(utf8.decoder)
+          .transform(const LineSplitter())
+          .timeout(const Duration(seconds: 120))) {
+        final t = line.trim();
+        if (!t.startsWith('data:')) continue;
+        final payload = t.substring(5).trim();
+        if (payload == '[DONE]') break;
+        try {
+          final j = jsonDecode(payload);
+          final choices = j['choices'];
+          if (choices is List && choices.isNotEmpty) {
+            final d = (choices.first as Map)['delta'];
+            if (d is Map && d['content'] is String) {
+              buf.write(d['content']);
+              onProgress?.call(buf.length);
+            }
+          }
+        } catch (_) {}
+      }
+      content = buf.toString();
+    } else {
+      // 有些中转不认 stream，返回普通 JSON
+      final body = await resp.stream.bytesToString();
+      final j = jsonDecode(body) as Map<String, dynamic>;
+      content = (((j['choices'] as List).first as Map)['message'] as Map)['content'] as String? ?? '';
+    }
+    if (content.trim().isEmpty) return EditorialResult(null, [], '接口没有返回内容');
     final ed = extractJson(content);
     if (ed == null) return EditorialResult(null, [], '模型输出不是合法 JSON');
     final issues = checkNumbers(ed, data, watchlist: watchlist);
     return EditorialResult(ed, issues, null);
   } catch (e) {
     return EditorialResult(null, [], '请求失败：$e');
+  } finally {
+    client.close();
   }
 }
