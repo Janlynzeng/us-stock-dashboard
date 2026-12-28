@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
+import 'chat_page.dart';
 import 'editorial.dart';
 import 'store.dart';
 import 'watchlist.dart';
@@ -239,6 +240,30 @@ class HomePageState extends State<HomePage> {
     await Store.setCachedEditorial(dateKey, jsonEncode(res.data));
   }
 
+  Future<void> _openChat() async {
+    final s = settings;
+    final d = data;
+    if (s == null || d == null) return;
+    if (s.apiKey.trim().isEmpty) {
+      final go = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          backgroundColor: C.card,
+          title: Text('先填 API Key', style: serif(17, w: FontWeight.w700)),
+          content: Text('AI 问答要调用你自己的模型：点右上角 ⚙，填 Base URL / API Key / 模型，保存后就能提问。', style: sans(13, color: C.inkSec, h: 1.6)),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text('取消', style: sans(13, color: C.inkSec))),
+            TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text('去设置', style: sans(13, w: FontWeight.w600, color: C.accent))),
+          ],
+        ),
+      );
+      if (go == true) widget.onOpenSettings();
+      return;
+    }
+    if (!mounted) return;
+    Navigator.push(context, MaterialPageRoute(builder: (_) => ChatPage(data: d, ed: ed, settings: s)));
+  }
+
   void _toggle(String key) {
     setState(() {
       if (_expanded.contains(key)) {
@@ -314,7 +339,9 @@ class HomePageState extends State<HomePage> {
     return Material(
       color: C.bg,
       child: SafeArea(
-        child: Column(
+        child: Stack(
+          children: [
+            Column(
           children: [
             _Header(
               data: d,
@@ -412,6 +439,13 @@ class HomePageState extends State<HomePage> {
             ),
           ],
         ),
+            Positioned(
+              right: 16,
+              bottom: 16,
+              child: _ChatFab(onTap: _openChat),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -505,6 +539,28 @@ class _Header extends StatelessWidget {
             icon: const Icon(Icons.settings_outlined, color: C.inkSec, size: 22),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ChatFab extends StatelessWidget {
+  final VoidCallback onTap;
+  const _ChatFab({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 56,
+        height: 56,
+        decoration: BoxDecoration(
+          color: C.accent,
+          shape: BoxShape.circle,
+          boxShadow: const [BoxShadow(color: Color(0x338B1D3D), blurRadius: 14, offset: Offset(0, 5))],
+        ),
+        child: const Icon(Icons.chat_bubble_outline, color: Colors.white, size: 24),
       ),
     );
   }
