@@ -78,9 +78,22 @@ class ChatStore {
   }
 }
 
-String _chatSystemPrompt(Map<String, dynamic> data, Map<String, dynamic>? ed) {
-  final snap = jsonEncode(buildSnapshot(data));
-  final edTxt = ed == null ? '（今天还没有生成点评）' : jsonEncode(ed);
+String _chatSystemPrompt(Map<String, dynamic> data, Map<String, dynamic>? ed, List<Map<String, dynamic>>? watchlist) {
+  final snap = jsonEncode(buildSnapshot(data, watchlist: watchlist));
+  String edTxt = '（今天还没有生成点评）';
+  if (ed != null) {
+    // 点评里的 stocks 只保留当前自选股（用户可能生成点评后改过自选）
+    final codes = (watchlist ?? []).map((e) => e['code']?.toString()).whereType<String>().toSet();
+    final copy = Map<String, dynamic>.from(ed);
+    if (ed['stocks'] is Map && codes.isNotEmpty) {
+      final st = <String, dynamic>{};
+      (ed['stocks'] as Map).forEach((k, v) {
+        if (codes.contains(k.toString())) st[k.toString()] = v;
+      });
+      copy['stocks'] = st;
+    }
+    edTxt = jsonEncode(copy);
+  }
   final news = (data['news'] as List? ?? []).take(16).map((e) => '- [${e['source']}] ${e['title']}').join('\n');
   return '''你是「美股新手看板」App 的答疑助手。用户刚看完今天的美股日报（下面给出了今天的数据快照、AI 点评和新闻标题），会针对报告内容提问。
 
@@ -108,6 +121,7 @@ Future<String> streamChat({
   required AppSettings s,
   required Map<String, dynamic> data,
   required Map<String, dynamic>? ed,
+  List<Map<String, dynamic>>? watchlist,
   required List<Map<String, String>> history, // 之前的多轮（不含 system）
   required void Function(String soFar) onDelta,
 }) async {
@@ -116,7 +130,7 @@ Future<String> streamChat({
   final client = http.Client();
   final buf = StringBuffer();
   try {
-    final sys = _chatSystemPrompt(data, ed);
+    final sys = _chatSystemPrompt(data, ed, watchlist);
     final msgs = <Map<String, String>>[
       {'role': 'system', 'content': sys},
       ...history,
@@ -173,7 +187,8 @@ class ChatPage extends StatefulWidget {
   final Map<String, dynamic> data;
   final Map<String, dynamic>? ed;
   final AppSettings settings;
-  const ChatPage({super.key, required this.data, required this.ed, required this.settings});
+  final List<Map<String, dynamic>> watchlist; // 用户当前的自选股（含本机添加的）
+  const ChatPage({super.key, required this.data, required this.ed, required this.settings, required this.watchlist});
 
   @override
   State<ChatPage> createState() => _ChatPageState();
@@ -255,6 +270,7 @@ class _ChatPageState extends State<ChatPage> {
         s: widget.settings,
         data: widget.data,
         ed: widget.ed,
+        watchlist: widget.watchlist,
         history: history,
         onDelta: (soFar) {
           if (mounted) setState(() => _streaming = soFar);

@@ -261,7 +261,7 @@ class HomePageState extends State<HomePage> {
       return;
     }
     if (!mounted) return;
-    Navigator.push(context, MaterialPageRoute(builder: (_) => ChatPage(data: d, ed: ed, settings: s)));
+    Navigator.push(context, MaterialPageRoute(builder: (_) => ChatPage(data: d, ed: ed, settings: s, watchlist: effectiveWatchlist)));
   }
 
   void _toggle(String key) {
