@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T15:59:06+08:00",
+ "generatedAt": "2026-12-28T16:47:34+08:00",
  "marketDate": "2026-12-24",
  "indices": [
   {
@@ -37,10 +37,10 @@
   }
  ],
  "vix": {
-  "value": 14.82,
-  "chg": null,
-  "chgPct": 0.0,
-  "prev": null
+  "value": 17.01,
+  "chg": 2.19,
+  "chgPct": 14.78,
+  "prev": 14.820000000000002
  },
  "cryptoFng": {
   "value": 13,
@@ -62,30 +62,30 @@
    "value": 0.19
   },
   "dxy": {
-   "value": 106.382,
-   "chg": 0.318,
-   "chgPct": 0.3,
+   "value": 106.411,
+   "chg": 0.347,
+   "chgPct": 0.33,
    "decimals": 3,
    "name": "ICE U.S. Dollar Index"
   },
   "wti": {
-   "value": 81.6,
-   "chg": 0.67,
-   "chgPct": 0.83,
+   "value": 80.95,
+   "chg": 0.02,
+   "chgPct": 0.02,
    "decimals": 2,
    "name": "WTI Crude (Feb'27)"
   },
   "gold": {
-   "value": 3606.4,
-   "chg": -40.3,
-   "chgPct": -1.11,
+   "value": 3611.9,
+   "chg": -34.8,
+   "chgPct": -0.95,
    "decimals": 2,
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 47982.66,
-   "chg": -1657.86,
-   "chgPct": -3.3397,
+   "value": 48291.89,
+   "chg": -1348.63,
+   "chgPct": -2.7168,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -176,10 +176,10 @@
    "name": "英伟达",
    "price": 141.83,
    "chgPct": 0.72,
-   "heat": 92.0,
+   "heat": 93.0,
    "heatPrev": 0.0,
-   "tradeIndex": 85.0,
-   "searchIndex": 90.0,
+   "tradeIndex": 88.0,
+   "searchIndex": 91.0,
    "newsIndex": 100.0,
    "newsTitle": "特朗普突然变卦！芯片出口管制法案不签也不否决，警告恐引发“第三次世界大战”"
   },
@@ -191,10 +191,10 @@
    "chgPct": 2.71,
    "heat": 70.0,
    "heatPrev": 0.0,
-   "tradeIndex": 68.0,
+   "tradeIndex": 70.0,
    "searchIndex": 100.0,
    "newsIndex": 40.0,
-   "newsTitle": "Anthropic工程师回应Claude桌面端查设备风波：为防批量养号和倒卖，已关闭测试"
+   "newsTitle": "前白宫AI主管炮轰Anthropic：最危险的AI公司，建议政府出手监管！"
   },
   {
    "rank": 3,
@@ -205,8 +205,8 @@
    "heat": 40.0,
    "heatPrev": 1.0,
    "tradeIndex": 57.0,
-   "searchIndex": 33.0,
-   "newsIndex": 29.0,
+   "searchIndex": 34.0,
+   "newsIndex": 30.0,
    "newsTitle": "特朗普突然变卦！芯片出口管制法案不签也不否决，警告恐引发“第三次世界大战”"
   },
   {
@@ -215,9 +215,9 @@
    "name": "SpaceX",
    "price": 155.15,
    "chgPct": 0.15,
-   "heat": 32.0,
+   "heat": 33.0,
    "heatPrev": -3.0,
-   "tradeIndex": 49.0,
+   "tradeIndex": 51.0,
    "searchIndex": 28.0,
    "newsIndex": 19.0,
    "newsTitle": "SpaceX上市首个完整年该值多少？华尔街分歧悬殊，算力扩张成关键"
@@ -228,15 +228,15 @@
    "name": "台积电",
    "price": 348.11,
    "chgPct": -0.5,
-   "heat": 23.0,
+   "heat": 24.0,
    "heatPrev": -1.0,
    "tradeIndex": 18.0,
-   "searchIndex": 35.0,
+   "searchIndex": 37.0,
    "newsIndex": 17.0,
    "newsTitle": "据报台积电2027年涨价方案确定：先进制程涨5-10%"
   }
  ],
- "hotAt": "2026-12-28T15:59:06+08:00",
+ "hotAt": "2026-12-28T16:47:34+08:00",
  "watchlist": [
   {
    "code": "AAPL",
@@ -344,6 +344,9 @@
    "date": "2027-01-01",
    "md": "1/1",
    "weekday": "周五",
+   "tz": "美东",
+   "us": "美东 1/1（周五）全天休市",
+   "hk": "香港 1/1 22:30 – 1/2 05:00 无美股交易",
    "title": "元旦休市",
    "desc": "美股全天休市，无交易。",
    "source": "NYSE 假日表"
@@ -352,6 +355,9 @@
    "date": "2027-01-27",
    "md": "1/27",
    "weekday": "周三",
+   "tz": "美东",
+   "us": "美东 1/27（周三）14:00 公布利率决议（14:30 记者会）",
+   "hk": "香港 1/28（周四）03:00 决议 · 03:30 记者会",
    "title": "2027 年首次 FOMC",
    "desc": "美联储 1 月 26–27 日议息，27 日公布利率决议。CME 数据显示 1 月加息 25 个基点概率约 85%。",
    "source": "美联储官网、CME FedWatch"
@@ -360,6 +366,9 @@
    "date": "2027-03-17",
    "md": "3/17",
    "weekday": "周三",
+   "tz": "美东",
+   "us": "美东 3/17（周三）14:00 公布利率决议（14:30 记者会）",
+   "hk": "香港 3/18（周四）02:00 决议 · 02:30 记者会（夏令时，时差 12 小时）",
    "title": "FOMC 第二次会议",
    "desc": "美联储 3 月 16–17 日议息，17 日公布利率决议；此前 CME 数据显示 3 月再加约 60% 概率。",
    "source": "美联储官网、CME FedWatch"
@@ -369,7 +378,7 @@
   {
    "title": "Trump says U.S. launched a ‘precision strike’ against Cuba",
    "url": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html",
-   "ts": "Mon, 28 Dec 2026 07:49:31 GMT",
+   "ts": "Mon, 28 Dec 2026 08:06:21 GMT",
    "source": "CNBC"
   },
   {
@@ -499,87 +508,87 @@
    "source": "CNBC Markets"
   },
   {
-   "title": "美国对古巴经济的接管行动已持续数月 竟成为古巴最大贸易伙伴",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqk6105107.shtml",
-   "ts": 1798444062,
+   "title": "特朗普对古巴施压行动的关键节点：从年初进行石油封锁到年末发动军事打击",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsswc5114436.shtml",
+   "ts": 1798447284,
    "source": "新浪财经"
   },
   {
-   "title": "Anthropic CEO达里奥利用Claude辅助公司决策",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqf5188160.shtml",
-   "ts": 1798443275,
+   "title": "特朗普称美国 “无意” 再次打击古巴",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsswc5113222.shtml",
+   "ts": 1798447200,
    "source": "新浪财经"
   },
   {
-   "title": "特朗普宣布已打击古巴 美官员称“规模有限”",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqi0241362.shtml",
-   "ts": 1798443129,
+   "title": "精艺股份突遭证监会立案，投资者索赔开启",
+   "url": "https://finance.sina.com.cn/stock/gmwq/rightscase/2026-12-28/doc-inkfsnqi0296312.shtml",
+   "ts": 1798446819,
    "source": "新浪财经"
   },
   {
-   "title": "外交部：美国出口管制法案损人害己、不得人心",
-   "url": "https://finance.sina.com.cn/china/2026-12-28/doc-inkfsnqk6088873.shtml",
-   "ts": 1798443060,
+   "title": "丰原药业及控股股东遭立案，股民索赔启动",
+   "url": "https://finance.sina.com.cn/stock/gmwq/rightscase/2026-12-28/doc-inkfsnqf5241068.shtml",
+   "ts": 1798446818,
    "source": "新浪财经"
   },
   {
-   "title": "外交部：中俄在包括能源在内的各个领域都保持着良好的合作",
-   "url": "https://finance.sina.com.cn/china/2026-12-28/doc-inkfsnqc4601570.shtml",
-   "ts": 1798442913,
+   "title": "五年虚增营收兼瞒担保，退市卓朗索赔已有胜诉",
+   "url": "https://finance.sina.com.cn/stock/gmwq/rightscase/2026-12-28/doc-inkfsnqi0295765.shtml",
+   "ts": 1798446816,
    "source": "新浪财经"
   },
   {
-   "title": "特朗普重申台湾是中国的一部分，外交部回应",
-   "url": "https://finance.sina.com.cn/china/2026-12-28/doc-inkfsnqk6082170.shtml",
-   "ts": 1798442737,
+   "title": "二度被立案账户遭冻结，凯大催化索赔窗口开启",
+   "url": "https://finance.sina.com.cn/stock/gmwq/rightscase/2026-12-28/doc-inkfsnqk6142674.shtml",
+   "ts": 1798446815,
    "source": "新浪财经"
   },
   {
-   "title": "这个“空头”指数，缘何成为华尔街的投资风向标",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqf5179857.shtml",
-   "ts": 1798442730,
+   "title": "精艺股份瞒报实控人失信，立案引发股民索赔",
+   "url": "https://finance.sina.com.cn/stock/gmwq/rightscase/2026-12-28/doc-inkfsnqf5240153.shtml",
+   "ts": 1798446812,
    "source": "新浪财经"
   },
   {
-   "title": "全球超级富豪2027年如何投资，又在回避什么",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqk6080568.shtml",
-   "ts": 1798442645,
+   "title": "特朗普政府对古巴施压行动的关键时间线",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqc4657684.shtml",
+   "ts": 1798446708,
    "source": "新浪财经"
   },
   {
-   "title": "特朗普称不会签署相关芯片法案，外交部回应",
-   "url": "https://finance.sina.com.cn/jjxw/2026-12-28/doc-inkfsnqc4596587.shtml",
-   "ts": 1798442505,
+   "title": "2027年1月1日起，我国对部分商品的进口关税税率和税目进行调整",
+   "url": "https://finance.sina.com.cn/china/2026-12-28/doc-inkfsnqf5242162.shtml",
+   "ts": 1798446607,
    "source": "新浪财经"
   },
   {
-   "title": "荷兰、欧盟等领导人反对美出口管制法案，外交部：美方做法损人害己，不得人心",
-   "url": "https://finance.sina.com.cn/jjxw/2026-12-28/doc-inkfsnqc4596521.shtml",
-   "ts": 1798442505,
+   "title": "SK On将韩国本土电池厂扩产计划推迟至2027年底",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqf5236165.shtml",
+   "ts": 1798446543,
    "source": "新浪财经"
   },
   {
-   "title": "金价剧烈波动冲击印度千亿美元黄金贷款市场",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqk6071515.shtml",
-   "ts": 1798442078,
+   "title": "主力资金抢筹牛股！000837，3天2涨停",
+   "url": "https://finance.sina.com.cn/stock/s/2026-12-28/doc-inkfsnqi0294254.shtml",
+   "ts": 1798446467,
    "source": "新浪财经"
   },
   {
-   "title": "特朗普：已指示美军对古巴发动精准打击 摧毁了位于哈瓦那港的军事设施和海军造船厂",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqf5171082.shtml",
-   "ts": 1798442078,
+   "title": "光大期货1228黄金点评：黄金窄幅震荡，市场静待美联储议息纪要",
+   "url": "https://finance.sina.com.cn/money/nmetal/hjzx/2026-12-28/doc-inkfsnqf5227918.shtml",
+   "ts": 1798445982,
    "source": "新浪财经"
   },
   {
-   "title": "乌克兰称国产弹道导弹首次投入实战并取得突破",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqk6071005.shtml",
-   "ts": 1798442052,
+   "title": "浙大网新股价“过山车”背后：基本面持续承压，算力业务难撑业绩",
+   "url": "https://finance.sina.com.cn/stock/s/2026-12-28/doc-inkfsnqc4649285.shtml",
+   "ts": 1798445827,
    "source": "新浪财经"
   },
   {
-   "title": "沙特港口在霍尔木兹海峡航运中断期间承接货物流量",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsnqi0211030.shtml",
-   "ts": 1798441423,
+   "title": "光大期货1228热点追踪：政策预期集中发酵，多晶硅放量涨超4%",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-28/doc-inkfsnqf5224162.shtml",
+   "ts": 1798445694,
    "source": "新浪财经"
   }
  ],
