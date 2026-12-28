@@ -453,29 +453,26 @@ class HomePageState extends State<HomePage> {
             ),
           ],
         ),
-            if (_menuOpen)
-              Positioned.fill(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => setState(() => _menuOpen = false),
-                  child: const ColoredBox(color: Color(0x6B1A1A2E)),
+            Positioned.fill(
+              child: IgnorePointer(
+                ignoring: !_menuOpen,
+                child: AnimatedOpacity(
+                  opacity: _menuOpen ? 1 : 0,
+                  duration: const Duration(milliseconds: 200),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() => _menuOpen = false),
+                    child: const ColoredBox(color: Color(0x6B1A1A2E)),
+                  ),
                 ),
               ),
+            ),
             Positioned(
               right: 16,
               bottom: 84,
               child: IgnorePointer(
                 ignoring: !_menuOpen,
-                child: AnimatedSlide(
-                  offset: _menuOpen ? Offset.zero : const Offset(0, 0.06),
-                  duration: const Duration(milliseconds: 200),
-                  curve: Curves.easeOutCubic,
-                  child: AnimatedOpacity(
-                    opacity: _menuOpen ? 1 : 0,
-                    duration: const Duration(milliseconds: 180),
-                    child: _ChatMenu(onPick: _pickScope),
-                  ),
-                ),
+                child: _ChatMenu(open: _menuOpen, onPick: _pickScope),
               ),
             ),
             Positioned(
@@ -584,19 +581,85 @@ class _Header extends StatelessWidget {
 }
 
 /// 右下角展开的问答入口菜单（V1：整份报告酒红实心，最下面）
-class _ChatMenu extends StatelessWidget {
+/// 发牌/收牌动画：离按钮最近的先出（整份报告 → 06 → … → 01），收起时反过来（01 → … → 整份报告）
+class _ChatMenu extends StatefulWidget {
   final void Function(String scope) onPick;
-  const _ChatMenu({required this.onPick});
+  final bool open;
+  const _ChatMenu({required this.onPick, required this.open});
+
+  @override
+  State<_ChatMenu> createState() => _ChatMenuState();
+}
+
+class _ChatMenuState extends State<_ChatMenu> with SingleTickerProviderStateMixin {
+  static const int _n = 7;
+  static const double _step = 0.10; // 每张错开 45ms / 总 450ms
+  static const double _span = 0.40; // 单张 180ms
+
+  late final AnimationController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 450),
+      value: widget.open ? 1 : 0,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant _ChatMenu old) {
+    super.didUpdateWidget(old);
+    if (widget.open != old.open) {
+      if (widget.open) {
+        _ctrl.forward();
+      } else {
+        _ctrl.reverse();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  /// 第 delayIdx 张卡在全局 0..1 进度下的局部进度（带曲线）
+  double _local(double t, int delayIdx, Curve curve) {
+    final start = delayIdx * _step;
+    final end = (start + _span).clamp(0.0, 1.0);
+    if (end <= start) return 1;
+    return curve.transform(((t - start) / (end - start)).clamp(0.0, 1.0));
+  }
+
+  Widget _animatedCard(Widget card, int delayIdx, double total) {
+    final scale = 0.5 + 0.5 * _local(total, delayIdx, Curves.easeOutBack);
+    final fade = _local(total, delayIdx, Curves.easeOut).clamp(0.0, 1.0);
+    final slide = _local(total, delayIdx, Curves.easeOutCubic);
+    return Opacity(
+      opacity: fade,
+      child: Transform.translate(
+        offset: Offset(14 * (1 - slide), 18 * (1 - slide)),
+        child: Transform.scale(
+          scale: scale,
+          alignment: Alignment.bottomRight,
+          child: card,
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final items = <Widget>[];
+    final cards = <Widget>[];
     for (var i = 0; i < 6; i++) {
       final sc = ChatScope.modules[i];
       final num = '0${i + 1}';
       final title = sc.label.startsWith(num) ? sc.label.substring(2).trim() : sc.label;
-      items.add(GestureDetector(
-        onTap: () => onPick(sc.id),
+      cards.add(GestureDetector(
+        onTap: () => widget.onPick(sc.id),
         child: Container(
           margin: const EdgeInsets.only(bottom: 8),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
@@ -616,8 +679,8 @@ class _ChatMenu extends StatelessWidget {
         ),
       ));
     }
-    items.add(GestureDetector(
-      onTap: () => onPick('all'),
+    cards.add(GestureDetector(
+      onTap: () => widget.onPick('all'),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
@@ -634,7 +697,22 @@ class _ChatMenu extends StatelessWidget {
         ),
       ),
     ));
-    return Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: items);
+
+    return AnimatedBuilder(
+      animation: _ctrl,
+      builder: (_, __) {
+        final t = _ctrl.value;
+        // 延时序号：整份报告（最后一张，离按钮最近）delayIdx=0；01 最远 delayIdx=6
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisSize: MainAxisSize.min,
+          children: List.generate(_n, (idx) {
+            final delayIdx = (idx == _n - 1) ? 0 : (_n - 1 - idx); // idx 0..5 = 01..06
+            return _animatedCard(cards[idx], delayIdx, t);
+          }),
+        );
+      },
+    );
   }
 }
 
