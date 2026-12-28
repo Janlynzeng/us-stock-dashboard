@@ -111,6 +111,19 @@ class Store {
     final p = await SharedPreferences.getInstance();
     await p.setString('editorial_$dateKey', json);
   }
+
+  /// 思考探测结果缓存（按 模型+开关 记）
+  static Future<bool?> probeCache(String key) async {
+    final p = await SharedPreferences.getInstance();
+    final v = p.getString('think_probe_$key');
+    if (v == null) return null;
+    return v == '1';
+  }
+
+  static Future<void> setProbeCache(String key, bool v) async {
+    final p = await SharedPreferences.getInstance();
+    await p.setString('think_probe_$key', v ? '1' : '0');
+  }
 }
 
 /// 拉远端 data.json；失败返回 null

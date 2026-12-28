@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'editorial.dart';
 import 'store.dart';
 import 'theme.dart';
 
@@ -16,6 +17,8 @@ class _SettingsPageState extends State<SettingsPage> {
   List<String> _models = [];
   bool _modelsBusy = false;
   String? _modelsMsg;
+  String? _probeMsg;
+  bool _probing = false;
 
   @override
   void initState() {
@@ -25,6 +28,41 @@ class _SettingsPageState extends State<SettingsPage> {
     _model = TextEditingController(text: widget.settings.model);
     _key = TextEditingController(text: widget.settings.apiKey);
     _thinking = widget.settings.thinking;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadProbeCache());
+  }
+
+  String _probeKey() => '${_baseUrl.text.trim()}|${_model.text.trim()}|${_thinking ? 1 : 0}';
+
+  String _probeText(bool thinkingActual) {
+    if (_thinking) {
+      return thinkingActual ? '✓ 已开启思考' : '这个模型本来就不思考（开不开都一样）';
+    }
+    return thinkingActual
+        ? '⚠ 该模型默认思考、这个接口关不掉；想不思考请换个模型（gpt / claude 系默认不思考）'
+        : '✓ 已关闭思考';
+  }
+
+  Future<void> _loadProbeCache() async {
+    final cached = await Store.probeCache(_probeKey());
+    if (!mounted) return;
+    setState(() => _probeMsg = cached == null ? null : _probeText(cached));
+  }
+
+  Future<void> _probe({bool pop = false, bool regenerate = false}) async {
+    final s = widget.settings;
+    if (s.apiKey.trim().isEmpty) {
+      if (pop) Navigator.pop(context, regenerate ? 'generate' : 'saved');
+      return;
+    }
+    setState(() => _probing = true);
+    final res = await probeThinking(s.baseUrl, s.apiKey, s.model, s.thinking);
+    if (res != null) await Store.setProbeCache(_probeKey(), res);
+    if (!mounted) return;
+    setState(() {
+      _probing = false;
+      _probeMsg = res == null ? '探测失败（不影响使用）' : _probeText(res);
+    });
+    if (pop) Navigator.pop(context, regenerate ? 'generate' : 'saved');
   }
 
   @override
@@ -45,7 +83,8 @@ class _SettingsPageState extends State<SettingsPage> {
     s.thinking = _thinking;
     await Store.save(s);
     if (!mounted) return;
-    Navigator.pop(context, regenerate ? 'generate' : 'saved');
+    // 保存后自动探测一次「思考」是否真的生效/关闭，再返回
+    await _probe(pop: true, regenerate: regenerate);
   }
 
   @override
@@ -134,13 +173,29 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 Switch(
                   value: _thinking,
-                  onChanged: (v) => setState(() => _thinking = v),
+                  onChanged: (v) {
+                    setState(() {
+                      _thinking = v;
+                      _probeMsg = null;
+                    });
+                    _loadProbeCache();
+                  },
                   activeThumbColor: Colors.white,
                   activeTrackColor: C.accent,
                 ),
               ],
             ),
           ),
+          if (_probing)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text('正在探测这个模型会不会思考…', style: sans(12, color: C.inkSec)),
+            )
+          else if (_probeMsg != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(_probeMsg!, style: sans(12, color: _probeMsg!.startsWith('✓') ? C.down : C.accent, h: 1.5)),
+            ),
           const SizedBox(height: 12),
           Row(
             children: [

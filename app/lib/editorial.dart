@@ -317,3 +317,64 @@ Future<EditorialResult> generateEditorial(
     client.close();
   }
 }
+
+
+/// 探测：当前模型在「开启/关闭思考」下是否真的思考（1 秒级小请求）
+/// 返回 true=会思考 / false=不思考 / null=探测失败
+const List<Map<String, dynamic>> _thinkOnParams = [
+  {'reasoning_effort': 'medium'},
+  {
+    'thinking': {'type': 'enabled'}
+  },
+  {'enable_thinking': true},
+  {
+    'chat_template_kwargs': {'thinking': true}
+  },
+];
+const List<Map<String, dynamic>> _thinkOffParams = [
+  {'reasoning_effort': 'none'},
+  {
+    'thinking': {'type': 'disabled'}
+  },
+  {'enable_thinking': false},
+  {
+    'chat_template_kwargs': {'thinking': false}
+  },
+];
+
+Future<bool?> probeThinking(String baseUrl, String apiKey, String model, bool thinking) async {
+  if (apiKey.trim().isEmpty || model.trim().isEmpty) return null;
+  final base = baseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+  final uri = Uri.parse('$base/chat/completions');
+  final client = http.Client();
+  try {
+    final variants = <Map<String, dynamic>>[...(thinking ? _thinkOnParams : _thinkOffParams), <String, dynamic>{}];
+    for (var i = 0; i < variants.length; i++) {
+      final req = http.Request('POST', uri);
+      req.headers.addAll({'Content-Type': 'application/json', 'Authorization': 'Bearer ${apiKey.trim()}'});
+      req.body = jsonEncode({
+        'model': model.trim(),
+        'messages': [
+          {'role': 'user', 'content': '1+1=? 只回答数字'}
+        ],
+        'max_tokens': 24,
+        'stream': false,
+        ...variants[i],
+      });
+      final r = await client.send(req).timeout(const Duration(seconds: 30));
+      final body = await r.stream.bytesToString();
+      if (r.statusCode == 200) {
+        final j = jsonDecode(body);
+        final msg = ((j['choices'] as List).first as Map)['message'] as Map;
+        final rc = msg['reasoning_content'] ?? msg['reasoning'];
+        return rc is String && rc.trim().isNotEmpty;
+      }
+      if ((r.statusCode == 400 || r.statusCode == 422) && i < variants.length - 1) continue;
+      return null;
+    }
+  } catch (_) {
+  } finally {
+    client.close();
+  }
+  return null;
+}
