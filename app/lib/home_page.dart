@@ -27,6 +27,7 @@ class HomePageState extends State<HomePage> {
   bool edIsSample = false;
   String? edError;
   double _edProgress = 0;
+  bool _edThinking = false;
   final Set<String> _expanded = {};
   List<String>? wlOverride;
   Map<String, dynamic> extras = {};
@@ -202,12 +203,16 @@ class HomePageState extends State<HomePage> {
       edBusy = true;
       edError = null;
       _edProgress = 0;
+      _edThinking = false;
     });
     final res = await generateEditorial(
       d,
       s,
       extra: extra,
       watchlist: effectiveWatchlist,
+      onPhase: (t) {
+        if (mounted && t != _edThinking) setState(() => _edThinking = t);
+      },
       onProgress: (chars) {
         if (!mounted) return;
         // 按 schema 实测约 5500 字符（含 JSON 键；gen_sample + 流式实测 5525）估百分比，封顶 99%
@@ -316,7 +321,7 @@ class HomePageState extends State<HomePage> {
               offline: offline,
               onSettings: widget.onOpenSettings,
             ),
-            if (edBusy) _GenProgressRow(progress: _edProgress),
+            if (edBusy) _GenProgressRow(progress: _edProgress, thinking: _edThinking),
             Expanded(
               child: loading || d == null
                   ? const Center(child: CircularProgressIndicator(color: C.accent))
@@ -507,7 +512,8 @@ class _Header extends StatelessWidget {
 
 class _GenProgressRow extends StatelessWidget {
   final double progress;
-  const _GenProgressRow({required this.progress});
+  final bool thinking;
+  const _GenProgressRow({required this.progress, this.thinking = false});
 
   @override
   Widget build(BuildContext context) {
@@ -520,16 +526,16 @@ class _GenProgressRow extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text('AI 点评生成中', style: sans(11, w: FontWeight.w600, color: C.accent)),
+              Text(thinking ? 'AI 正在思考…' : 'AI 点评生成中', style: sans(11, w: FontWeight.w600, color: C.accent)),
               const Spacer(),
-              Text('$pct%', style: mono(11, w: FontWeight.w600, color: C.accent)),
+              Text(thinking ? '思考中' : '$pct%', style: mono(11, w: FontWeight.w600, color: C.accent)),
             ],
           ),
           const SizedBox(height: 4),
           ClipRRect(
             borderRadius: BorderRadius.circular(2),
             child: LinearProgressIndicator(
-              value: progress <= 0 ? null : progress.clamp(0.0, 1.0),
+              value: (thinking || progress <= 0) ? null : progress.clamp(0.0, 1.0),
               minHeight: 3,
               backgroundColor: C.border,
               color: C.accent,

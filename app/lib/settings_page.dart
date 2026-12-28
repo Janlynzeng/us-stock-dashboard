@@ -12,6 +12,7 @@ class SettingsPage extends StatefulWidget {
 class _SettingsPageState extends State<SettingsPage> {
   late TextEditingController _dataUrl, _baseUrl, _model, _key;
   bool _showKey = false;
+  late bool _thinking;
   List<String> _models = [];
   bool _modelsBusy = false;
   String? _modelsMsg;
@@ -23,6 +24,7 @@ class _SettingsPageState extends State<SettingsPage> {
     _baseUrl = TextEditingController(text: widget.settings.baseUrl);
     _model = TextEditingController(text: widget.settings.model);
     _key = TextEditingController(text: widget.settings.apiKey);
+    _thinking = widget.settings.thinking;
   }
 
   @override
@@ -40,6 +42,7 @@ class _SettingsPageState extends State<SettingsPage> {
     s.baseUrl = _baseUrl.text.trim().isEmpty ? kDefaultBaseUrl : _baseUrl.text.trim();
     s.model = _model.text.trim().isEmpty ? kDefaultModel : _model.text.trim();
     s.apiKey = _key.text.trim();
+    s.thinking = _thinking;
     await Store.save(s);
     if (!mounted) return;
     Navigator.pop(context, regenerate ? 'generate' : 'saved');
@@ -113,7 +116,32 @@ class _SettingsPageState extends State<SettingsPage> {
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(_modelsMsg!, style: sans(12, color: C.accent, h: 1.5)),
             ),
-          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.fromLTRB(12, 8, 6, 8),
+            decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(8), border: Border.all(color: C.border)),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('开启思考（更慢、更贵）', style: sans(13.5, w: FontWeight.w600, color: C.ink)),
+                      const SizedBox(height: 2),
+                      Text('默认关：约 30–45 秒出结果。开：模型先想再写，会先显示「正在思考…」；如果某天点评数字对不上或 JSON 不合法，再来开它重试。开启后会自动依次尝试 reasoning_effort / thinking / enable_thinking / chat_template_kwargs 四种参数格式。',
+                          style: sans(11.5, color: C.inkSec, h: 1.55)),
+                    ],
+                  ),
+                ),
+                Switch(
+                  value: _thinking,
+                  onChanged: (v) => setState(() => _thinking = v),
+                  activeThumbColor: Colors.white,
+                  activeTrackColor: C.accent,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(

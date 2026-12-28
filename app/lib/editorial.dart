@@ -12,7 +12,7 @@ class EditorialResult {
 const String _systemPrompt = '''你是「美股新手看板」的编辑。每天美东收盘后，你要把当天美股的变化翻译成完全不懂金融的人也能看懂的投资线索。
 
 硬性规则：
-1. 只能使用【快照】里出现的数字。快照里没有的数字（点位、涨跌、百分比、日期、指标值）一律不许写。不确定就换一种说法，不带数字。
+1. 只能使用【快照】里出现的数字。快照里没有的数字（点位、涨跌、百分比、日期、指标值）一律不许写，新闻标题里出现的数字也不要引用。不确定就换一种说法，不带数字。
 2. 不推荐买卖、不给目标价、不预测点位。
 3. 每一段解释都按同一个套路：先说结论 → 再说机制（为什么）→ 最后说「看什么 / 验证什么」。
 4. 短句、白话。专业名词第一次出现时，用一句人话解释（例：「贴现率，也就是把未来钱折回今天的尺子」）。
@@ -167,12 +167,39 @@ List<String> checkNumbers(Map<String, dynamic> editorial, Map<String, dynamic> d
   return issues.toList();
 }
 
+/// 「开启思考」时要往请求体里塞的参数，按常见程度排序；不支持的格式接口一般回 400/422，就试下一种
+const List<Map<String, String>> _thinkFormats = [
+  {'name': 'reasoning_effort', 'payload': ''}, // 特殊标记，实际 payload 见 _thinkPayload
+  {'name': 'thinking', 'payload': ''},
+  {'name': 'enable_thinking', 'payload': ''},
+  {'name': 'chat_template_kwargs', 'payload': ''},
+];
+
+Map<String, dynamic> _thinkPayload(String name) {
+  switch (name) {
+    case 'reasoning_effort':
+      return {'reasoning_effort': 'medium'};
+    case 'thinking':
+      return {
+        'thinking': {'type': 'enabled'}
+      };
+    case 'enable_thinking':
+      return {'enable_thinking': true};
+    case 'chat_template_kwargs':
+      return {
+        'chat_template_kwargs': {'thinking': true}
+      };
+  }
+  return {};
+}
+
 Future<EditorialResult> generateEditorial(
   Map<String, dynamic> data,
   AppSettings s, {
   String extra = '',
   List<Map<String, dynamic>>? watchlist,
   void Function(int chars)? onProgress,
+  void Function(bool thinking)? onPhase,
 }) async {
   if (s.apiKey.trim().isEmpty) {
     return EditorialResult(null, [], '还没有填 API Key');
@@ -185,33 +212,66 @@ Future<EditorialResult> generateEditorial(
     if (extra.isNotEmpty) {
       messages.last['content'] = (messages.last['content'] ?? '') + '\n\n【额外要求】' + extra;
     }
-    final req = http.Request('POST', uri);
-    req.headers.addAll({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ${s.apiKey.trim()}',
-      'Accept': 'text/event-stream',
-    });
-    req.body = jsonEncode({
+    final baseBody = <String, dynamic>{
       'model': s.model.trim(),
       'messages': messages,
       'temperature': 0.4,
       'stream': true,
-    });
-    final resp = await client.send(req).timeout(const Duration(seconds: 60));
-    if (resp.statusCode != 200) {
-      final body = await resp.stream.bytesToString();
-      final short = body.length > 160 ? body.substring(0, 160) : body;
-      return EditorialResult(null, [], '接口返回 ${resp.statusCode}：$short');
+    };
+
+    // 组装尝试列表：关思考 → 只有一次（不带任何思考参数）；开思考 → 依次试 4 种参数格式
+    final attempts = <String>[];
+    if (!s.thinking) {
+      attempts.add('');
+    } else {
+      final saved = await Store.thinkingFormat();
+      final names = _thinkFormats.map((e) => e['name']!).toList();
+      if (saved != null && names.contains(saved)) {
+        names.remove(saved);
+        names.insert(0, saved);
+      }
+      attempts.addAll(names);
     }
+
+    http.StreamedResponse? resp;
+    var usedFmt = '';
+    for (var i = 0; i < attempts.length; i++) {
+      final fmt = attempts[i];
+      final req = http.Request('POST', uri);
+      req.headers.addAll({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ${s.apiKey.trim()}',
+        'Accept': 'text/event-stream',
+      });
+      req.body = jsonEncode({...baseBody, ...(fmt.isEmpty ? <String, dynamic>{} : _thinkPayload(fmt))});
+      final r = await client.send(req).timeout(const Duration(seconds: 60));
+      if (r.statusCode == 200) {
+        resp = r;
+        usedFmt = fmt;
+        break;
+      }
+      final body = await r.stream.bytesToString();
+      if ((r.statusCode == 400 || r.statusCode == 422) && i < attempts.length - 1) {
+        continue; // 该参数格式不被支持，换下一种
+      }
+      final short = body.length > 160 ? body.substring(0, 160) : body;
+      return EditorialResult(null, [], '接口返回 ${r.statusCode}：$short');
+    }
+    if (resp == null) return EditorialResult(null, [], '思考参数都不被支持，可以试着关掉「开启思考」');
+    if (s.thinking && usedFmt.isNotEmpty) {
+      await Store.setThinkingFormat(usedFmt);
+    }
+
     String content = '';
+    final reasoning = StringBuffer();
     final ctype = resp.headers['content-type'] ?? '';
     if (ctype.contains('event-stream')) {
-      // SSE 流式：边收边数字数，驱动顶栏进度条
+      // SSE 流式：思考内容（reasoning_content）与正文分开计数，驱动顶栏进度条
       final buf = StringBuffer();
       await for (final line in resp.stream
           .transform(utf8.decoder)
           .transform(const LineSplitter())
-          .timeout(const Duration(seconds: 120))) {
+          .timeout(const Duration(seconds: 180))) {
         final t = line.trim();
         if (!t.startsWith('data:')) continue;
         final payload = t.substring(5).trim();
@@ -221,9 +281,17 @@ Future<EditorialResult> generateEditorial(
           final choices = j['choices'];
           if (choices is List && choices.isNotEmpty) {
             final d = (choices.first as Map)['delta'];
-            if (d is Map && d['content'] is String) {
-              buf.write(d['content']);
-              onProgress?.call(buf.length);
+            if (d is Map) {
+              final rc = d['reasoning_content'] ?? d['reasoning'];
+              if (rc is String && rc.isNotEmpty) {
+                reasoning.write(rc);
+                onPhase?.call(true);
+              }
+              if (d['content'] is String && (d['content'] as String).isNotEmpty) {
+                if (reasoning.isNotEmpty) onPhase?.call(false);
+                buf.write(d['content']);
+                onProgress?.call(buf.length);
+              }
             }
           }
         } catch (_) {}
@@ -233,9 +301,12 @@ Future<EditorialResult> generateEditorial(
       // 有些中转不认 stream，返回普通 JSON
       final body = await resp.stream.bytesToString();
       final j = jsonDecode(body) as Map<String, dynamic>;
-      content = (((j['choices'] as List).first as Map)['message'] as Map)['content'] as String? ?? '';
+      final msg = ((j['choices'] as List).first as Map)['message'] as Map;
+      content = msg['content'] as String? ?? '';
     }
-    if (content.trim().isEmpty) return EditorialResult(null, [], '接口没有返回内容');
+    if (content.trim().isEmpty) {
+      return EditorialResult(null, [], reasoning.isEmpty ? '接口没有返回内容' : '接口只返回了思考内容，没有正文（可以关掉「开启思考」再试）');
+    }
     final ed = extractJson(content);
     if (ed == null) return EditorialResult(null, [], '模型输出不是合法 JSON');
     final issues = checkNumbers(ed, data, watchlist: watchlist);

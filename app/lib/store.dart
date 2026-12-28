@@ -13,8 +13,9 @@ class AppSettings {
   String baseUrl;
   String model;
   String apiKey;
+  bool thinking; // 开启「思考」：更慢更贵，默认关
   String? watchlistOverride; // "AAPL,TSLA"
-  AppSettings({required this.dataUrl, required this.baseUrl, required this.model, required this.apiKey, this.watchlistOverride});
+  AppSettings({required this.dataUrl, required this.baseUrl, required this.model, required this.apiKey, this.thinking = false, this.watchlistOverride});
 }
 
 class Store {
@@ -31,6 +32,7 @@ class Store {
       baseUrl: p.getString('llm_base_url') ?? kDefaultBaseUrl,
       model: p.getString('llm_model') ?? kDefaultModel,
       apiKey: key,
+      thinking: p.getBool('thinking_enabled') ?? false,
       watchlistOverride: p.getString('watchlist_override'),
     );
   }
@@ -40,10 +42,22 @@ class Store {
     await p.setString('data_url', s.dataUrl);
     await p.setString('llm_base_url', s.baseUrl);
     await p.setString('llm_model', s.model);
+    await p.setBool('thinking_enabled', s.thinking);
     if (s.watchlistOverride != null) await p.setString('watchlist_override', s.watchlistOverride!);
     try {
       await _secure.write(key: 'llm_api_key', value: s.apiKey);
     } catch (_) {}
+  }
+
+  /// 上次「开思考」时成功生效的参数格式名（下次优先用它）
+  static Future<String?> thinkingFormat() async {
+    final p = await SharedPreferences.getInstance();
+    return p.getString('thinking_format');
+  }
+
+  static Future<void> setThinkingFormat(String name) async {
+    final p = await SharedPreferences.getInstance();
+    await p.setString('thinking_format', name);
   }
 
   static Future<String?> cachedData() async {
