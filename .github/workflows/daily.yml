@@ -2,7 +2,9 @@ name: daily
 
 on:
   schedule:
-    - cron: "30 22 * * *"   # 22:30 UTC = 06:30 HKT（美东收盘后）
+    - cron: "30 22 * * *"   # 22:30 UTC = 06:30 HKT（美东收盘后 1.5h）
+    - cron: "30 0 * * *"    # 00:30 UTC = 08:30 HKT（补跑：GitHub schedule 常迟到 0-4h）
+    - cron: "30 2 * * *"    # 02:30 UTC = 10:30 HKT（再补一次）
   workflow_dispatch:
 
 permissions:
