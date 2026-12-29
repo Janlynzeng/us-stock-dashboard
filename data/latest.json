@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T09:25:14+08:00",
+ "generatedAt": "2026-12-29T09:44:58+08:00",
  "marketDate": "2026-12-28",
  "indices": [
   {
@@ -62,30 +62,30 @@
    "value": 0.19
   },
   "dxy": {
-   "value": 106.385,
-   "chg": -0.015,
-   "chgPct": -0.01,
+   "value": 106.366,
+   "chg": -0.034,
+   "chgPct": -0.03,
    "decimals": 3,
    "name": "ICE U.S. Dollar Index"
   },
   "wti": {
-   "value": 80.72,
-   "chg": 0.83,
-   "chgPct": 1.04,
+   "value": 80.74,
+   "chg": 0.85,
+   "chgPct": 1.06,
    "decimals": 2,
    "name": "WTI Crude (Feb'27)"
   },
   "gold": {
-   "value": 3619.6,
-   "chg": 16.5,
-   "chgPct": 0.46,
+   "value": 3625.0,
+   "chg": 21.9,
+   "chgPct": 0.61,
    "decimals": 2,
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 48971.25,
-   "chg": 345.92,
-   "chgPct": 0.71,
+   "value": 49028.67,
+   "chg": 403.34,
+   "chgPct": 0.83,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -181,7 +181,7 @@
    "tradeIndex": 96.0,
    "searchIndex": 88.0,
    "newsIndex": 100.0,
-   "newsTitle": "英伟达重组AI芯片测试部门，扩大负责人职责"
+   "newsTitle": null
   },
   {
    "rank": 2,
@@ -191,10 +191,10 @@
    "chgPct": -1.84,
    "heat": 73.0,
    "heatPrev": 0.0,
-   "tradeIndex": 68.0,
+   "tradeIndex": 67.0,
    "searchIndex": 100.0,
-   "newsIndex": 51.0,
-   "newsTitle": "Anthropic据报绕过算力中间商，直签52亿美元十年租约，Fluidstack转向自建数据中心"
+   "newsIndex": 52.0,
+   "newsTitle": null
   },
   {
    "rank": 3,
@@ -204,9 +204,9 @@
    "chgPct": -1.81,
    "heat": 54.0,
    "heatPrev": 0.0,
-   "tradeIndex": 61.0,
+   "tradeIndex": 60.0,
    "searchIndex": 54.0,
-   "newsIndex": 47.0,
+   "newsIndex": 48.0,
    "newsTitle": null
   },
   {
@@ -218,9 +218,9 @@
    "heat": 41.0,
    "heatPrev": -1.0,
    "tradeIndex": 61.0,
-   "searchIndex": 29.0,
-   "newsIndex": 33.0,
-   "newsTitle": "马斯克的“AI捷径”：英伟达折扣与优先供货，SpaceX算力竞速抢占先机"
+   "searchIndex": 30.0,
+   "newsIndex": 34.0,
+   "newsTitle": null
   },
   {
    "rank": 5,
@@ -232,11 +232,11 @@
    "heatPrev": 0.0,
    "tradeIndex": 40.0,
    "searchIndex": 35.0,
-   "newsIndex": 29.0,
-   "newsTitle": "美法官下令关闭马斯克和特斯拉证券欺诈案和解基金，已赔偿投资者4153万美元"
+   "newsIndex": 30.0,
+   "newsTitle": null
   }
  ],
- "hotAt": "2026-12-29T09:25:14+08:00",
+ "hotAt": "2026-12-29T09:44:58+08:00",
  "watchlist": [
   {
    "code": "AAPL",
@@ -514,6 +514,60 @@
    "source": "CNBC Markets"
   },
   {
+   "title": "特朗普对古巴的袭击考验美国在西半球的霸主地位",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfuexs1335300.shtml",
+   "ts": 1798508649,
+   "source": "新浪财经"
+  },
+  {
+   "title": "光大期货：12月29日有色金属日报",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexs1324619.shtml",
+   "ts": 1798508098,
+   "source": "新浪财经"
+  },
+  {
+   "title": "光大期货：12月29日软商品日报",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexn9850535.shtml",
+   "ts": 1798508061,
+   "source": "新浪财经"
+  },
+  {
+   "title": "光大期货：12月29日农产品日报",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexn9849896.shtml",
+   "ts": 1798508028,
+   "source": "新浪财经"
+  },
+  {
+   "title": "光大期货：12月29日能源化工日报",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexs1319684.shtml",
+   "ts": 1798507854,
+   "source": "新浪财经"
+  },
+  {
+   "title": "华泰期货：政策预期助推多晶硅昨日上涨，但库存尚未去化",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexn9846311.shtml",
+   "ts": 1798507849,
+   "source": "新浪财经"
+  },
+  {
+   "title": "光大期货：12月29日黑色系日报",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexs1318922.shtml",
+   "ts": 1798507811,
+   "source": "新浪财经"
+  },
+  {
+   "title": "光大期货：12月29日金融日报",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexn9845247.shtml",
+   "ts": 1798507758,
+   "source": "新浪财经"
+  },
+  {
+   "title": "华泰期货黑色专题：锰矿山产销及硅锰产业链分析",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexm4789105.shtml",
+   "ts": 1798507632,
+   "source": "新浪财经"
+  },
+  {
    "title": "中信建投期货：12月29日黑色系早报",
    "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexs1315289.shtml",
    "ts": 1798507492,
@@ -541,60 +595,6 @@
    "title": "快讯：恒指高开0.75% 恒科指涨1.03% 科网股普涨 AI应用股活跃 瑶芯微上市首日高开100%",
    "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfuexs1312988.shtml",
    "ts": 1798507200,
-   "source": "新浪财经"
-  },
-  {
-   "title": "中国三迪公布于12月29日上午起短暂停牌",
-   "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-29/doc-inkfuexn9837158.shtml",
-   "ts": 1798507196,
-   "source": "新浪财经"
-  },
-  {
-   "title": "喆丽控股公布于12月29日上午起短暂停牌",
-   "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-29/doc-inkfuexq5683436.shtml",
-   "ts": 1798507148,
-   "source": "新浪财经"
-  },
-  {
-   "title": "中关村科技租赁与浙江瀚普智慧科技订立融资租赁协议",
-   "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-29/doc-inkfuexm4780122.shtml",
-   "ts": 1798507088,
-   "source": "新浪财经"
-  },
-  {
-   "title": "美丽田园医疗健康附属公司认购2.7亿元理财产品",
-   "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-29/doc-inkfuexq5680934.shtml",
-   "ts": 1798507021,
-   "source": "新浪财经"
-  },
-  {
-   "title": "瑞浦兰钧公布完成H股全流通",
-   "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-29/doc-inkfuexn9832917.shtml",
-   "ts": 1798506982,
-   "source": "新浪财经"
-  },
-  {
-   "title": "瑶芯微：香港公开发售获3370.85倍认购 每股定价26.4港元",
-   "url": "https://finance.sina.com.cn/stock/hkstock/ggipo/2026-12-29/doc-inkfuexs1305515.shtml",
-   "ts": 1798506932,
-   "source": "新浪财经"
-  },
-  {
-   "title": "易华录（300212）投资者索赔案再提交法院立案",
-   "url": "https://finance.sina.com.cn/stock/gmwq/rightscase/2026-12-29/doc-inkfuexm4777420.shtml",
-   "ts": 1798506926,
-   "source": "新浪财经"
-  },
-  {
-   "title": "高鸿股份（000851）股民索赔再提交法院立案，证通电子（002197）索赔案已有胜诉继续推进",
-   "url": "https://finance.sina.com.cn/stock/gmwq/rightscase/2026-12-29/doc-inkfuexs1305347.shtml",
-   "ts": 1798506852,
-   "source": "新浪财经"
-  },
-  {
-   "title": "中信里昂：海天味业维持“优于大市”评级 目标价40港元",
-   "url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-29/doc-inkfuexn9830741.shtml",
-   "ts": 1798506814,
    "source": "新浪财经"
   }
  ],
