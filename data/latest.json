@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T09:44:58+08:00",
+ "generatedAt": "2026-12-29T10:04:08+08:00",
  "marketDate": "2026-12-28",
  "indices": [
   {
@@ -62,30 +62,30 @@
    "value": 0.19
   },
   "dxy": {
-   "value": 106.366,
-   "chg": -0.034,
-   "chgPct": -0.03,
+   "value": 106.359,
+   "chg": -0.041,
+   "chgPct": -0.04,
    "decimals": 3,
    "name": "ICE U.S. Dollar Index"
   },
   "wti": {
-   "value": 80.74,
-   "chg": 0.85,
-   "chgPct": 1.06,
+   "value": 80.57,
+   "chg": 0.68,
+   "chgPct": 0.85,
    "decimals": 2,
    "name": "WTI Crude (Feb'27)"
   },
   "gold": {
-   "value": 3625.0,
-   "chg": 21.9,
-   "chgPct": 0.61,
+   "value": 3613.9,
+   "chg": 10.8,
+   "chgPct": 0.3,
    "decimals": 2,
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 49028.67,
-   "chg": 403.34,
-   "chgPct": 0.83,
+   "value": 48844.73,
+   "chg": 219.4,
+   "chgPct": 0.45,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -176,12 +176,12 @@
    "name": "英伟达",
    "price": 141.85,
    "chgPct": 0.01,
-   "heat": 95.0,
+   "heat": 94.0,
    "heatPrev": 0.0,
-   "tradeIndex": 96.0,
-   "searchIndex": 88.0,
+   "tradeIndex": 94.0,
+   "searchIndex": 89.0,
    "newsIndex": 100.0,
-   "newsTitle": null
+   "newsTitle": "英伟达重组AI芯片测试部门，扩大负责人职责"
   },
   {
    "rank": 2,
@@ -191,10 +191,10 @@
    "chgPct": -1.84,
    "heat": 73.0,
    "heatPrev": 0.0,
-   "tradeIndex": 67.0,
+   "tradeIndex": 66.0,
    "searchIndex": 100.0,
-   "newsIndex": 52.0,
-   "newsTitle": null
+   "newsIndex": 54.0,
+   "newsTitle": "Anthropic据报绕过算力中间商，直签52亿美元十年租约，Fluidstack转向自建数据中心"
   },
   {
    "rank": 3,
@@ -202,10 +202,10 @@
    "name": "美光科技",
    "price": 746.26,
    "chgPct": -1.81,
-   "heat": 54.0,
+   "heat": 53.0,
    "heatPrev": 0.0,
-   "tradeIndex": 60.0,
-   "searchIndex": 54.0,
+   "tradeIndex": 59.0,
+   "searchIndex": 53.0,
    "newsIndex": 48.0,
    "newsTitle": null
   },
@@ -215,12 +215,12 @@
    "name": "SpaceX",
    "price": 154.47,
    "chgPct": -0.44,
-   "heat": 41.0,
+   "heat": 42.0,
    "heatPrev": -1.0,
-   "tradeIndex": 61.0,
-   "searchIndex": 30.0,
+   "tradeIndex": 60.0,
+   "searchIndex": 31.0,
    "newsIndex": 34.0,
-   "newsTitle": null
+   "newsTitle": "马斯克的“AI捷径”：英伟达折扣与优先供货，SpaceX算力竞速抢占先机"
   },
   {
    "rank": 5,
@@ -232,11 +232,11 @@
    "heatPrev": 0.0,
    "tradeIndex": 40.0,
    "searchIndex": 35.0,
-   "newsIndex": 30.0,
-   "newsTitle": null
+   "newsIndex": 31.0,
+   "newsTitle": "美法官下令关闭马斯克和特斯拉证券欺诈案和解基金，已赔偿投资者4153万美元"
   }
  ],
- "hotAt": "2026-12-29T09:44:58+08:00",
+ "hotAt": "2026-12-29T10:04:08+08:00",
  "watchlist": [
   {
    "code": "AAPL",
@@ -514,6 +514,30 @@
    "source": "CNBC Markets"
   },
   {
+   "title": "药捷安康-B早盘涨超15% TT-01488联合含抗CD20单抗方案MCL中国II期完成首例患者给药",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfuexs1355428.shtml",
+   "ts": 1798509821,
+   "source": "新浪财经"
+  },
+  {
+   "title": "元力控股现飙涨逾213% 控股权易主LTL 认购1.4亿港元可转债并触发强制性全面要约",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfuexq5726098.shtml",
+   "ts": 1798509650,
+   "source": "新浪财经"
+  },
+  {
+   "title": "中际旭创早盘涨超5% 市传800G光模块涨价10% 业内反馈DSP紧缺",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfuexn9876726.shtml",
+   "ts": 1798509489,
+   "source": "新浪财经"
+  },
+  {
+   "title": "光大期货1229黄金点评：流动性趋紧叠加风险偏好回落，黄金再度承压",
+   "url": "https://finance.sina.com.cn/money/nmetal/hjzx/2026-12-29/doc-inkfuexq5719760.shtml",
+   "ts": 1798509230,
+   "source": "新浪财经"
+  },
+  {
    "title": "特朗普对古巴的袭击考验美国在西半球的霸主地位",
    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfuexs1335300.shtml",
    "ts": 1798508649,
@@ -571,30 +595,6 @@
    "title": "中信建投期货：12月29日黑色系早报",
    "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexs1315289.shtml",
    "ts": 1798507492,
-   "source": "新浪财经"
-  },
-  {
-   "title": "中信建投期货：12月29日能化早报",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexm4786418.shtml",
-   "ts": 1798507456,
-   "source": "新浪财经"
-  },
-  {
-   "title": "湾区发展11月广深高速公路路费收入约2.07亿元",
-   "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-29/doc-inkfuexn9839455.shtml",
-   "ts": 1798507339,
-   "source": "新浪财经"
-  },
-  {
-   "title": "美国航空暂停飞往古巴航班，直至1月1日",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfuexm4782635.shtml",
-   "ts": 1798507222,
-   "source": "新浪财经"
-  },
-  {
-   "title": "快讯：恒指高开0.75% 恒科指涨1.03% 科网股普涨 AI应用股活跃 瑶芯微上市首日高开100%",
-   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfuexs1312988.shtml",
-   "ts": 1798507200,
    "source": "新浪财经"
   }
  ],
