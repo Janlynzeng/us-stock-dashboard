@@ -218,7 +218,7 @@ class HomePageState extends State<HomePage> {
     final cur = effectiveWatchlist.map((e) => e['code'].toString()).toList()..remove(code);
     wlOverride = cur;
     await Store.saveWatchlistOverride(cur);
-    if (mounted) setState(() => wlMsg = '已移除 $code');
+    if (mounted) setState(() => wlMsg = null);
   }
 
   Future<void> resetWatchlist() async {
@@ -1725,7 +1725,7 @@ class _Module4State extends State<_Module4> {
             padding: const EdgeInsets.only(top: 6, bottom: 2),
             child: Text(widget.msg!, style: sans(12.5, color: C.accent)),
           ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 14),
         ...widget.watchlist.map((w) {
           final code = w['code'].toString();
           final note = stocks[code] as Map?;
