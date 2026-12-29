@@ -7,6 +7,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import 'chat_page.dart';
 import 'editorial.dart';
+import 'ledger_page.dart';
 import 'store.dart';
 import 'watchlist.dart';
 import 'theme.dart';
@@ -50,6 +51,7 @@ class HomePageState extends State<HomePage> {
   Map<String, dynamic>? ed;
   Map<String, dynamic>? cloudStatus;
   Timer? _statusTimer;
+  bool _showLedger = false;
   List<String> numberIssues = [];
   AppSettings? settings;
   bool loading = true;
@@ -465,7 +467,10 @@ class HomePageState extends State<HomePage> {
       child: SafeArea(
         child: Stack(
           children: [
-            Column(
+            if (_showLedger)
+              const LedgerPage()
+            else
+              Column(
           children: [
             _Header(
               data: d,
@@ -485,7 +490,7 @@ class HomePageState extends State<HomePage> {
                       },
                       child: ListView(
                         controller: _scroll,
-                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 104),
                         children: [
                           _ModuleCard(
                             key: _keys['m1'],
@@ -578,6 +583,7 @@ class HomePageState extends State<HomePage> {
                 ),
               ),
             ),
+            if (!_showLedger)
             Positioned(
               right: 16,
               bottom: 84,
@@ -586,13 +592,72 @@ class HomePageState extends State<HomePage> {
                 child: _ChatMenu(open: _menuOpen, onPick: _pickScope),
               ),
             ),
+            if (!_showLedger)
             Positioned(
               right: 16,
               bottom: 16,
               child: _ChatFab(onTap: _openChat, open: _menuOpen),
             ),
+            // 底部悬浮胶囊：报告 ↔ 台账
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 14,
+              child: Center(
+                child: _BottomSwitch(
+                  showLedger: _showLedger,
+                  onChanged: (v) {
+                    if (v == _showLedger) return;
+                    setState(() {
+                      _showLedger = v;
+                      _menuOpen = false;
+                    });
+                  },
+                ),
+              ),
+            ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// 底部悬浮胶囊：报告 ↔ 台账
+class _BottomSwitch extends StatelessWidget {
+  final bool showLedger;
+  final ValueChanged<bool> onChanged;
+  const _BottomSwitch({required this.showLedger, required this.onChanged});
+
+  Widget _item(String label, bool active, VoidCallback onTap) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          decoration: BoxDecoration(
+            color: active ? C.ink : Colors.transparent,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Text(label, style: sans(12.5, w: FontWeight.w700, color: active ? Colors.white : C.inkSec)),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: C.card,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: C.border),
+        boxShadow: const [BoxShadow(color: Color(0x1F1A1A2E), blurRadius: 14, offset: Offset(0, 4))],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _item('报告', !showLedger, () => onChanged(false)),
+          _item('台账', showLedger, () => onChanged(true)),
+        ],
       ),
     );
   }
