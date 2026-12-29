@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:us_dashboard/home_page.dart';
+import 'package:us_dashboard/update_info.dart';
 
 void main() {
   test('美股收盘换算香港时间：冬令时 05:00，夏令时 04:00', () {

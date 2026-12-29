@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:ui' show FontFeature;
 
@@ -9,18 +10,7 @@ import 'editorial.dart';
 import 'store.dart';
 import 'watchlist.dart';
 import 'theme.dart';
-
-/// 美东是否在夏令时（3 月第二个周日 ～ 11 月第一个周日）
-bool usIsDst(DateTime d) {
-  if (d.month > 3 && d.month < 11) return true;
-  if (d.month < 3 || d.month > 11) return false;
-  final firstSun = 1 + (7 - (DateTime(d.year, d.month, 1).weekday % 7)) % 7;
-  if (d.month == 3) return d.day >= firstSun + 7; // 第二个周日
-  return d.day < firstSun; // 11 月第一个周日之前
-}
-
-/// 美股 16:00 收盘换算成香港时间：夏令时 04:00、冬令时 05:00（次日）
-String usCloseHourHk(DateTime md) => usIsDst(md) ? '04:00' : '05:00';
+import 'update_info.dart';
 
 /// 会随行情变化的字段拼成指纹（FNV-1a 32bit）：数据一刷新，旧的 AI 点评缓存就失效
 String dataFingerprint(Map<String, dynamic>? d) {
@@ -58,6 +48,8 @@ class HomePage extends StatefulWidget {
 class HomePageState extends State<HomePage> {
   Map<String, dynamic>? data;
   Map<String, dynamic>? ed;
+  Map<String, dynamic>? cloudStatus;
+  Timer? _statusTimer;
   List<String> numberIssues = [];
   AppSettings? settings;
   bool loading = true;
@@ -96,7 +88,47 @@ class HomePageState extends State<HomePage> {
       });
     }
     await refreshRemote();
+    await loadCloudStatus();
+    _startStatusTimer();
     await loadEditorial();
+  }
+
+  @override
+  void dispose() {
+    _statusTimer?.cancel();
+    super.dispose();
+  }
+
+  /// 拉云端 status.json（每天采集/部署到哪一步），并顺手处理「数据比本地新」
+  Future<void> loadCloudStatus() async {
+    final s = settings;
+    if (s == null) return;
+    final url = statusUrlOf(s.dataUrl);
+    if (url.isEmpty) return;
+    final st = await fetchStatus(url);
+    if (!mounted) return;
+    if (st != null) setState(() => cloudStatus = st);
+    if (st != null && (st['state'] ?? '') == 'done') {
+      final smd = (st['marketDate'] ?? '').toString();
+      final dmd = (data?['marketDate'] ?? '').toString();
+      if (smd.isNotEmpty && smd.compareTo(dmd) > 0) {
+        await refreshRemote();
+        await loadEditorial();
+      }
+    }
+  }
+
+  /// 只在美东收盘后的香港清晨窗口（05:30–12:30）里轮询 status.json
+  bool _inStatusWindow(DateTime now) {
+    final m = now.hour * 60 + now.minute;
+    return m >= 330 && m <= 750;
+  }
+
+  void _startStatusTimer() {
+    _statusTimer?.cancel();
+    _statusTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+      if (_inStatusWindow(DateTime.now())) loadCloudStatus();
+    });
   }
 
   Future<void> refreshRemote() async {
@@ -399,6 +431,7 @@ class HomePageState extends State<HomePage> {
             _Header(
               data: d,
               offline: offline,
+              status: cloudStatus,
               onSettings: widget.onOpenSettings,
             ),
             if (edBusy) _GenProgressRow(progress: _edProgress, thinking: _edThinking),
@@ -409,6 +442,7 @@ class HomePageState extends State<HomePage> {
                       color: C.accent,
                       onRefresh: () async {
                         await refreshRemote();
+                        await loadCloudStatus();
                       },
                       child: ListView(
                         controller: _scroll,
@@ -553,8 +587,9 @@ Map<String, dynamic>? jsonDecodeOrNull(String s) {
 class _Header extends StatelessWidget {
   final Map<String, dynamic>? data;
   final bool offline;
+  final Map<String, dynamic>? status;
   final VoidCallback onSettings;
-  const _Header({required this.data, required this.offline, required this.onSettings});
+  const _Header({required this.data, required this.offline, this.status, required this.onSettings});
 
   @override
   Widget build(BuildContext context) {
@@ -570,16 +605,8 @@ class _Header extends StatelessWidget {
     final gen = (data?['generatedAt'] as String?) ?? '';
     final mdRaw = md ?? '';
     final cutoff = mdRaw.length >= 10 ? '${mdRaw.substring(5, 7)}-${mdRaw.substring(8, 10)}' : '';
-    // 顶栏注明每天的美股收盘时间：美东 16:00 → 香港次日 04:00（夏令时）/ 05:00（冬令时）
-    String closeLine = '';
-    if (mdRaw.length >= 10) {
-      final cd = DateTime.tryParse(mdRaw);
-      if (cd != null) {
-        final hkDay = cd.add(const Duration(days: 1));
-        final hkDate = '${hkDay.month.toString().padLeft(2, '0')}-${hkDay.day.toString().padLeft(2, '0')}';
-        closeLine = '收盘：美东 $cutoff 16:00 ＝ 香港 $hkDate ${usCloseHourHk(cd)}（${usIsDst(cd) ? '夏令时' : '冬令时'}）';
-      }
-    }
+    // 顶栏动态状态：下一期什么时候更新 / 云端采集中 / 休市 / 失败（含收盘时间）
+    final statusLine = updateStatusLine(data: data, status: status, nowHkt: DateTime.now());
     String upd = '更新于 —';
     if (gen.length >= 16) {
       upd = '更新于 ${gen.substring(0, 10)} ${gen.substring(11, 16)}';
@@ -611,8 +638,8 @@ class _Header extends StatelessWidget {
                 const SizedBox(height: 5),
                 Text(upd, style: sans(11.5, color: C.inkSec, h: 1.45)),
                 Text('数据截至 $cutoff 收盘${offline ? ' · 当前离线（用缓存）' : ''}', style: sans(11.5, color: C.inkSec, h: 1.45)),
-                if (closeLine.isNotEmpty)
-                  Text(closeLine, style: sans(11.5, color: C.inkSec, h: 1.45)),
+                if (statusLine.isNotEmpty)
+                  Text(statusLine, style: sans(11.5, color: C.inkSec, h: 1.45)),
               ],
             ),
           ),

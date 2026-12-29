@@ -17,7 +17,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  collect-and-deploy:
+  # 1) 先把「采集中」状态发到 Pages（约 30s 后 App 顶栏就能看到）
+  announce:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write status = collecting
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+          hkt = datetime.timezone(datetime.timedelta(hours=8))
+          now = datetime.datetime.now(hkt).isoformat(timespec="seconds")
+          json.dump({"state": "collecting", "runId": os.environ.get("GITHUB_RUN_ID", ""),
+                     "startedAt": now, "updatedAt": now},
+                    open("site/status.json", "w"), ensure_ascii=False)
+          PY
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # 2) 采集 → 写 data + status=done → 提交 → 部署
+  collect:
+    needs: announce
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -35,14 +66,56 @@ jobs:
       - name: Copy snapshot into app assets
         run: cp data/latest.json app/assets/data.json
 
+      - name: Write status = done
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+          hkt = datetime.timezone(datetime.timedelta(hours=8))
+          now = datetime.datetime.now(hkt).isoformat(timespec="seconds")
+          d = json.load(open("data/latest.json"))
+          json.dump({"state": "done", "runId": os.environ.get("GITHUB_RUN_ID", ""),
+                     "marketDate": d.get("marketDate"), "updatedAt": now},
+                    open("site/status.json", "w"), ensure_ascii=False)
+          PY
+
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data site/data.json app/assets/data.json
+          git add data site/data.json app/assets/data.json site/status.json
           git diff --cached --quiet || git commit -m "data: $(date -u +%F)"
           git pull --rebase --autostash
           git push
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # 3) 失败也发「失败」状态（App 顶栏显示：今天采集失败，显示的是上一期）
+  report-failure:
+    needs: [announce, collect]
+    if: failure()
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write status = error
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+          hkt = datetime.timezone(datetime.timedelta(hours=8))
+          now = datetime.datetime.now(hkt).isoformat(timespec="seconds")
+          json.dump({"state": "error", "runId": os.environ.get("GITHUB_RUN_ID", ""),
+                     "message": "collect failed", "updatedAt": now},
+                    open("site/status.json", "w"), ensure_ascii=False)
+          PY
 
       - uses: actions/configure-pages@v5
 

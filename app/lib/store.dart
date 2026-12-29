@@ -140,6 +140,26 @@ Future<Map<String, dynamic>?> fetchRemoteData(String url) async {
   return null;
 }
 
+/// 与 dataUrl 同目录的 status.json 地址
+String statusUrlOf(String dataUrl) {
+  final u = dataUrl.trim();
+  if (u.isEmpty) return '';
+  final i = u.lastIndexOf('/');
+  if (i < 0) return 'status.json';
+  return '${u.substring(0, i + 1)}status.json';
+}
+
+/// 拉云端 status.json（采集/部署状态）；失败返回 null
+Future<Map<String, dynamic>?> fetchStatus(String url) async {
+  try {
+    final r = await http.get(Uri.parse(url), headers: {'Accept': 'application/json'}).timeout(const Duration(seconds: 8));
+    if (r.statusCode != 200) return null;
+    final j = jsonDecode(utf8.decode(r.bodyBytes));
+    if (j is Map<String, dynamic>) return j;
+  } catch (_) {}
+  return null;
+}
+
 /// 离线兜底：上次缓存 > 安装包内置
 Future<Map<String, dynamic>?> loadFallbackData() async {
   final cached = await Store.cachedData();
