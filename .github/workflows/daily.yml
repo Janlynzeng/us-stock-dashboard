@@ -42,9 +42,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+          name: pages-announce
 
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: pages-announce
 
   # 2) 采集 → 写 data + status=done → 提交 → 部署
   collect:
@@ -92,9 +95,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+          name: pages-final
 
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: pages-final
 
   # 3) 失败也发「失败」状态（App 顶栏显示：今天采集失败，显示的是上一期）
   report-failure:
@@ -122,6 +128,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+          name: pages-error
 
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: pages-error
