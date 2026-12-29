@@ -948,31 +948,6 @@ class _ModuleCardState extends State<_ModuleCard> with SingleTickerProviderState
 }
 
 // ---------- 通用小组件 ----------
-Widget _dimSpan(String text) => Text(text, style: sans(12, color: C.inkLight));
-
-class _DarkCard extends StatelessWidget {
-  final String label;
-  final Widget child;
-  final Color? color;
-  const _DarkCard({required this.label, required this.child, this.color});
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-      decoration: BoxDecoration(color: color ?? C.ink, borderRadius: BorderRadius.circular(8)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label.toUpperCase(), style: sans(11, w: FontWeight.w600, color: Colors.white54, ls: 1.2)),
-          const SizedBox(height: 8),
-          child,
-        ],
-      ),
-    );
-  }
-}
-
 class _SubTitle extends StatelessWidget {
   final String text;
   const _SubTitle(this.text);
@@ -1020,19 +995,32 @@ class _Module1 extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _DarkCard(
-          label: '一句话',
+        Container(
+          padding: const EdgeInsets.fromLTRB(2, 12, 2, 14),
+          decoration: const BoxDecoration(
+            border: Border(
+              top: BorderSide(color: C.ink, width: 2),
+              bottom: BorderSide(color: C.border),
+            ),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                pulse?['one']?.toString() ?? '还没有今日点评 —— 填好 API Key 后点右上角 ⚙ →「重新生成今日点评」，AI 会把今天的行情翻译成小白能看懂的人话。',
-                style: sans(15.5, color: Colors.white, h: 1.7),
+              Text('一句话 · TL;DR', style: sans(10.5, w: FontWeight.w700, color: C.accent, ls: 1.4)),
+              const SizedBox(height: 7),
+              Text.rich(
+                TextSpan(
+                  style: serif(17, w: FontWeight.w700, h: 1.65, color: C.ink),
+                  children: [
+                    TextSpan(
+                      text: pulse?['one']?.toString() ??
+                          '还没有今日点评 —— 填好 API Key 后点右上角 ⚙ →「重新生成今日点评」，AI 会把今天的行情翻译成小白能看懂的人话。',
+                    ),
+                    if (pulse?['source'] != null)
+                      TextSpan(text: '（来源：${pulse!['source']}）', style: sans(12, color: C.inkLight)),
+                  ],
+                ),
               ),
-              if (pulse?['source'] != null) ...[
-                const SizedBox(height: 6),
-                Text('（来源：${pulse!['source']}）', style: sans(12, color: Colors.white60)),
-              ],
             ],
           ),
         ),
@@ -1991,34 +1979,60 @@ class _Module6 extends StatelessWidget {
           source: 'CoinGecko / CNBC',
         ),
         const SizedBox(height: 18),
-        _DarkCard(
-          label: '三句话串起来看',
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (n['sum1'] != null) _darkPara('第一组', n['sum1'].toString()),
-              if (n['sum2'] != null) _darkPara('第二组', n['sum2'].toString()),
-              if (n['sum3'] != null) _darkPara('第三组', n['sum3'].toString()),
-              if (n['chain'] != null) _darkPara('记一条链就够了', n['chain'].toString()),
-              if (n['sum1'] == null) Text('填好 API Key 后，AI 会把这三组指标串成三句话。', style: sans(13.5, color: Colors.white70, h: 1.7)),
-            ],
-          ),
-        ),
+        Text('三句话串起来看', style: sans(11, w: FontWeight.w700, color: C.inkLight, ls: 1.2)),
+        const SizedBox(height: 10),
+        if (n['sum1'] == null)
+          Text('填好 API Key 后，AI 会把这三组指标串成三句话。', style: sans(13.5, color: C.inkSec, h: 1.7))
+        else ...[
+          _numberedPara('1', '第一组', n['sum1'].toString()),
+          if (n['sum2'] != null) _numberedPara('2', '第二组', n['sum2'].toString()),
+          if (n['sum3'] != null) _numberedPara('3', '第三组', n['sum3'].toString()),
+          if (n['chain'] != null)
+            Container(
+              margin: const EdgeInsets.only(top: 2),
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+              decoration: BoxDecoration(color: C.bgSec, borderRadius: BorderRadius.circular(8)),
+              child: Text.rich(
+                TextSpan(
+                  style: sans(13.5, h: 1.7),
+                  children: [
+                    TextSpan(text: '记一条链：', style: sans(13.5, w: FontWeight.w700, color: C.accent)),
+                    TextSpan(text: n['chain'].toString()),
+                  ],
+                ),
+              ),
+            ),
+        ],
       ],
     );
   }
 
-  Widget _darkPara(String head, String body) {
+  Widget _numberedPara(String num, String head, String body) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: Text.rich(
-        TextSpan(
-          style: sans(14, h: 1.8, color: Colors.white),
-          children: [
-            TextSpan(text: '$head：', style: sans(14, w: FontWeight.w700, color: C.goldLight)),
-            TextSpan(text: body),
-          ],
-        ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 22,
+            height: 22,
+            margin: const EdgeInsets.only(top: 2, right: 10),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: C.accent, width: 1.5)),
+            child: Text(num, style: sans(12, w: FontWeight.w700, color: C.accent)),
+          ),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                style: sans(14, h: 1.8),
+                children: [
+                  TextSpan(text: '$head：', style: sans(14, w: FontWeight.w700)),
+                  TextSpan(text: body),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
