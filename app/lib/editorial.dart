@@ -16,13 +16,20 @@ const String _systemPrompt = '''你是「美股新手看板」的编辑。每天
 2. 不推荐买卖、不给目标价、不预测点位。
 3. 每一段解释都按同一个套路：先说结论 → 再说机制（为什么）→ 最后说「看什么 / 验证什么」。
 4. 短句、白话。专业名词第一次出现时，用一句人话解释（例：「贴现率，也就是把未来钱折回今天的尺子」）。
-5. 只输出一个 JSON 对象，不要 markdown 代码块、不要注释、不要多余文字。''';
+5. 只输出一个 JSON 对象，不要 markdown 代码块、不要注释、不要多余文字。
+6. indexNotes 里每一只指数、以及 vixNote、fngNote 都必须是对象，且四个字段齐全、各自独立成一句：
+   lead = 事实开头（点位/涨跌等），concl = 结论，mech = 机制（为什么），watch = 看什么/验证什么。
+   四个字段都不许为空，也不要把它们合成一大段文字。''';
 
 String _schema() => '''{
  "pulse": {"one": "一句话总结今天（≤150字）", "source": "来源标签，如：新华社、东方财富"},
- "indexNotes": {"INX": "标普一句话点评（≤80字）", "IXIC": "纳指点评", "DJI": "道指点评"},
- "vixNote": "VIX 解读（≤110字，含读法/阈值）",
- "fngNote": "加密恐惧贪婪解读（≤110字）",
+ "indexNotes": {
+   "INX": {"lead": "事实开头（≤28字，如：标普500涨0.71%到某点位）", "concl": "结论（≤30字）", "mech": "机制/为什么（≤35字）", "watch": "看什么（≤25字）"},
+   "IXIC": {"lead": "", "concl": "", "mech": "", "watch": ""},
+   "DJI": {"lead": "", "concl": "", "mech": "", "watch": ""}
+ },
+ "vixNote": {"lead": "当前位置/读数（≤30字）", "concl": "结论（≤25字）", "mech": "机制/读法（≤30字，含阈值）", "watch": "看什么（≤25字）"},
+ "fngNote": {"lead": "当前位置/读数（≤30字）", "concl": "结论（≤25字）", "mech": "机制/读法（≤30字）", "watch": "看什么（≤25字）"},
  "sentimentSummary": "两个情绪指标合起来说明什么（≤110字）",
  "events": [ {"title": "事件标题（≤22字）", "what": "发生了什么（≤140字）", "soWhat": "所以呢（≤180字）", "source": "来源"},
              {"title": "", "what": "", "soWhat": "", "source": ""},
@@ -395,4 +402,33 @@ Future<bool?> probeThinking(String baseUrl, String apiKey, String model, bool th
     if (body.isNotEmpty) rows.add(MapEntry(m.group(1)!, body));
   }
   return (lead, rows);
+}
+
+/// 兼容两种点评结构：
+/// - 新：{lead, concl, mech, watch} 对象（提示词强制结构化）
+/// - 旧：一整段文字（按「结论：/机制：/看什么：」拆）
+(String, List<MapEntry<String, String>>) parseNote(dynamic note) {
+  if (note is Map) {
+    final lead = (note['lead'] ?? '').toString().trim();
+    final rows = <MapEntry<String, String>>[];
+    const m = [
+      ['结论', 'concl'],
+      ['机制', 'mech'],
+      ['看什么', 'watch'],
+    ];
+    for (final p in m) {
+      final v = (note[p[1]] ?? '').toString().trim();
+      if (v.isNotEmpty) rows.add(MapEntry(p[0], v));
+    }
+    if (lead.isEmpty && rows.isEmpty) {
+      // 模型用了别的字段名：把所有值拼成一段，至少不丢内容
+      final all = note.values
+          .map((e) => '${e ?? ''}'.trim())
+          .where((e) => e.isNotEmpty)
+          .join(' ');
+      return (all, const <MapEntry<String, String>>[]);
+    }
+    return (lead, rows);
+  }
+  return splitNote(note?.toString() ?? '');
 }

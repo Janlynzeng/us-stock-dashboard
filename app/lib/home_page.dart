@@ -10,6 +10,31 @@ import 'store.dart';
 import 'watchlist.dart';
 import 'theme.dart';
 
+/// 会随行情变化的字段拼成指纹（FNV-1a 32bit）：数据一刷新，旧的 AI 点评缓存就失效
+String dataFingerprint(Map<String, dynamic>? d) {
+  if (d == null) return '0';
+  final m = (d['metrics'] as Map?) ?? {};
+  final s = [
+    (d['indices'] as List? ?? []).map((e) => '${e['value']}/${e['chgPct']}').join(','),
+    '${d['vix']?['value']}/${d['vix']?['chgPct']}',
+    '${d['cryptoFng']?['value']}',
+    '${m['us10y']?['value']}',
+    '${m['us2y']?['value']}',
+    '${m['dxy']?['value']}',
+    '${m['wti']?['value']}',
+    '${m['gold']?['value']}',
+    '${m['btc']?['value']}',
+    (d['sectors'] as List? ?? []).map((e) => '${e['chgPct']}').join(','),
+    (d['calendar'] as List? ?? []).map((e) => '${e['date']}').join(','),
+  ].join('|');
+  var h = 0x811c9dc5;
+  for (final c in s.codeUnits) {
+    h ^= c;
+    h = (h * 0x01000193) & 0xFFFFFFFF;
+  }
+  return h.toRadixString(16).padLeft(8, '0');
+}
+
 class HomePage extends StatefulWidget {
   final VoidCallback onOpenSettings;
   const HomePage({super.key, required this.onOpenSettings});
@@ -162,7 +187,8 @@ class HomePageState extends State<HomePage> {
     final md = (data?['marketDate'] ?? 'unknown').toString();
     final cal = (data?['calendar'] as List? ?? []);
     final sig = cal.isEmpty ? '0' : '${cal.length}@${cal.first['date']}';
-    return '${md}_$sig';
+    // 数据指纹：行情一刷新（同一天内重跑采集），旧的 AI 点评缓存就失效
+    return '${md}_${sig}_${dataFingerprint(data)}';
   }
 
   Future<void> loadEditorial() async {
@@ -1033,7 +1059,7 @@ class _Module1 extends StatelessWidget {
           final chgTxt = chg == null ? '' : '${chg >= 0 ? '+' : ''}${chg.toStringAsFixed(2)}';
           final pctTxt = fmtPct(ix['chgPct'] as num?);
           final chgAll = [chgTxt, pctTxt == '—' ? '' : pctTxt].where((s) => s.isNotEmpty).join('  ');
-          final note = notes[ix['id']]?.toString() ?? '';
+          final note = notes[ix['id']];
           return Container(
             margin: const EdgeInsets.only(bottom: 10),
             padding: const EdgeInsets.fromLTRB(16, 13, 16, 14),
@@ -1072,9 +1098,9 @@ class _Module1 extends StatelessWidget {
                     ),
                   ],
                 ),
-                if (note.isNotEmpty) ...[
+                if (_hasNote(note)) ...[
                   const SizedBox(height: 11),
-                  _NoteBlock(note: note),
+                  _NoteBlock(note: note, label: '怎么看'),
                 ],
               ],
             ),
@@ -1091,7 +1117,7 @@ class _Module1 extends StatelessWidget {
           changeColor: chgColor(vix['chgPct'] as num?),
           pointer: (((vix['value'] as num? ?? 15) - 10) / 20).clamp(0.0, 1.0).toDouble(),
           labels: const ['恐慌', '中性', '麻木'],
-          explain: (ed?['vixNote'] ?? '').toString(),
+          explain: ed?['vixNote'],
         ),
         const SizedBox(height: 12),
         if (fng != null)
@@ -1104,7 +1130,7 @@ class _Module1 extends StatelessWidget {
             changeColor: C.inkLight,
             pointer: ((fng['value'] as num) / 100).clamp(0.0, 1.0).toDouble(),
             labels: const ['极度恐惧', '恐惧', '中性', '贪婪', '极度贪婪'],
-            explain: (ed?['fngNote'] ?? '').toString(),
+            explain: ed?['fngNote'],
           ),
         if (ed?['sentimentSummary'] != null) ...[
           Container(
@@ -1140,7 +1166,7 @@ class _SentimentCard extends StatelessWidget {
   final Color changeColor;
   final double pointer;
   final List<String> labels;
-  final String explain;
+  final dynamic explain;
   const _SentimentCard({
     required this.label, required this.hint, required this.value, required this.valueColor,
     required this.change, required this.changeColor, required this.pointer, required this.labels, required this.explain,
@@ -1197,21 +1223,9 @@ class _SentimentCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: labels.map((t) => Text(t, style: sans(9.5, color: C.inkLight))).toList(),
           ),
-          if (explain.isNotEmpty) ...[
+          if (_hasNote(explain)) ...[
             const SizedBox(height: 11),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 11),
-              decoration: BoxDecoration(color: C.bgSec, borderRadius: BorderRadius.circular(8)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('怎么读', style: sans(10.5, w: FontWeight.w700, color: C.accent, ls: 1.0)),
-                  const SizedBox(height: 4),
-                  Text(explain, style: sans(12.5, h: 1.7)),
-                ],
-              ),
-            ),
+            _NoteBlock(note: explain, label: '怎么读'),
           ],
         ],
       ),
@@ -1219,14 +1233,22 @@ class _SentimentCard extends StatelessWidget {
   }
 }
 
-/// C 方案：米色解读块 ——「怎么看」+ 把点评拆成 结论 / 机制 / 看什么 三行（拆不出来就整段显示）
+/// 点评可能是新结构 {lead,concl,mech,watch} 或旧的一整段文字；判断有没有内容
+bool _hasNote(dynamic n) {
+  if (n == null) return false;
+  if (n is Map) return n.values.any((e) => '${e ?? ''}'.trim().isNotEmpty);
+  return n.toString().trim().isNotEmpty;
+}
+
+/// C 方案：米色解读块 —— 小标（「怎么看」/「怎么读」）+ lead 一行 + 结论 / 机制 / 看什么 三行（拆不出来就整段显示）
 class _NoteBlock extends StatelessWidget {
-  final String note;
-  const _NoteBlock({required this.note});
+  final dynamic note;
+  final String label;
+  const _NoteBlock({required this.note, required this.label});
 
   @override
   Widget build(BuildContext context) {
-    final (lead, rows) = splitNote(note);
+    final (lead, rows) = parseNote(note);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 11),
@@ -1234,7 +1256,7 @@ class _NoteBlock extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('怎么看', style: sans(10.5, w: FontWeight.w700, color: C.accent, ls: 1.0)),
+          Text(label, style: sans(10.5, w: FontWeight.w700, color: C.accent, ls: 1.0)),
           const SizedBox(height: 4),
           if (lead.isNotEmpty) ...[
             Text(lead, style: sans(12.5, w: FontWeight.w500, h: 1.7)),
