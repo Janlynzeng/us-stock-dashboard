@@ -633,24 +633,24 @@ class _BottomSwitch extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 12),
           decoration: BoxDecoration(
             color: active ? C.ink : Colors.transparent,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(26),
           ),
-          child: Text(label, style: sans(12.5, w: FontWeight.w700, color: active ? Colors.white : C.inkSec)),
+          child: Text(label, style: sans(14.5, w: FontWeight.w700, color: active ? Colors.white : C.inkSec)),
         ),
       );
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(4),
+      padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
         color: C.card,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(30),
         border: Border.all(color: C.border),
-        boxShadow: const [BoxShadow(color: Color(0x1F1A1A2E), blurRadius: 14, offset: Offset(0, 4))],
+        boxShadow: const [BoxShadow(color: Color(0x241A1A2E), blurRadius: 16, offset: Offset(0, 5))],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -928,9 +928,9 @@ class _ChatFab extends StatelessWidget {
         width: 56,
         height: 56,
         decoration: BoxDecoration(
-          color: C.accent,
+          color: C.ink,
           shape: BoxShape.circle,
-          boxShadow: const [BoxShadow(color: Color(0x338B1D3D), blurRadius: 14, offset: Offset(0, 5))],
+          boxShadow: const [BoxShadow(color: Color(0x331A1A2E), blurRadius: 14, offset: Offset(0, 5))],
         ),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
