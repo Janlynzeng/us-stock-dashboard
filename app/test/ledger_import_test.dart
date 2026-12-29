@@ -6,6 +6,14 @@ import 'package:us_dashboard/ledger_model.dart';
 import 'package:us_dashboard/ledger_store.dart';
 
 void main() {
+  test('HKD 折算只乘一次汇率（105.92 USD → 830.70 HKD，不是 6507）', () {
+    final d = LedgerData(currency: 'USD', exchangeRate: 7.8427);
+    d.history = [RealizedRecord(id: 1, ticker: 'X', date: '01/01 00:00', buyDate: null, buyPrice: 10, sellPrice: 11, qty: 1, costAtSell: 10, netProfit: 105.92)];
+    expect(d.fmtAmount(d.historyTotalPnlUsd.abs()), '105.92');
+    d.currency = 'HKD';
+    expect(d.fmtAmount(d.historyTotalPnlUsd.abs()), '830.70');
+  });
+
   test('用真实备份 JSON 走一遍导入（mock prefs）', () async {
     SharedPreferences.setMockInitialValues({});
     final f = File('/Users/janlyn/Desktop/ledger_backup.json');

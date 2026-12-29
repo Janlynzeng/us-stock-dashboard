@@ -508,7 +508,7 @@ class LedgerPageState extends State<LedgerPage> {
 
   // ---------- Tab 2 统计 ----------
   Widget _historyTab(LedgerData dd) {
-    final total = dd.historyTotalPnl;
+    final total = dd.historyTotalPnlUsd; // 始终 USD；显示时由 fmtAmount 折算一次
     final pos = total >= 0;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 120),
@@ -736,205 +736,484 @@ class LedgerPageState extends State<LedgerPage> {
     final totalCurrent = dd.rebAssets.fold<double>(0, (s, a) => s + (a.qty ?? 0) * (a.currentPrice ?? 0));
     final totalTarget = totalCurrent + (dd.rebFunds ?? 0);
     final totalPercent = dd.rebAssets.fold<double>(0, (s, a) => s + (a.targetPercent ?? 0));
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 120),
+    final bad = dd.rebAssets.isNotEmpty && (totalPercent - 100).abs() > 0.01;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: lCard, borderRadius: BorderRadius.circular(16), border: Border.all(color: lBorder)),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
+          child: Container(
+            decoration: BoxDecoration(
+              color: const Color(0xFF1E293B),
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 12, offset: Offset(0, 6))],
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Stack(
+              children: [
+                Positioned(
+                  right: -16,
+                  top: -16,
+                  child: Container(
+                    width: 96,
+                    height: 96,
+                    decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.05), shape: BoxShape.circle),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('当前持仓总市值', style: sans(12, w: FontWeight.w700, color: const Color(0xFFCBD5E1))),
+                                const SizedBox(height: 4),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 3, right: 2),
+                                      child: Text(dd.currency, style: sans(13, w: FontWeight.w900, color: l400, h: 1.0)),
+                                    ),
+                                    Flexible(
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        alignment: Alignment.centerLeft,
+                                        child: Text(
+                                          dd.fmtAmount(totalCurrent),
+                                          style: sans(28, w: FontWeight.w900, color: Colors.white, h: 1.0, ls: -0.5)
+                                              .copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text('重分配目标总额', style: sans(12, w: FontWeight.w700, color: const Color(0xFFA5B4FC))),
+                              const SizedBox(height: 4),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 2, right: 2),
+                                    child: Text(dd.currency, style: sans(11, w: FontWeight.w900, color: const Color(0xCCA5B4FC))),
+                                  ),
+                                  Text(
+                                    dd.fmtAmount(totalTarget),
+                                    style: sans(19, w: FontWeight.w700, color: const Color(0xFFE0E7FF)).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                        decoration: BoxDecoration(
+                          color: const Color(0x800F172A),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: const Color(0x80334155)),
+                        ),
+                        child: Row(
+                          children: [
+                            Text.rich(
+                              TextSpan(style: sans(13, w: FontWeight.w700, color: const Color(0xFFCBD5E1)), children: const [
+                                TextSpan(text: '增/减资金池 '),
+                                TextSpan(text: '(USD)', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w400, color: l400)),
+                              ]),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: TextFormField(
+                                key: ValueKey('funds-${dd.rebFunds}'),
+                                initialValue: dd.rebFunds == null ? '' : _trimNum(dd.rebFunds!),
+                                keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+                                textAlign: TextAlign.right,
+                                style: sans(18, w: FontWeight.w700, color: Colors.white),
+                                decoration: const InputDecoration(
+                                  isDense: true,
+                                  hintText: '追加金额',
+                                  hintStyle: TextStyle(color: Color(0xFF475569), fontSize: 15, fontWeight: FontWeight.w600),
+                                  contentPadding: EdgeInsets.only(bottom: 4),
+                                  border: UnderlineInputBorder(borderSide: BorderSide(color: Color(0xFF475569), width: 2)),
+                                  enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: Color(0xFF475569), width: 2)),
+                                  focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: Color(0xFF818CF8), width: 2)),
+                                ),
+                                onChanged: (v) {
+                                  setState(() => dd.rebFunds = double.tryParse(v.trim()));
+                                  saveReb(dd);
+                                },
+                              ),
+                            ),
+                            if (dd.rebFunds != null && dd.rebFunds != 0)
+                              GestureDetector(
+                                onTap: () {
+                                  setState(() => dd.rebFunds = null);
+                                  saveReb(dd);
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 8),
+                                  child: Text('清零', style: sans(10, color: l400)),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      if (bad) ...[
+                        const SizedBox(height: 12),
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFFF1F2),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: const Color(0xFFFECDD3)),
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Padding(
+                                padding: EdgeInsets.only(top: 1, right: 8),
+                                child: Icon(Icons.warning_amber_rounded, size: 20, color: Color(0xFFE11D48)),
+                              ),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text('目标占比合计异常：${totalPercent.toStringAsFixed(1)}%', style: sans(13.5, w: FontWeight.w700, color: const Color(0xFFE11D48))),
+                                    const SizedBox(height: 2),
+                                    Text('须严格等于100%才能获得精准调仓金额建议。', style: sans(11.5, color: const Color(0xCCE11D48))),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 120),
             children: [
+              if (dd.rebAssets.isEmpty)
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 40),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.4),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: lBorder),
+                  ),
+                  child: Column(
+                    children: [
+                      Text('计算器内暂无资产', style: sans(14, w: FontWeight.w500, color: l400)),
+                      const SizedBox(height: 8),
+                      Text('请点击下方按钮一键导入或手动新增', style: sans(12, color: l400)),
+                    ],
+                  ),
+                ),
+              for (final a in dd.rebAssets) _rebCard(dd, a, totalTarget),
+              const SizedBox(height: 8),
               Row(
                 children: [
-                  Expanded(child: _statBox('当前持仓总市值', dd.fmtAmount(totalCurrent))),
-                  const SizedBox(width: 8),
-                  Expanded(child: _statBox('重分配目标总额', dd.fmtAmount(totalTarget))),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  Text('增/减资金池', style: sans(12, w: FontWeight.w700, color: l600)),
-                  const SizedBox(width: 8),
                   Expanded(
-                    child: TextFormField(
-                      key: ValueKey('funds-${dd.rebFunds}'),
-                      initialValue: dd.rebFunds == null ? '' : '${dd.rebFunds}',
-                      keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
-                      style: sans(13, w: FontWeight.w700, color: lInk),
-                      decoration: sDec('可负=抽资金'),
-                      onChanged: (v) {
-                        dd.rebFunds = double.tryParse(v.trim());
+                    child: GestureDetector(
+                      onTap: () {
+                        final a = RebAsset(id: (DateTime.now().millisecondsSinceEpoch + dd.rebAssets.length).toDouble(), ticker: '');
+                        setState(() => dd.rebAssets.add(a));
                         saveReb(dd);
                       },
+                      child: Container(
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12), border: Border.all(color: lBorder)),
+                        child: Text('＋ 手动新增标的', style: sans(13, w: FontWeight.w700, color: l600)),
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 6),
-                  GestureDetector(
-                    onTap: () {
-                      setState(() => dd.rebFunds = null);
-                      saveReb(dd);
-                    },
-                    child: Text('清零', style: sans(12, w: FontWeight.w600, color: l400)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () {
+                        if (dd.visibleHoldings.isEmpty) {
+                          _toast('当前交易台账中无持仓数据');
+                          return;
+                        }
+                        for (final h in dd.visibleHoldings) {
+                          final idx = dd.rebAssets.indexWhere((x) => x.ticker == h.ticker);
+                          if (idx >= 0) {
+                            dd.rebAssets[idx].qty = h.pos.qty;
+                            dd.rebAssets[idx].isImported = true;
+                          } else {
+                            dd.rebAssets.add(RebAsset(
+                              id: (DateTime.now().millisecondsSinceEpoch + dd.rebAssets.length).toDouble(),
+                              ticker: h.ticker,
+                              isImported: true,
+                              qty: h.pos.qty,
+                            ));
+                          }
+                        }
+                        _rc.clear();
+                        saveReb(dd);
+                        setState(() {});
+                      },
+                      child: Container(
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        decoration: BoxDecoration(color: lIndigo50, borderRadius: BorderRadius.circular(12), border: Border.all(color: lIndigo200)),
+                        child: Text('同步台账持仓', style: sans(13, w: FontWeight.w700, color: lIndigo)),
+                      ),
+                    ),
                   ),
                 ],
+              ),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(color: const Color(0x80E2E8F0), borderRadius: BorderRadius.circular(12)),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () async {
+                          await saveReb(dd);
+                          _toast('配置已在本地安全缓存');
+                        },
+                        child: Container(
+                          alignment: Alignment.center,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          decoration: BoxDecoration(color: lInk, borderRadius: BorderRadius.circular(8)),
+                          child: Text('💾 存为本地配置', style: sans(12, w: FontWeight.w700, color: Colors.white)),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          dd.rebAssets.clear();
+                          dd.rebFunds = null;
+                        });
+                        _rc.clear();
+                        saveReb(dd);
+                      },
+                      child: Container(
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8), border: Border.all(color: lBorder)),
+                        child: Text('清空缓存', style: sans(12, w: FontWeight.w700, color: l500)),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
-        ),
-        if (dd.rebAssets.isNotEmpty && (totalPercent - 100).abs() > 0.01)
-          Padding(
-            padding: const EdgeInsets.only(top: 10),
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(color: const Color(0xFFFFF7ED), borderRadius: BorderRadius.circular(10)),
-              child: Text('目标占比合计异常：${totalPercent.toStringAsFixed(1)}%（须严格等于 100% 才能获得精准调仓金额建议）', style: sans(12, w: FontWeight.w600, color: lOrange)),
-            ),
-          ),
-        const SizedBox(height: 12),
-        if (dd.rebAssets.isEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: 24),
-            child: Center(child: Text('计算器内暂无资产', style: sans(13, color: l400))),
-          ),
-        for (final a in dd.rebAssets) _rebRow(dd, a, totalTarget),
-        const SizedBox(height: 4),
-        Row(
-          children: [
-            Expanded(
-              child: sBtn('同步台账持仓', color: lInk, onTap: () {
-                if (dd.visibleHoldings.isEmpty) {
-                  _toast('当前交易台账中无持仓数据');
-                  return;
-                }
-                for (final h in dd.visibleHoldings) {
-                  final idx = dd.rebAssets.indexWhere((x) => x.ticker == h.ticker);
-                  if (idx >= 0) {
-                    dd.rebAssets[idx].qty = h.pos.qty;
-                    dd.rebAssets[idx].isImported = true;
-                  } else {
-                    dd.rebAssets.add(RebAsset(id: (DateTime.now().millisecondsSinceEpoch + dd.rebAssets.length).toDouble(), ticker: h.ticker, isImported: true, qty: h.pos.qty));
-                  }
-                }
-                saveReb(dd);
-                setState(() {});
-              }),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: sBtn('＋ 手动新增标的', color: l600, onTap: () {
-                setState(() => dd.rebAssets.add(RebAsset(id: (DateTime.now().millisecondsSinceEpoch + dd.rebAssets.length).toDouble(), ticker: '')));
-              }),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Row(
-          children: [
-            Expanded(
-              child: sBtn('存为本地配置', color: l600, onTap: () async {
-                await saveReb(dd);
-                _toast('配置已在本地安全缓存');
-              }),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: sBtn('清空缓存', color: lRed, bg: const Color(0xFFFEF2F2), onTap: () {
-                setState(() {
-                  dd.rebAssets.clear();
-                  dd.rebFunds = null;
-                });
-                saveReb(dd);
-              }),
-            ),
-          ],
         ),
       ],
     );
   }
 
-  Widget _statBox(String label, String value) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: sans(11, w: FontWeight.w600, color: l500)),
-          const SizedBox(height: 2),
-          Text(value, style: sans(16, w: FontWeight.w800, color: lInk).copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
-        ],
-      );
+  final Map<String, TextEditingController> _rc = {};
+  TextEditingController _rcFor(String k, String initial) {
+    final c = _rc.putIfAbsent(k, () => TextEditingController(text: initial));
+    return c;
+  }
 
-  Widget _rebRow(LedgerData dd, RebAsset a, double totalTarget) {
+  Widget _rebCard(LedgerData dd, RebAsset a, double totalTarget) {
     final curVal = (a.qty ?? 0) * (a.currentPrice ?? 0);
     final targetVal = totalTarget * ((a.targetPercent ?? 0) / 100);
     final diff = targetVal - curVal;
-    final diffTxt = diff.abs() <= 0.01 ? '✅ 无需调整' : (diff > 0 ? '需加仓 ${dd.fmtAmount(diff)}' : '需减仓 ${dd.fmtAmount(-diff)}');
-    Widget numField(String label, double? v, ValueChanged<String> onC) => Expanded(
-          child: TextFormField(
-            key: ValueKey('${a.id}-$label-${v ?? ''}'),
-            initialValue: v == null ? '' : _trimNum(v),
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            style: sans(12.5, w: FontWeight.w600, color: lInk),
-            decoration: sDec(label),
-            onChanged: onC,
-          ),
+    final id = a.id.toString();
+    Widget lbl(String t) => Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Text(t, style: sans(11, w: FontWeight.w700, color: l400)),
         );
+    Widget field(String key, double? v, {required bool indigo, bool readonly = false, required ValueChanged<String> onC, String placeholder = '0'}) {
+      final ctl = _rcFor('$id|$key', v == null ? '' : _trimNum(v));
+      return TextFormField(
+        controller: ctl,
+        readOnly: readonly,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        style: sans(14, w: FontWeight.w700, color: indigo ? const Color(0xFF4338CA) : (readonly ? l500 : l700)),
+        decoration: InputDecoration(
+          isDense: true,
+          hintText: placeholder,
+          hintStyle: sans(13, color: l400),
+          filled: true,
+          fillColor: indigo ? lIndigo50 : (readonly ? const Color(0x80F1F5F9) : l50),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: indigo ? lIndigo200 : lBorder)),
+          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Color(0xFF818CF8), width: 1.5)),
+        ),
+        onChanged: onC,
+      );
+    }
+
+    String diffLabel = diff > 0.01 ? '需加仓' : (diff < -0.01 ? '需减仓' : '调整建议');
+    Color diffColor = diff > 0.01 ? const Color(0xFF4F46E5) : (diff < -0.01 ? lRoseLight : l400);
+
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: lCard, borderRadius: BorderRadius.circular(14), border: Border.all(color: lBorder)),
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: lBorder),
+        boxShadow: const [BoxShadow(color: Color(0x0A000000), blurRadius: 2, offset: Offset(0, 1))],
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              SizedBox(
-                width: 86,
-                child: TextFormField(
-                  key: ValueKey('t-${a.id}'),
-                  initialValue: a.ticker,
-                  textCapitalization: TextCapitalization.characters,
-                  style: sans(15, w: FontWeight.w800, color: lInk),
-                  decoration: sDec('代码'),
-                  onChanged: (v) {
-                    a.ticker = v.trim().toUpperCase();
-                    saveReb(dd);
-                  },
+              if (a.isImported)
+                Expanded(
+                  child: Text(
+                    a.ticker.toUpperCase(),
+                    style: sans(18, w: FontWeight.w900, color: lInk),
+                  ),
+                )
+              else
+                SizedBox(
+                  width: 128,
+                  child: TextFormField(
+                    controller: _rcFor('$id|ticker', a.ticker),
+                    textCapitalization: TextCapitalization.characters,
+                    style: sans(13.5, w: FontWeight.w700, color: l700),
+                    decoration: InputDecoration(
+                      isDense: true,
+                      hintText: '资产名称/代码',
+                      hintStyle: sans(12.5, color: l400),
+                      filled: true,
+                      fillColor: l50,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+                      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: lBorder)),
+                      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Color(0xFF818CF8), width: 1.5)),
+                    ),
+                    onChanged: (v) {
+                      a.ticker = v.trim().toUpperCase();
+                      saveReb(dd);
+                    },
+                  ),
                 ),
-              ),
               const Spacer(),
               GestureDetector(
                 onTap: () {
+                  _rc.removeWhere((k, c) {
+                    if (k.startsWith('$id|')) {
+                      c.dispose();
+                      return true;
+                    }
+                    return false;
+                  });
                   setState(() => dd.rebAssets.remove(a));
                   saveReb(dd);
                 },
-                child: Text('删除', style: sans(12, w: FontWeight.w700, color: lRed)),
+                child: const Padding(
+                  padding: EdgeInsets.all(4),
+                  child: Icon(Icons.close, size: 20, color: l300),
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              numField('当前数量/股', a.qty, (v) {
-                a.qty = double.tryParse(v.trim());
-                saveReb(dd);
-                setState(() {});
-              }),
-              const SizedBox(width: 6),
-              numField('今日股价 USD', a.currentPrice, (v) {
-                a.currentPrice = double.tryParse(v.trim());
-                saveReb(dd);
-                setState(() {});
-              }),
-              const SizedBox(width: 6),
-              numField('目标占比 %', a.targetPercent, (v) {
-                a.targetPercent = double.tryParse(v.trim());
-                saveReb(dd);
-                setState(() {});
-              }),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  lbl('当前数量/股'),
+                  field('qty', a.qty, indigo: false, readonly: a.isImported, onC: (v) {
+                    a.qty = double.tryParse(v.trim());
+                    saveReb(dd);
+                    setState(() {});
+                  }),
+                ]),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  lbl('今日股价 (USD)'),
+                  field('price', a.currentPrice, indigo: true, placeholder: '必填', onC: (v) {
+                    a.currentPrice = double.tryParse(v.trim());
+                    saveReb(dd);
+                    setState(() {});
+                  }),
+                ]),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  lbl('目标占比 (%)'),
+                  field('pct', a.targetPercent, indigo: false, onC: (v) {
+                    a.targetPercent = double.tryParse(v.trim());
+                    saveReb(dd);
+                    setState(() {});
+                  }),
+                ]),
+              ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text('当前市值 ${dd.fmtAmount(curVal)} · $diffTxt', style: sans(11.5, w: FontWeight.w500, color: l500)),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: l50,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: l100),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('当前市值', style: sans(10, w: FontWeight.w500, color: l500)),
+                      Text(dd.fmtAmount(curVal), style: sans(13.5, w: FontWeight.w700, color: l700)),
+                    ],
+                  ),
+                ),
+                Container(
+                  width: 1,
+                  height: 30,
+                  color: lBorder,
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(diffLabel, style: sans(10, w: FontWeight.w500, color: l500)),
+                      if (diff.abs() > 0.01)
+                        Text(
+                          '${diff > 0 ? '+' : '-'}${dd.fmtAmount(diff.abs())}',
+                          style: sans(13.5, w: FontWeight.w900, color: diffColor),
+                        )
+                      else
+                        Text('✅ 无需调整', style: sans(13.5, w: FontWeight.w900, color: l400)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
