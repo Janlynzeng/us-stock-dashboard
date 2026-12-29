@@ -1890,7 +1890,8 @@ class _StockCardState extends State<_StockCard> with SingleTickerProviderStateMi
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Material(
-            color: C.card,
+            // 必须是透明：不透明的 Material 会把外层 Container 圆角边框的弧线盖掉（看起来像角被裁了）
+            type: MaterialType.transparency,
             child: InkWell(
               onTap: widget.onToggle,
               child: Padding(
