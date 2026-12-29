@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T10:08:42+08:00",
+ "generatedAt": "2026-12-29T12:18:57+08:00",
  "marketDate": "2026-12-28",
  "indices": [
   {
@@ -62,30 +62,30 @@
    "value": 0.19
   },
   "dxy": {
-   "value": 106.351,
-   "chg": -0.049,
-   "chgPct": -0.05,
+   "value": 106.432,
+   "chg": 0.032,
+   "chgPct": 0.03,
    "decimals": 3,
    "name": "ICE U.S. Dollar Index"
   },
   "wti": {
-   "value": 80.5,
-   "chg": 0.61,
-   "chgPct": 0.76,
+   "value": 80.92,
+   "chg": 1.03,
+   "chgPct": 1.29,
    "decimals": 2,
    "name": "WTI Crude (Feb'27)"
   },
   "gold": {
-   "value": 3618.6,
-   "chg": 15.5,
-   "chgPct": 0.43,
+   "value": 3628.0,
+   "chg": 24.9,
+   "chgPct": 0.69,
    "decimals": 2,
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 48749.86,
-   "chg": 124.53,
-   "chgPct": 0.26,
+   "value": 49193.45,
+   "chg": 568.12,
+   "chgPct": 1.17,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -176,10 +176,10 @@
    "name": "英伟达",
    "price": 141.85,
    "chgPct": 0.01,
-   "heat": 94.0,
+   "heat": 95.0,
    "heatPrev": 0.0,
-   "tradeIndex": 94.0,
-   "searchIndex": 89.0,
+   "tradeIndex": 92.0,
+   "searchIndex": 92.0,
    "newsIndex": 100.0,
    "newsTitle": "英伟达重组AI芯片测试部门，扩大负责人职责"
   },
@@ -189,11 +189,11 @@
    "name": "Anthropic",
    "price": 154.16,
    "chgPct": -1.84,
-   "heat": 73.0,
+   "heat": 74.0,
    "heatPrev": 0.0,
-   "tradeIndex": 66.0,
+   "tradeIndex": 65.0,
    "searchIndex": 100.0,
-   "newsIndex": 54.0,
+   "newsIndex": 57.0,
    "newsTitle": "Anthropic据报绕过算力中间商，直签52亿美元十年租约，Fluidstack转向自建数据中心"
   },
   {
@@ -202,12 +202,12 @@
    "name": "美光科技",
    "price": 746.26,
    "chgPct": -1.81,
-   "heat": 53.0,
+   "heat": 55.0,
    "heatPrev": 0.0,
    "tradeIndex": 59.0,
-   "searchIndex": 53.0,
-   "newsIndex": 48.0,
-   "newsTitle": null
+   "searchIndex": 57.0,
+   "newsIndex": 50.0,
+   "newsTitle": "大行评级丨瑞银：美光NAND转弱明显惟对DRAM信心不变，维持“买入”评级"
   },
   {
    "rank": 4,
@@ -215,12 +215,12 @@
    "name": "SpaceX",
    "price": 154.47,
    "chgPct": -0.44,
-   "heat": 42.0,
+   "heat": 43.0,
    "heatPrev": -1.0,
-   "tradeIndex": 60.0,
-   "searchIndex": 31.0,
-   "newsIndex": 34.0,
-   "newsTitle": "马斯克的“AI捷径”：英伟达折扣与优先供货，SpaceX算力竞速抢占先机"
+   "tradeIndex": 59.0,
+   "searchIndex": 34.0,
+   "newsIndex": 37.0,
+   "newsTitle": "马斯克：星舰未来3至4年单日入轨载荷或超全球全年总和！高盛看好SpaceX(SPCX.US)再涨60%"
   },
   {
    "rank": 5,
@@ -228,15 +228,15 @@
    "name": "特斯拉",
    "price": 385.83,
    "chgPct": -1.95,
-   "heat": 35.0,
+   "heat": 37.0,
    "heatPrev": 0.0,
    "tradeIndex": 40.0,
-   "searchIndex": 35.0,
-   "newsIndex": 31.0,
+   "searchIndex": 37.0,
+   "newsIndex": 34.0,
    "newsTitle": "美法官下令关闭马斯克和特斯拉证券欺诈案和解基金，已赔偿投资者4153万美元"
   }
  ],
- "hotAt": "2026-12-29T10:08:42+08:00",
+ "hotAt": "2026-12-29T12:18:57+08:00",
  "watchlist": [
   {
    "code": "AAPL",
@@ -256,7 +256,7 @@
    "vol": 22997829.0,
    "volAvg5": 51041799,
    "pos52": 85.6,
-   "bars": 71
+   "bars": 70
   },
   {
    "code": "TSLA",
@@ -276,7 +276,7 @@
    "vol": 21964734.0,
    "volAvg5": 27523512,
    "pos52": 51.4,
-   "bars": 71
+   "bars": 70
   },
   {
    "code": "NVDA",
@@ -296,7 +296,7 @@
    "vol": 141866690.0,
    "volAvg5": 229010625,
    "pos52": 18.9,
-   "bars": 71
+   "bars": 70
   },
   {
    "code": "MSFT",
@@ -316,7 +316,7 @@
    "vol": 11063930.0,
    "volAvg5": 25868912,
    "pos52": 55.1,
-   "bars": 71
+   "bars": 70
   },
   {
    "code": "AMZN",
@@ -336,7 +336,7 @@
    "vol": 21317337.0,
    "volAvg5": 41740907,
    "pos52": 85.6,
-   "bars": 71
+   "bars": 70
   }
  ],
  "calendar": [
@@ -384,19 +384,25 @@
   {
    "title": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
    "url": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
-   "ts": "Mon, 28 Dec 2026 22:49:48 GMT",
+   "ts": "Tue, 29 Dec 2026 02:47:37 GMT",
    "source": "CNBC"
   },
   {
-   "title": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
-   "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
-   "ts": "Tue, 29 Dec 2026 01:13:25 GMT",
+   "title": "Trump says U.S. has &apos;total control&apos; of Hormuz as Iran questions Washington&apos;s commitment to talks",
+   "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
+   "ts": "Tue, 29 Dec 2026 03:59:33 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to the test",
+   "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
+   "ts": "Tue, 29 Dec 2026 03:55:19 GMT",
    "source": "CNBC"
   },
   {
    "title": "The Iran war tested crypto. Here&apos;s how Dubai and bitcoin fared",
    "url": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html",
-   "ts": "Tue, 29 Dec 2026 00:21:14 GMT",
+   "ts": "Tue, 29 Dec 2026 03:44:43 GMT",
    "source": "CNBC"
   },
   {
@@ -418,12 +424,6 @@
    "source": "CNBC"
   },
   {
-   "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
-   "url": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
-   "ts": "Mon, 28 Dec 2026 19:49:20 GMT",
-   "source": "CNBC"
-  },
-  {
    "title": "How the world’s super rich are investing in 2027 — and what they’re avoiding",
    "url": "https://www.cnbc.com/2026/12/28/billionaire-investing-2027.html",
    "ts": "Mon, 28 Dec 2026 06:00:01 GMT",
@@ -433,6 +433,12 @@
    "title": "China&apos;s lookalike cars are forcing Western automakers into a fight on two fronts",
    "url": "https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html",
    "ts": "Sun, 27 Dec 2026 06:00:01 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
+   "url": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
+   "ts": "Mon, 28 Dec 2026 19:49:20 GMT",
    "source": "CNBC"
   },
   {
@@ -457,12 +463,6 @@
    "title": "Trump says he will let export control bill become law without his signature",
    "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
    "ts": "Mon, 28 Dec 2026 14:21:13 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
-   "url": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
-   "ts": "Mon, 28 Dec 2026 17:31:11 GMT",
    "source": "CNBC"
   },
   {
@@ -514,87 +514,87 @@
    "source": "CNBC Markets"
   },
   {
-   "title": "华泰期货：燃料油单边趋势暂不明朗，关注边际变量",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexn9886449.shtml",
-   "ts": 1798510071,
+   "title": "港股午评：恒指涨0.98% 科指涨1.57% 科网股活跃 光通信板块大涨",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfumfq1328424.shtml",
+   "ts": 1798516855,
    "source": "新浪财经"
   },
   {
-   "title": "药捷安康-B早盘涨超15% TT-01488联合含抗CD20单抗方案MCL中国II期完成首例患者给药",
-   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfuexs1355428.shtml",
-   "ts": 1798509821,
+   "title": "国民技术午前涨超12% 公司具备后量子密码相关能力芯片已批量出货",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfumfk9850218.shtml",
+   "ts": 1798516682,
    "source": "新浪财经"
   },
   {
-   "title": "元力控股现飙涨逾213% 控股权易主LTL 认购1.4亿港元可转债并触发强制性全面要约",
-   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfuexq5726098.shtml",
-   "ts": 1798509650,
+   "title": "康诺亚-B午前涨超3% 司普奇拜单抗用于治疗结节性痒疹新适应症上市申请获批",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfumfq1321757.shtml",
+   "ts": 1798516522,
    "source": "新浪财经"
   },
   {
-   "title": "中际旭创早盘涨超5% 市传800G光模块涨价10% 业内反馈DSP紧缺",
-   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfuexn9876726.shtml",
-   "ts": 1798509489,
+   "title": "丹诺医药-B午前大涨逾26% 利福喹酮近日获临床试验许可",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfumfq1320612.shtml",
+   "ts": 1798516417,
    "source": "新浪财经"
   },
   {
-   "title": "光大期货1229黄金点评：流动性趋紧叠加风险偏好回落，黄金再度承压",
-   "url": "https://finance.sina.com.cn/money/nmetal/hjzx/2026-12-29/doc-inkfuexq5719760.shtml",
-   "ts": 1798509230,
+   "title": "印度债券交易量跌至四年低点，假期清淡行情主导市场",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfumfk9845157.shtml",
+   "ts": 1798516262,
    "source": "新浪财经"
   },
   {
-   "title": "特朗普对古巴的袭击考验美国在西半球的霸主地位",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfuexs1335300.shtml",
-   "ts": 1798508649,
+   "title": "SK集团会长呼吁韩国企业将出口收益重新投入技术和人才领域",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfumfs1898559.shtml",
+   "ts": 1798516230,
    "source": "新浪财经"
   },
   {
-   "title": "光大期货：12月29日有色金属日报",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexs1324619.shtml",
-   "ts": 1798508098,
+   "title": "天数智芯午前涨超6% 5.32亿智算基金完善GPU生态 通富微电披露参投",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfumfk9844315.shtml",
+   "ts": 1798516208,
    "source": "新浪财经"
   },
   {
-   "title": "光大期货：12月29日软商品日报",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexn9850535.shtml",
-   "ts": 1798508061,
+   "title": "三环集团午前涨超5% 高盛对于MLCC需求前景乐观",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfumfq1315195.shtml",
+   "ts": 1798516026,
    "source": "新浪财经"
   },
   {
-   "title": "光大期货：12月29日农产品日报",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexn9849896.shtml",
-   "ts": 1798508028,
+   "title": "亚信科技午前涨逾13% 公司升级Physical AI产品体系",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfumfq1313208.shtml",
+   "ts": 1798515866,
    "source": "新浪财经"
   },
   {
-   "title": "光大期货：12月29日能源化工日报",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexs1319684.shtml",
-   "ts": 1798507854,
+   "title": "日元保持疲态 但策略师淡化汇市干预可能性",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfumfs1893299.shtml",
+   "ts": 1798515823,
    "source": "新浪财经"
   },
   {
-   "title": "华泰期货：政策预期助推多晶硅昨日上涨，但库存尚未去化",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexn9846311.shtml",
-   "ts": 1798507849,
+   "title": "脑动极光-B午前上涨8% 国家药监局通过脑机接口“聚智行动”方案",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfumfs1891433.shtml",
+   "ts": 1798515690,
    "source": "新浪财经"
   },
   {
-   "title": "光大期货：12月29日黑色系日报",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexs1318922.shtml",
-   "ts": 1798507811,
+   "title": "重启《全国总书目》编纂出版成果发布会在京举办",
+   "url": "https://finance.sina.com.cn/jjxw/2026-12-29/doc-inkfumfq1310993.shtml",
+   "ts": 1798515661,
    "source": "新浪财经"
   },
   {
-   "title": "光大期货：12月29日金融日报",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexn9845247.shtml",
-   "ts": 1798507758,
+   "title": "美国对古巴发动空袭，地缘局势搅动年末市场",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfumfk9836397.shtml",
+   "ts": 1798515600,
    "source": "新浪财经"
   },
   {
-   "title": "华泰期货黑色专题：锰矿山产销及硅锰产业链分析",
-   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexm4789105.shtml",
-   "ts": 1798507632,
+   "title": "阅文集团早盘涨近4% 华创证券维持“推荐”评级",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfumfk9836204.shtml",
+   "ts": 1798515579,
    "source": "新浪财经"
   }
  ],
