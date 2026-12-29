@@ -1,0 +1,609 @@
+{
+ "generatedAt": "2026-12-29T09:25:14+08:00",
+ "marketDate": "2026-12-28",
+ "indices": [
+  {
+   "id": "INX",
+   "name": "标普500",
+   "en": "S&P 500",
+   "value": 7418.97,
+   "prev": 7430.93,
+   "chg": -11.96,
+   "chgPct": -0.16,
+   "high": 7422.55,
+   "low": 7379.1
+  },
+  {
+   "id": "IXIC",
+   "name": "纳斯达克",
+   "en": "NASDAQ",
+   "value": 25090.63,
+   "prev": 25187.15,
+   "chg": -96.52,
+   "chgPct": -0.38,
+   "high": 25107.08,
+   "low": 24879.4
+  },
+  {
+   "id": "DJI",
+   "name": "道琼斯",
+   "en": "Dow Jones",
+   "value": 50481.92,
+   "prev": 50539.15,
+   "chg": -57.23,
+   "chgPct": -0.11,
+   "high": 50549.64,
+   "low": 50309.73
+  }
+ ],
+ "vix": {
+  "value": 15.43,
+  "chg": 0.61,
+  "chgPct": 4.12,
+  "prev": 14.82
+ },
+ "cryptoFng": {
+  "value": 12,
+  "label": "Extreme Fear",
+  "prev": 13
+ },
+ "metrics": {
+  "us10y": {
+   "value": 5.04,
+   "chgPp": 0.0,
+   "date": "12/28/2026"
+  },
+  "us2y": {
+   "value": 4.85,
+   "chgPp": 0.0,
+   "date": "12/28/2026"
+  },
+  "spread": {
+   "value": 0.19
+  },
+  "dxy": {
+   "value": 106.385,
+   "chg": -0.015,
+   "chgPct": -0.01,
+   "decimals": 3,
+   "name": "ICE U.S. Dollar Index"
+  },
+  "wti": {
+   "value": 80.72,
+   "chg": 0.83,
+   "chgPct": 1.04,
+   "decimals": 2,
+   "name": "WTI Crude (Feb'27)"
+  },
+  "gold": {
+   "value": 3619.6,
+   "chg": 16.5,
+   "chgPct": 0.46,
+   "decimals": 2,
+   "name": "Gold COMEX (Feb'27)"
+  },
+  "btc": {
+   "value": 48971.25,
+   "chg": 345.92,
+   "chgPct": 0.71,
+   "decimals": 0,
+   "name": "Bitcoin/US Dollar FX Spot Rate"
+  },
+  "fedFunds": {
+   "range": "4.00-4.25%",
+   "note": "12/9 加息 25 基点，年内第二次"
+  },
+  "effr": null,
+  "corePce": {
+   "month": "2026-10",
+   "yoy": 3.3,
+   "note": "10 月数据，2023/11 来最快（BEA，手动月度更新）"
+  },
+  "corePceSource": "BEA（config 兜底）"
+ },
+ "sectors": [
+  {
+   "code": "XLE",
+   "name": "能源",
+   "price": 62.3,
+   "chgPct": 0.35
+  },
+  {
+   "code": "XLP",
+   "name": "必需消费",
+   "price": 89.29,
+   "chgPct": 0.31
+  },
+  {
+   "code": "XLB",
+   "name": "原材料",
+   "price": 49.87,
+   "chgPct": 0.28
+  },
+  {
+   "code": "XLRE",
+   "name": "房地产",
+   "price": 45.18,
+   "chgPct": 0.02
+  },
+  {
+   "code": "XLI",
+   "name": "工业",
+   "price": 169.66,
+   "chgPct": 0.0
+  },
+  {
+   "code": "XLV",
+   "name": "医疗保健",
+   "price": 181.35,
+   "chgPct": -0.07
+  },
+  {
+   "code": "XLK",
+   "name": "信息技术",
+   "price": 167.34,
+   "chgPct": -0.13
+  },
+  {
+   "code": "XLU",
+   "name": "公用事业",
+   "price": 43.63,
+   "chgPct": -0.14
+  },
+  {
+   "code": "XLF",
+   "name": "金融",
+   "price": 55.98,
+   "chgPct": -0.21
+  },
+  {
+   "code": "XLY",
+   "name": "可选消费",
+   "price": 118.51,
+   "chgPct": -0.42
+  },
+  {
+   "code": "XLC",
+   "name": "通信服务",
+   "price": 117.0,
+   "chgPct": -0.87
+  }
+ ],
+ "hot": [
+  {
+   "rank": 1,
+   "code": "NVDA",
+   "name": "英伟达",
+   "price": 141.85,
+   "chgPct": 0.01,
+   "heat": 95.0,
+   "heatPrev": 0.0,
+   "tradeIndex": 96.0,
+   "searchIndex": 88.0,
+   "newsIndex": 100.0,
+   "newsTitle": "英伟达重组AI芯片测试部门，扩大负责人职责"
+  },
+  {
+   "rank": 2,
+   "code": "ANT",
+   "name": "Anthropic",
+   "price": 154.16,
+   "chgPct": -1.84,
+   "heat": 73.0,
+   "heatPrev": 0.0,
+   "tradeIndex": 68.0,
+   "searchIndex": 100.0,
+   "newsIndex": 51.0,
+   "newsTitle": "Anthropic据报绕过算力中间商，直签52亿美元十年租约，Fluidstack转向自建数据中心"
+  },
+  {
+   "rank": 3,
+   "code": "MU",
+   "name": "美光科技",
+   "price": 746.26,
+   "chgPct": -1.81,
+   "heat": 54.0,
+   "heatPrev": 0.0,
+   "tradeIndex": 61.0,
+   "searchIndex": 54.0,
+   "newsIndex": 47.0,
+   "newsTitle": null
+  },
+  {
+   "rank": 4,
+   "code": "SPCX",
+   "name": "SpaceX",
+   "price": 154.47,
+   "chgPct": -0.44,
+   "heat": 41.0,
+   "heatPrev": -1.0,
+   "tradeIndex": 61.0,
+   "searchIndex": 29.0,
+   "newsIndex": 33.0,
+   "newsTitle": "马斯克的“AI捷径”：英伟达折扣与优先供货，SpaceX算力竞速抢占先机"
+  },
+  {
+   "rank": 5,
+   "code": "TSLA",
+   "name": "特斯拉",
+   "price": 385.83,
+   "chgPct": -1.95,
+   "heat": 35.0,
+   "heatPrev": 0.0,
+   "tradeIndex": 40.0,
+   "searchIndex": 35.0,
+   "newsIndex": 29.0,
+   "newsTitle": "美法官下令关闭马斯克和特斯拉证券欺诈案和解基金，已赔偿投资者4153万美元"
+  }
+ ],
+ "hotAt": "2026-12-29T09:25:14+08:00",
+ "watchlist": [
+  {
+   "code": "AAPL",
+   "name": "苹果",
+   "enName": "Apple Inc.",
+   "price": 343.76,
+   "prev": 345.67,
+   "chg": -1.91,
+   "chgPct": -0.55,
+   "hi52": 360.83,
+   "lo52": 242.57,
+   "pe": 38.28,
+   "mktCap": 49955.82884,
+   "ma5": 343.08,
+   "ma20": 342.68,
+   "ma60": 344.46,
+   "vol": 22997829.0,
+   "volAvg5": 51041799,
+   "pos52": 85.6,
+   "bars": 71
+  },
+  {
+   "code": "TSLA",
+   "name": "特斯拉",
+   "enName": "Tesla, Inc.",
+   "price": 385.83,
+   "prev": 393.52,
+   "chg": -7.69,
+   "chgPct": -1.95,
+   "hi52": 469.4,
+   "lo52": 297.38,
+   "pe": 357.25,
+   "mktCap": 15250.92598,
+   "ma5": 391.41,
+   "ma20": 384.79,
+   "ma60": 382.0,
+   "vol": 21964734.0,
+   "volAvg5": 27523512,
+   "pos52": 51.4,
+   "bars": 71
+  },
+  {
+   "code": "NVDA",
+   "name": "英伟达",
+   "enName": "Nvidia Corporation",
+   "price": 141.85,
+   "prev": 141.83,
+   "chg": 0.02,
+   "chgPct": 0.01,
+   "hi52": 242.98,
+   "lo52": 118.25,
+   "pe": 28.95,
+   "mktCap": 34044.0,
+   "ma5": 140.17,
+   "ma20": 137.15,
+   "ma60": 176.46,
+   "vol": 141866690.0,
+   "volAvg5": 229010625,
+   "pos52": 18.9,
+   "bars": 71
+  },
+  {
+   "code": "MSFT",
+   "name": "微软",
+   "enName": "Microsoft Corporation",
+   "price": 463.73,
+   "prev": 466.63,
+   "chg": -2.9,
+   "chgPct": -0.62,
+   "hi52": 558.09,
+   "lo52": 347.87,
+   "pe": 25.83,
+   "mktCap": 34437.492,
+   "ma5": 461.65,
+   "ma20": 455.18,
+   "ma60": 500.4,
+   "vol": 11063930.0,
+   "volAvg5": 25868912,
+   "pos52": 55.1,
+   "bars": 71
+  },
+  {
+   "code": "AMZN",
+   "name": "亚马逊",
+   "enName": "Amazon.Com, Inc.",
+   "price": 274.04,
+   "prev": 274.21,
+   "chg": -0.17,
+   "chgPct": -0.06,
+   "hi52": 287.2,
+   "lo52": 196.0,
+   "pe": 38.22,
+   "mktCap": 29632.32421,
+   "ma5": 272.79,
+   "ma20": 260.69,
+   "ma60": 257.78,
+   "vol": 21317337.0,
+   "volAvg5": 41740907,
+   "pos52": 85.6,
+   "bars": 71
+  }
+ ],
+ "calendar": [
+  {
+   "date": "2027-01-01",
+   "md": "1/1",
+   "weekday": "周五",
+   "tz": "美东",
+   "us": "美东 1/1（周五）全天休市",
+   "hk": "香港 1/1 22:30 – 1/2 05:00 无美股交易",
+   "usChip": "美东 1/1 全天休市",
+   "hkChip": "香港 1/1 22:30 – 1/2 05:00 无美股交易",
+   "title": "元旦休市",
+   "desc": "美股全天休市，无交易。",
+   "source": "NYSE 假日表"
+  },
+  {
+   "date": "2027-01-27",
+   "md": "1/27",
+   "weekday": "周三",
+   "tz": "美东",
+   "us": "美东 1/27（周三）14:00 公布利率决议（14:30 记者会）",
+   "hk": "香港 1/28（周四）03:00 决议 · 03:30 记者会",
+   "usChip": "美东 1/27 14:00 决议 · 14:30 记者会",
+   "hkChip": "香港 1/28 03:00 决议 · 03:30 记者会",
+   "title": "2027 年首次 FOMC",
+   "desc": "美联储 1 月 26–27 日议息，27 日公布利率决议。CME 数据显示 1 月加息 25 个基点概率约 85%。",
+   "source": "美联储官网、CME FedWatch"
+  },
+  {
+   "date": "2027-03-17",
+   "md": "3/17",
+   "weekday": "周三",
+   "tz": "美东",
+   "us": "美东 3/17（周三）14:00 公布利率决议（14:30 记者会）",
+   "hk": "香港 3/18（周四）02:00 决议 · 02:30 记者会",
+   "usChip": "美东 3/17 14:00 决议 · 14:30 记者会",
+   "hkChip": "香港 3/18 02:00 决议 · 02:30 记者会",
+   "title": "FOMC 第二次会议",
+   "desc": "美联储 3 月 16–17 日议息，17 日公布利率决议；此前 CME 数据显示 3 月再加约 60% 概率。",
+   "source": "美联储官网、CME FedWatch"
+  }
+ ],
+ "news": [
+  {
+   "title": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
+   "url": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
+   "ts": "Mon, 28 Dec 2026 22:49:48 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
+   "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
+   "ts": "Tue, 29 Dec 2026 01:13:25 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "The Iran war tested crypto. Here&apos;s how Dubai and bitcoin fared",
+   "url": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html",
+   "ts": "Tue, 29 Dec 2026 00:21:14 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "The housing market is still struggling, but prices keep rising. Here&apos;s why",
+   "url": "https://www.cnbc.com/2026/12/28/the-housing-market-is-still-struggling-but-prices-keep-rising-heres-why.html",
+   "ts": "Mon, 28 Dec 2026 19:56:55 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "The Federal Reserve is the &apos;most dangerous enemy&apos; of the U.S., Trump says, calling for lower rates",
+   "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+   "ts": "Mon, 28 Dec 2026 14:33:25 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "U.S. investors double down on domestic prediction markets after regulatory losses in India",
+   "url": "https://www.cnbc.com/2026/12/28/india-online-gaming-ban-us-prediction-markets-investors.html",
+   "ts": "Mon, 28 Dec 2026 22:02:35 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
+   "url": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
+   "ts": "Mon, 28 Dec 2026 19:49:20 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "How the world’s super rich are investing in 2027 — and what they’re avoiding",
+   "url": "https://www.cnbc.com/2026/12/28/billionaire-investing-2027.html",
+   "ts": "Mon, 28 Dec 2026 06:00:01 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "China&apos;s lookalike cars are forcing Western automakers into a fight on two fronts",
+   "url": "https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html",
+   "ts": "Sun, 27 Dec 2026 06:00:01 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+   "url": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+   "ts": "Mon, 28 Dec 2026 13:00:41 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds",
+   "url": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html",
+   "ts": "Mon, 28 Dec 2026 17:16:45 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Nvidia may be a coiled spring. Here&apos;s how Mike Khouw is trading it",
+   "url": "https://www.cnbc.com/2026/12/28/nvidia-may-be-a-coiled-spring-heres-how-mike-khouw-is-trading-it.html",
+   "ts": "Mon, 28 Dec 2026 16:59:21 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Trump says he will let export control bill become law without his signature",
+   "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+   "ts": "Mon, 28 Dec 2026 14:21:13 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
+   "url": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
+   "ts": "Mon, 28 Dec 2026 17:31:11 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026",
+   "url": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
+   "ts": "Mon, 28 Dec 2026 03:51:54 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+   "ts": "Wed, 23 Dec 2026 15:16:06 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "Japan’s megabanks are betting billions on India’s credit boom",
+   "url": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
+   "ts": "Mon, 28 Dec 2026 02:01:54 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "China&apos;s record-low bond yields are stoking worries of a Japan-style stagnation",
+   "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+   "ts": "Tue, 22 Dec 2026 02:48:32 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
+   "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+   "ts": "Fri, 18 Dec 2026 03:58:03 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
+   "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+   "ts": "Thu, 17 Dec 2026 15:09:51 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse",
+   "url": "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html",
+   "ts": "Thu, 17 Dec 2026 08:56:23 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "Singapore non-oil exports growth plunges in November, missing expectations by a wide margin",
+   "url": "https://www.cnbc.com/2026/12/17/singapore-nodx-exports-trade.html",
+   "ts": "Thu, 17 Dec 2026 03:52:12 GMT",
+   "source": "CNBC Markets"
+  },
+  {
+   "title": "中信建投期货：12月29日黑色系早报",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexs1315289.shtml",
+   "ts": 1798507492,
+   "source": "新浪财经"
+  },
+  {
+   "title": "中信建投期货：12月29日能化早报",
+   "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-29/doc-inkfuexm4786418.shtml",
+   "ts": 1798507456,
+   "source": "新浪财经"
+  },
+  {
+   "title": "湾区发展11月广深高速公路路费收入约2.07亿元",
+   "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-29/doc-inkfuexn9839455.shtml",
+   "ts": 1798507339,
+   "source": "新浪财经"
+  },
+  {
+   "title": "美国航空暂停飞往古巴航班，直至1月1日",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfuexm4782635.shtml",
+   "ts": 1798507222,
+   "source": "新浪财经"
+  },
+  {
+   "title": "快讯：恒指高开0.75% 恒科指涨1.03% 科网股普涨 AI应用股活跃 瑶芯微上市首日高开100%",
+   "url": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-29/doc-inkfuexs1312988.shtml",
+   "ts": 1798507200,
+   "source": "新浪财经"
+  },
+  {
+   "title": "中国三迪公布于12月29日上午起短暂停牌",
+   "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-29/doc-inkfuexn9837158.shtml",
+   "ts": 1798507196,
+   "source": "新浪财经"
+  },
+  {
+   "title": "喆丽控股公布于12月29日上午起短暂停牌",
+   "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-29/doc-inkfuexq5683436.shtml",
+   "ts": 1798507148,
+   "source": "新浪财经"
+  },
+  {
+   "title": "中关村科技租赁与浙江瀚普智慧科技订立融资租赁协议",
+   "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-29/doc-inkfuexm4780122.shtml",
+   "ts": 1798507088,
+   "source": "新浪财经"
+  },
+  {
+   "title": "美丽田园医疗健康附属公司认购2.7亿元理财产品",
+   "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-29/doc-inkfuexq5680934.shtml",
+   "ts": 1798507021,
+   "source": "新浪财经"
+  },
+  {
+   "title": "瑞浦兰钧公布完成H股全流通",
+   "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-29/doc-inkfuexn9832917.shtml",
+   "ts": 1798506982,
+   "source": "新浪财经"
+  },
+  {
+   "title": "瑶芯微：香港公开发售获3370.85倍认购 每股定价26.4港元",
+   "url": "https://finance.sina.com.cn/stock/hkstock/ggipo/2026-12-29/doc-inkfuexs1305515.shtml",
+   "ts": 1798506932,
+   "source": "新浪财经"
+  },
+  {
+   "title": "易华录（300212）投资者索赔案再提交法院立案",
+   "url": "https://finance.sina.com.cn/stock/gmwq/rightscase/2026-12-29/doc-inkfuexm4777420.shtml",
+   "ts": 1798506926,
+   "source": "新浪财经"
+  },
+  {
+   "title": "高鸿股份（000851）股民索赔再提交法院立案，证通电子（002197）索赔案已有胜诉继续推进",
+   "url": "https://finance.sina.com.cn/stock/gmwq/rightscase/2026-12-29/doc-inkfuexs1305347.shtml",
+   "ts": 1798506852,
+   "source": "新浪财经"
+  },
+  {
+   "title": "中信里昂：海天味业维持“优于大市”评级 目标价40港元",
+   "url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-29/doc-inkfuexn9830741.shtml",
+   "ts": 1798506814,
+   "source": "新浪财经"
+  }
+ ],
+ "sources": [
+  "腾讯自选股",
+  "CNBC",
+  "美国财政部",
+  "Alternative.me",
+  "富途牛牛",
+  "FRED"
+ ]
+}
