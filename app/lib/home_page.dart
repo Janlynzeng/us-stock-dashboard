@@ -1906,7 +1906,7 @@ class _StockCardState extends State<_StockCard> with SingleTickerProviderStateMi
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
                             alignment: Alignment.centerLeft,
-                            child: Text(widget.name, style: serif(21, w: FontWeight.w700, h: 1.2), maxLines: 1),
+                            child: Text(widget.name, style: serif(16.5, w: FontWeight.w700, h: 1.25), maxLines: 1),
                           ),
                         ),
                         const SizedBox(width: 5),
@@ -1915,11 +1915,11 @@ class _StockCardState extends State<_StockCard> with SingleTickerProviderStateMi
                         else ...[
                           Text(
                             '\$${fmtNum(widget.price)}',
-                            style: sans(18, w: FontWeight.w700, h: 1.1, ls: -0.3).copyWith(fontFeatures: tnum),
+                            style: sans(13.5, w: FontWeight.w700, h: 1.15).copyWith(fontFeatures: tnum),
                           ),
                           if (chgTxt.isNotEmpty) ...[
                             const SizedBox(width: 4),
-                            Text(chgTxt, style: sans(12, w: FontWeight.w600, color: col).copyWith(fontFeatures: tnum)),
+                            Text(chgTxt, style: sans(13.5, w: FontWeight.w600, color: col, h: 1.15).copyWith(fontFeatures: tnum)),
                           ],
                           const SizedBox(width: 4),
                           Container(
@@ -1927,7 +1927,7 @@ class _StockCardState extends State<_StockCard> with SingleTickerProviderStateMi
                             decoration: BoxDecoration(color: chipBg, borderRadius: BorderRadius.circular(5)),
                             child: Text(
                               fmtPct(pct),
-                              style: sans(10.5, w: FontWeight.w700, color: Colors.white, h: 1.2).copyWith(fontFeatures: tnum),
+                              style: sans(13.5, w: FontWeight.w700, color: Colors.white, h: 1.15).copyWith(fontFeatures: tnum),
                             ),
                           ),
                         ],
@@ -1935,27 +1935,13 @@ class _StockCardState extends State<_StockCard> with SingleTickerProviderStateMi
                           animation: _ctrl,
                           builder: (_, __) => Transform.rotate(
                             angle: _ctrl.value * 3.141592653589793,
-                            child: const Icon(Icons.keyboard_arrow_down, size: 17, color: C.inkLight),
+                            child: const Icon(Icons.keyboard_arrow_down, size: 16, color: C.inkLight),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 2),
-                    Row(
-                      children: [
-                        Text(widget.code, style: mono(11.5, color: C.inkLight)),
-                        if (widget.isLocal) Text(' · 本机', style: sans(10.5, color: C.inkLight)),
-                        const Spacer(),
-                        InkWell(
-                          borderRadius: BorderRadius.circular(6),
-                          onTap: widget.onRemove,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                            child: Text('删除', style: sans(11.5, color: C.inkLight)),
-                          ),
-                        ),
-                      ],
-                    ),
+                    const SizedBox(height: 1),
+                    Text(widget.code, style: mono(14, w: FontWeight.w600, color: C.inkSec, h: 1.2)),
                   ],
                 ),
               ),
