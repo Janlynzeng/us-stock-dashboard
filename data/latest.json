@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T10:04:08+08:00",
+ "generatedAt": "2026-12-29T10:05:52+08:00",
  "marketDate": "2026-12-28",
  "indices": [
   {
@@ -62,30 +62,30 @@
    "value": 0.19
   },
   "dxy": {
-   "value": 106.359,
-   "chg": -0.041,
-   "chgPct": -0.04,
+   "value": 106.365,
+   "chg": -0.035,
+   "chgPct": -0.03,
    "decimals": 3,
    "name": "ICE U.S. Dollar Index"
   },
   "wti": {
-   "value": 80.57,
-   "chg": 0.68,
-   "chgPct": 0.85,
+   "value": 80.53,
+   "chg": 0.64,
+   "chgPct": 0.8,
    "decimals": 2,
    "name": "WTI Crude (Feb'27)"
   },
   "gold": {
-   "value": 3613.9,
-   "chg": 10.8,
-   "chgPct": 0.3,
+   "value": 3617.1,
+   "chg": 14.0,
+   "chgPct": 0.39,
    "decimals": 2,
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 48844.73,
-   "chg": 219.4,
-   "chgPct": 0.45,
+   "value": 48839.3,
+   "chg": 213.97,
+   "chgPct": 0.44,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -236,7 +236,7 @@
    "newsTitle": "美法官下令关闭马斯克和特斯拉证券欺诈案和解基金，已赔偿投资者4153万美元"
   }
  ],
- "hotAt": "2026-12-29T10:04:08+08:00",
+ "hotAt": "2026-12-29T10:05:52+08:00",
  "watchlist": [
   {
    "code": "AAPL",
