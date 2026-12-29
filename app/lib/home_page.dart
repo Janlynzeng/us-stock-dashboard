@@ -1608,6 +1608,68 @@ class _Module4State extends State<_Module4> {
   final _ctrl = TextEditingController();
   final Map<String, GlobalKey> _stockKeys = {};
   final Set<String> _openStocks = {};
+  bool _editing = false;
+
+  void _setEditing(bool v) {
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _editing = v;
+      if (v) _openStocks.clear();
+    });
+  }
+
+  Widget _pillBtn(String text, {VoidCallback? onTap, bool filled = false}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        decoration: BoxDecoration(
+          color: filled ? C.accent : C.bgSec,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Text(text, style: sans(13, w: FontWeight.w700, color: filled ? Colors.white : C.inkSec)),
+      ),
+    );
+  }
+
+  Widget _inputRow() {
+    return Row(
+      key: const ValueKey('inputRow'),
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          child: TextField(
+            controller: _ctrl,
+            textCapitalization: TextCapitalization.characters,
+            onSubmitted: (_) => _add(),
+            style: sans(14),
+            decoration: InputDecoration(
+              isDense: true,
+              hintText: '加一只美股：输入代码，如 GOOG',
+              hintStyle: sans(13, color: C.inkLight),
+              contentPadding: const EdgeInsets.only(bottom: 7),
+              enabledBorder: const UnderlineInputBorder(borderSide: BorderSide(color: C.border)),
+              focusedBorder: const UnderlineInputBorder(borderSide: BorderSide(color: C.accent, width: 1.5)),
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        _pillBtn('添加', onTap: widget.busy ? null : _add, filled: true),
+        const SizedBox(width: 6),
+        _pillBtn('编辑', onTap: () => _setEditing(true)),
+      ],
+    );
+  }
+
+  Widget _doneRow() {
+    return Row(
+      key: const ValueKey('doneRow'),
+      children: [
+        const Spacer(),
+        _pillBtn('完成', onTap: () => _setEditing(false), filled: true),
+      ],
+    );
+  }
 
   @override
   void dispose() {
@@ -1648,44 +1710,15 @@ class _Module4State extends State<_Module4> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: TextField(
-                controller: _ctrl,
-                textCapitalization: TextCapitalization.characters,
-                onSubmitted: (_) => _add(),
-                style: sans(14),
-                decoration: InputDecoration(
-                  isDense: true,
-                  hintText: '加一只美股：输入代码，如 GOOG',
-                  hintStyle: sans(13, color: C.inkLight),
-                  filled: true,
-                  fillColor: C.card,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: C.border)),
-                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: C.accent)),
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: C.accent, foregroundColor: Colors.white, elevation: 0,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-              ),
-              onPressed: widget.busy ? null : _add,
-              child: Text(widget.busy ? '…' : '添加', style: sans(13.5, w: FontWeight.w600, color: Colors.white)),
-            ),
-            if (widget.isCustom) ...[
-              const SizedBox(width: 6),
-              TextButton(
-                onPressed: widget.onReset,
-                child: Text('恢复默认', style: sans(12, color: C.inkSec)),
-              ),
-            ],
-          ],
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 220),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          layoutBuilder: (current, previous) => Stack(
+            alignment: Alignment.centerLeft,
+            children: [...previous, if (current != null) current],
+          ),
+          child: _editing ? _doneRow() : _inputRow(),
         ),
         if (widget.msg != null)
           Padding(
@@ -1706,6 +1739,7 @@ class _Module4State extends State<_Module4> {
             price: w['price'] as num?,
             chg: w['chg'] as num?,
             chgPct: w['chgPct'] as num?,
+            editing: _editing,
             expanded: _openStocks.contains(code),
             onToggle: () => _toggleStock(code),
             onRemove: () => widget.onRemove(code),
@@ -1820,13 +1854,14 @@ class _StockCard extends StatefulWidget {
   final num? price;
   final num? chg;
   final num? chgPct;
+  final bool editing;
   final VoidCallback onToggle;
   final VoidCallback onRemove;
   final Widget? body;
   const _StockCard({
     super.key, required this.code, required this.name, required this.isLocal, required this.pending,
-    required this.expanded, required this.price, this.chg, this.chgPct, required this.onToggle,
-    required this.onRemove, this.body,
+    required this.expanded, required this.price, this.chg, this.chgPct, this.editing = false,
+    required this.onToggle, required this.onRemove, this.body,
   });
 
   @override
@@ -1893,7 +1928,7 @@ class _StockCardState extends State<_StockCard> with SingleTickerProviderStateMi
             // 必须是透明：不透明的 Material 会把外层 Container 圆角边框的弧线盖掉（看起来像角被裁了）
             type: MaterialType.transparency,
             child: InkWell(
-              onTap: widget.onToggle,
+              onTap: widget.editing ? null : widget.onToggle,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(14, 12, 10, 8),
                 child: Column(
@@ -1911,33 +1946,69 @@ class _StockCardState extends State<_StockCard> with SingleTickerProviderStateMi
                           ),
                         ),
                         const SizedBox(width: 5),
-                        if (widget.pending)
-                          Text('加载中…', style: sans(12, color: C.inkLight))
-                        else ...[
-                          Text(
-                            '\$${fmtNum(widget.price)}',
-                            style: sans(13.5, w: FontWeight.w700, h: 1.15).copyWith(fontFeatures: tnum),
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 240),
+                          switchInCurve: Curves.easeOutCubic,
+                          switchOutCurve: Curves.easeInCubic,
+                          layoutBuilder: (current, previous) => Stack(
+                            alignment: Alignment.centerRight,
+                            children: [...previous, if (current != null) current],
                           ),
-                          if (chgTxt.isNotEmpty) ...[
-                            const SizedBox(width: 4),
-                            Text(chgTxt, style: sans(13.5, w: FontWeight.w600, color: col, h: 1.15).copyWith(fontFeatures: tnum)),
-                          ],
-                          const SizedBox(width: 4),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                            decoration: BoxDecoration(color: chipBg, borderRadius: BorderRadius.circular(5)),
-                            child: Text(
-                              fmtPct(pct),
-                              style: sans(13.5, w: FontWeight.w700, color: Colors.white, h: 1.15).copyWith(fontFeatures: tnum),
+                          transitionBuilder: (child, anim) => FadeTransition(
+                            opacity: anim,
+                            child: ScaleTransition(
+                              scale: Tween<double>(begin: 0.85, end: 1).animate(anim),
+                              child: child,
                             ),
                           ),
-                        ],
-                        AnimatedBuilder(
-                          animation: _ctrl,
-                          builder: (_, __) => Transform.rotate(
-                            angle: _ctrl.value * 3.141592653589793,
-                            child: const Icon(Icons.keyboard_arrow_down, size: 16, color: C.inkLight),
-                          ),
+                          child: widget.editing
+                              ? GestureDetector(
+                                  key: const ValueKey('editX'),
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: widget.onRemove,
+                                  child: Container(
+                                    width: 28,
+                                    height: 28,
+                                    alignment: Alignment.center,
+                                    decoration: const BoxDecoration(color: Color(0xFFFAEEF1), shape: BoxShape.circle),
+                                    child: const Icon(Icons.close, size: 16, color: C.accent),
+                                  ),
+                                )
+                              : Row(
+                                  key: const ValueKey('priceRow'),
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    if (widget.pending)
+                                      Text('加载中…', style: sans(12, color: C.inkLight))
+                                    else ...[
+                                      Text(
+                                        '\$${fmtNum(widget.price)}',
+                                        style: sans(13.5, w: FontWeight.w700, h: 1.15).copyWith(fontFeatures: tnum),
+                                      ),
+                                      if (chgTxt.isNotEmpty) ...[
+                                        const SizedBox(width: 4),
+                                        Text(chgTxt, style: sans(13.5, w: FontWeight.w600, color: col, h: 1.15).copyWith(fontFeatures: tnum)),
+                                      ],
+                                      const SizedBox(width: 4),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                                        decoration: BoxDecoration(color: chipBg, borderRadius: BorderRadius.circular(5)),
+                                        child: Text(
+                                          fmtPct(pct),
+                                          style: sans(13.5, w: FontWeight.w700, color: Colors.white, h: 1.15).copyWith(fontFeatures: tnum),
+                                        ),
+                                      ),
+                                    ],
+                                    AnimatedBuilder(
+                                      animation: _ctrl,
+                                      builder: (_, __) => Transform.rotate(
+                                        angle: _ctrl.value * 3.141592653589793,
+                                        child: const Icon(Icons.keyboard_arrow_down, size: 16, color: C.inkLight),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                         ),
                       ],
                     ),
