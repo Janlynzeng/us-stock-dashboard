@@ -599,7 +599,7 @@ class _Header extends StatelessWidget {
       final dt = DateTime.tryParse(md);
       if (dt != null) {
         const wd = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
-        mdValue = '${dt.year}年${dt.month}月${dt.day}日（${wd[dt.weekday - 1]}）';
+        mdValue = '${dt.year}年${dt.month}月${dt.day}日 / ${wd[dt.weekday - 1]}';
       }
     }
     final gen = (data?['generatedAt'] as String?) ?? '';
@@ -658,19 +658,18 @@ class _Header extends StatelessWidget {
                 ),
               ),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Text(st.tag, style: sans(11, w: FontWeight.w700, color: C.accent, ls: 0.5)),
+                  Text(st.tag, style: sans(12, w: FontWeight.w700, color: C.accent, h: 1.2, ls: 0.5)),
                   const SizedBox(width: 8),
-                  Expanded(child: Text(st.value, style: sans(13, w: FontWeight.w700, color: C.accent))),
+                  Expanded(child: Text(st.value, style: sans(13, w: FontWeight.w700, color: C.accent, h: 1.2))),
                 ],
               ),
             ),
           ],
           const SizedBox(height: 5),
-          Text(foot, style: sans(10.5, color: C.inkLight, h: 1.5)),
-          if (st.detail.isNotEmpty) Text(st.detail, style: sans(10.5, color: C.inkLight, h: 1.5)),
+          Text(foot, style: sans(10.5, color: C.inkSec, h: 1.5)),
+          if (st.detail.isNotEmpty) Text(st.detail, style: sans(10.5, color: C.inkSec, h: 1.5)),
         ],
       ),
     );
