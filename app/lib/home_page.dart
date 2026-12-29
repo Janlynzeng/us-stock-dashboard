@@ -883,9 +883,9 @@ class _ChatMenuState extends State<_ChatMenu> with SingleTickerProviderStateMixi
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: C.accent,
+          color: C.ink,
           borderRadius: BorderRadius.circular(12),
-          boxShadow: const [BoxShadow(color: Color(0x408B1D3D), blurRadius: 16, offset: Offset(0, 6))],
+          boxShadow: const [BoxShadow(color: Color(0x401A1A2E), blurRadius: 16, offset: Offset(0, 6))],
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
