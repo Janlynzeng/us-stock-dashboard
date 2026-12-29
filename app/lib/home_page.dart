@@ -605,53 +605,72 @@ class _Header extends StatelessWidget {
     final gen = (data?['generatedAt'] as String?) ?? '';
     final mdRaw = md ?? '';
     final cutoff = mdRaw.length >= 10 ? '${mdRaw.substring(5, 7)}-${mdRaw.substring(8, 10)}' : '';
-    // 顶栏动态状态：下一期什么时候更新 / 云端采集中 / 休市 / 失败（含收盘时间）
-    final statusLine = updateStatusLine(data: data, status: status, nowHkt: DateTime.now());
     String upd = '更新于 —';
     if (gen.length >= 16) {
       upd = '更新于 ${gen.substring(0, 10)} ${gen.substring(11, 16)}';
     }
+    final st = updateStatus(data: data, status: status, nowHkt: DateTime.now());
+    final foot = '$upd · 数据截至 $cutoff 收盘${offline ? ' · 当前离线（用缓存）' : ''}';
+
     return Container(
       decoration: const BoxDecoration(
         color: C.bg,
         border: Border(bottom: BorderSide(color: C.borderDark)),
       ),
-      padding: const EdgeInsets.fromLTRB(16, 10, 10, 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: const EdgeInsets.fromLTRB(16, 8, 10, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(8)),
-            child: Text('M', style: serif(18, w: FontWeight.w900, color: Colors.white)),
+          Container(height: 2, color: C.ink),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const SizedBox(height: 6),
+                    Text('最近交易日', style: sans(10, w: FontWeight.w600, color: C.inkLight, ls: 1.3)),
+                    const SizedBox(height: 1),
+                    Text(mdValue, style: serif(21, w: FontWeight.w700, h: 1.3)),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: '设置',
+                onPressed: onSettings,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(Icons.settings_outlined, color: C.inkSec, size: 22),
+              ),
+            ],
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('最近交易日', style: sans(10.5, w: FontWeight.w500, color: C.inkLight, ls: 0.5)),
-                Text(mdValue, style: sans(15, w: FontWeight.w600, color: C.ink, h: 1.35)),
-                const SizedBox(height: 5),
-                Text(upd, style: sans(11.5, color: C.inkSec, h: 1.45)),
-                Text('数据截至 $cutoff 收盘${offline ? ' · 当前离线（用缓存）' : ''}', style: sans(11.5, color: C.inkSec, h: 1.45)),
-                if (statusLine.isNotEmpty)
-                  Text(statusLine, style: sans(11.5, color: C.inkSec, h: 1.45)),
-              ],
+          if (st.value.isNotEmpty) ...[
+            Container(
+              margin: const EdgeInsets.only(top: 4),
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              decoration: const BoxDecoration(
+                border: Border(
+                  top: BorderSide(color: C.border),
+                  bottom: BorderSide(color: C.border),
+                ),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Text(st.tag, style: sans(11, w: FontWeight.w700, color: C.accent, ls: 0.5)),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(st.value, style: sans(13, w: FontWeight.w700, color: C.accent))),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 4),
-          IconButton(
-            tooltip: '设置',
-            onPressed: onSettings,
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-            visualDensity: VisualDensity.compact,
-            icon: const Icon(Icons.settings_outlined, color: C.inkSec, size: 22),
-          ),
+          ],
+          const SizedBox(height: 5),
+          Text(foot, style: sans(10.5, color: C.inkLight, h: 1.5)),
+          if (st.detail.isNotEmpty) Text(st.detail, style: sans(10.5, color: C.inkLight, h: 1.5)),
         ],
       ),
     );

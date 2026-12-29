@@ -24,39 +24,39 @@ void main() {
     expect(ymd(lastClosedSession(hk(2026, 12, 29, 5, 30))), '2026-12-28');
   });
 
-  test('顶栏文案：已最新 → 下一期', () {
-    final data = {'marketDate': '2026-12-28'};
-    final line = updateStatusLine(data: data, status: {'state': 'done'}, nowHkt: hk(2026, 12, 29, 10));
-    expect(line, contains('下一期 12-30 06:30–10:30'));
-    expect(line, contains('美东 12-29 16:00 收盘'));
-    expect(line, contains('06:30–10:30 更新'));
+  test('顶栏状态：已最新 → 下一期', () {
+    final st = updateStatus(data: {'marketDate': '2026-12-28'}, status: {'state': 'done'}, nowHkt: hk(2026, 12, 29, 10));
+    expect(st.tag, '下一期');
+    expect(st.value, '12-30 06:30–10:30 更新');
+    expect(st.detail, contains('美东 12-29 16:00 收盘'));
+    expect(st.detail, contains('香港 12-30 05:00'));
   });
 
-  test('顶栏文案：云端采集中 / 失败', () {
-    final data = {'marketDate': '2026-12-28'};
-    final c = updateStatusLine(
-      data: data,
+  test('顶栏状态：云端采集中 / 失败', () {
+    final c = updateStatus(
+      data: {'marketDate': '2026-12-28'},
       status: {'state': 'collecting', 'startedAt': '2026-12-29T06:32:00+08:00'},
       nowHkt: hk(2026, 12, 29, 6, 36),
     );
-    expect(c, contains('云端采集中'));
-    expect(c, contains('06:32'));
-    expect(c, contains('4 分钟'));
-    final e = updateStatusLine(data: data, status: {'state': 'error'}, nowHkt: hk(2026, 12, 29, 7));
-    expect(e, contains('采集失败'));
-    expect(e, contains('12-28'));
+    expect(c.tag, '状态');
+    expect(c.value, contains('云端采集中'));
+    expect(c.value, contains('06:32'));
+    expect(c.value, contains('4 分钟'));
+    expect(c.detail, isEmpty);
+    final e = updateStatus(data: {'marketDate': '2026-12-28'}, status: {'state': 'error'}, nowHkt: hk(2026, 12, 29, 7));
+    expect(e.tag, '状态');
+    expect(e.value, contains('采集失败'));
+    expect(e.value, contains('12-28'));
   });
 
-  test('顶栏文案：美股交易中 / 今日休市 / 等今日更新', () {
-    // 香港 12-29 23:00 = 美东 12-29 10:00 → 交易中
-    final trading = updateStatusLine(data: {'marketDate': '2026-12-28'}, status: {'state': 'done'}, nowHkt: hk(2026, 12, 29, 23));
-    expect(trading, startsWith('美股交易中 · 下一期'));
-    // 香港 12-26 12:00 = 美东 12-25 23:00（圣诞休市），数据 12-24 已最新
-    final holiday = updateStatusLine(data: {'marketDate': '2026-12-24'}, status: {'state': 'done'}, nowHkt: hk(2026, 12, 26, 12));
-    expect(holiday, startsWith('今日休市 · 下一期 12-29 06:30–10:30'));
-    // 香港 12-29 05:20 = 美东 12-28 16:20（今天已收盘）但数据还是 12-24 → 等今日更新
-    final waiting = updateStatusLine(data: {'marketDate': '2026-12-24'}, status: {'state': 'done'}, nowHkt: hk(2026, 12, 29, 5, 20));
-    expect(waiting, startsWith('等今日更新：12-29 06:30–10:30'));
+  test('顶栏状态：美股交易中 / 今日休市 / 等今日更新', () {
+    final trading = updateStatus(data: {'marketDate': '2026-12-28'}, status: {'state': 'done'}, nowHkt: hk(2026, 12, 29, 23));
+    expect(trading.tag, '下一期');
+    expect(trading.value, '美股交易中 · 12-30 06:30–10:30 更新');
+    final holiday = updateStatus(data: {'marketDate': '2026-12-24'}, status: {'state': 'done'}, nowHkt: hk(2026, 12, 26, 12));
+    expect(holiday.value, '今日休市 · 12-29 06:30–10:30 更新');
+    final waiting = updateStatus(data: {'marketDate': '2026-12-24'}, status: {'state': 'done'}, nowHkt: hk(2026, 12, 29, 5, 20));
+    expect(waiting.value, '等今日更新 · 12-29 06:30–10:30');
   });
 
   test('statusUrlOf 派生同目录 status.json', () {
