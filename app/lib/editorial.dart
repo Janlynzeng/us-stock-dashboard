@@ -378,3 +378,21 @@ Future<bool?> probeThinking(String baseUrl, String apiKey, String model, bool th
   }
   return null;
 }
+
+/// 把 AI 点评的一段话拆成「开头事实 + 结论/机制/看什么」三段。
+/// 例：「标普500涨0.71%收7430.93。结论：…机制：…看什么：…」
+/// 返回 (lead, rows)；认不出标签时 rows 为空、lead 为整段。
+(String, List<MapEntry<String, String>>) splitNote(String text) {
+  final re = RegExp('(结论|机制|看什么)[：:]');
+  final ms = re.allMatches(text).toList();
+  if (ms.isEmpty) return (text.trim(), const <MapEntry<String, String>>[]);
+  final lead = text.substring(0, ms.first.start).trim();
+  final rows = <MapEntry<String, String>>[];
+  for (var i = 0; i < ms.length; i++) {
+    final m = ms[i];
+    final end = i + 1 < ms.length ? ms[i + 1].start : text.length;
+    final body = text.substring(m.end, end).trim();
+    if (body.isNotEmpty) rows.add(MapEntry(m.group(1)!, body));
+  }
+  return (lead, rows);
+}

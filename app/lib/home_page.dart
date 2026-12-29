@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ui' show FontFeature;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -1028,12 +1029,17 @@ class _Module1 extends StatelessWidget {
         const _SubTitle('三大指数'),
         ...indices.map((ix) {
           final c = chgColor(ix['chgPct'] as num?);
+          final chg = ix['chg'] as num?;
+          final chgTxt = chg == null ? '' : '${chg >= 0 ? '+' : ''}${chg.toStringAsFixed(2)}';
+          final pctTxt = fmtPct(ix['chgPct'] as num?);
+          final chgAll = [chgTxt, pctTxt == '—' ? '' : pctTxt].where((s) => s.isNotEmpty).join('  ');
+          final note = notes[ix['id']]?.toString() ?? '';
           return Container(
             margin: const EdgeInsets.only(bottom: 10),
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 13, 16, 14),
             decoration: BoxDecoration(
-              color: C.bg,
-              borderRadius: BorderRadius.circular(8),
+              color: C.card,
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(color: C.border),
             ),
             child: Column(
@@ -1043,18 +1049,32 @@ class _Module1 extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.baseline,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
-                    Text(ix['name'] ?? '', style: sans(12, w: FontWeight.w600, color: C.inkSec)),
+                    Text(ix['name'] ?? '', style: sans(13, w: FontWeight.w600)),
                     const SizedBox(width: 6),
                     Text(ix['en'] ?? '', style: sans(11, color: C.inkLight)),
                   ],
                 ),
-                const SizedBox(height: 6),
-                Text(fmtNum(ix['value'] as num?), style: mono(26, w: FontWeight.w600, h: 1.0)),
-                const SizedBox(height: 5),
-                Text(fmtPct(ix['chgPct'] as num?), style: mono(14, w: FontWeight.w600, color: c)),
-                if (notes[ix['id']] != null) ...[
-                  const SizedBox(height: 9),
-                  Text(notes[ix['id']].toString(), style: sans(12.5, color: C.inkSec, h: 1.55)),
+                const SizedBox(height: 4),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Text(
+                      fmtNum(ix['value'] as num?),
+                      style: sans(27, w: FontWeight.w700, h: 1.15, ls: -0.5)
+                          .copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      chgAll,
+                      style: sans(13.5, w: FontWeight.w600, color: c)
+                          .copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                    ),
+                  ],
+                ),
+                if (note.isNotEmpty) ...[
+                  const SizedBox(height: 11),
+                  _NoteBlock(note: note),
                 ],
               ],
             ),
@@ -1087,22 +1107,22 @@ class _Module1 extends StatelessWidget {
             explain: (ed?['fngNote'] ?? '').toString(),
           ),
         if (ed?['sentimentSummary'] != null) ...[
-          const SizedBox(height: 14),
           Container(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-            decoration: BoxDecoration(
-              color: C.bgSec,
-              border: const Border(left: BorderSide(color: C.accent, width: 4)),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: RichText(
-              text: TextSpan(
-                style: sans(14, h: 1.75, color: C.ink),
-                children: [
-                  TextSpan(text: '情绪总结：', style: sans(14, w: FontWeight.w700, color: C.accent)),
-                  TextSpan(text: ed!['sentimentSummary'].toString()),
-                ],
+            margin: const EdgeInsets.only(top: 12),
+            padding: const EdgeInsets.fromLTRB(2, 11, 2, 12),
+            decoration: const BoxDecoration(
+              border: Border(
+                top: BorderSide(color: C.ink, width: 2),
+                bottom: BorderSide(color: C.border),
               ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('情绪总结', style: sans(10.5, w: FontWeight.w700, color: C.accent, ls: 1.4)),
+                const SizedBox(height: 6),
+                Text(ed!['sentimentSummary'].toString(), style: serif(15, w: FontWeight.w500, h: 1.8)),
+              ],
             ),
           ),
         ],
@@ -1129,15 +1149,19 @@ class _SentimentCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: C.bg, borderRadius: BorderRadius.circular(8), border: Border.all(color: C.border)),
+      padding: const EdgeInsets.fromLTRB(16, 13, 16, 14),
+      decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(10), border: Border.all(color: C.border)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Expanded(child: Text(label, style: sans(13, w: FontWeight.w600))),
-              Text(value, style: mono(23, w: FontWeight.w700, color: valueColor)),
+              Text(
+                value,
+                style: sans(24, w: FontWeight.w700, ls: -0.4, color: valueColor)
+                    .copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+              ),
             ],
           ),
           Text(hint, style: sans(11, color: C.inkLight)),
@@ -1174,9 +1198,61 @@ class _SentimentCard extends StatelessWidget {
             children: labels.map((t) => Text(t, style: sans(9.5, color: C.inkLight))).toList(),
           ),
           if (explain.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Text(explain, style: sans(12.5, color: C.inkSec, h: 1.6)),
+            const SizedBox(height: 11),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 11),
+              decoration: BoxDecoration(color: C.bgSec, borderRadius: BorderRadius.circular(8)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('怎么读', style: sans(10.5, w: FontWeight.w700, color: C.accent, ls: 1.0)),
+                  const SizedBox(height: 4),
+                  Text(explain, style: sans(12.5, h: 1.7)),
+                ],
+              ),
+            ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// C 方案：米色解读块 ——「怎么看」+ 把点评拆成 结论 / 机制 / 看什么 三行（拆不出来就整段显示）
+class _NoteBlock extends StatelessWidget {
+  final String note;
+  const _NoteBlock({required this.note});
+
+  @override
+  Widget build(BuildContext context) {
+    final (lead, rows) = splitNote(note);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 11),
+      decoration: BoxDecoration(color: C.bgSec, borderRadius: BorderRadius.circular(8)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('怎么看', style: sans(10.5, w: FontWeight.w700, color: C.accent, ls: 1.0)),
+          const SizedBox(height: 4),
+          if (lead.isNotEmpty) ...[
+            Text(lead, style: sans(12.5, w: FontWeight.w500, h: 1.7)),
+            if (rows.isNotEmpty) const SizedBox(height: 6),
+          ],
+          ...rows.map((r) => Padding(
+                padding: const EdgeInsets.only(bottom: 5),
+                child: Text.rich(
+                  TextSpan(
+                    style: sans(12.5, h: 1.7),
+                    children: [
+                      TextSpan(text: r.key, style: sans(11, w: FontWeight.w700, color: C.accent)),
+                      const WidgetSpan(child: SizedBox(width: 5)),
+                      TextSpan(text: r.value),
+                    ],
+                  ),
+                ),
+              )),
         ],
       ),
     );
