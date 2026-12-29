@@ -309,6 +309,45 @@ class HomePageState extends State<HomePage> {
       numberIssues = res.numberIssues;
     });
     await Store.setCachedEditorial(dateKey, jsonEncode(res.data));
+    if (res.numberIssues.isNotEmpty && mounted) {
+      await _showNumberIssueDialog(res.numberIssues);
+    }
+  }
+
+  /// 点评里有「快照里没有的数字」→ 顶部弹窗提醒，可一键重新生成
+  Future<void> _showNumberIssueDialog(List<String> issues) async {
+    if (!mounted) return;
+    final again = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: C.card,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        titlePadding: const EdgeInsets.fromLTRB(20, 18, 20, 4),
+        contentPadding: const EdgeInsets.fromLTRB(20, 6, 20, 8),
+        title: Text('点评里有 ${issues.length} 个数字对不上', style: serif(17, w: FontWeight.w700)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('这些数字没在今天的快照里出现，可能是 AI 写错了或者编的：', style: sans(13, color: C.inkSec, h: 1.6)),
+            const SizedBox(height: 8),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(color: C.bgSec, borderRadius: BorderRadius.circular(8)),
+              child: Text(issues.take(12).join('、'), style: mono(12.5, w: FontWeight.w600, color: C.accent, h: 1.5)),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text('知道了', style: sans(13, color: C.inkSec))),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text('重新生成', style: sans(13, w: FontWeight.w600, color: C.accent))),
+        ],
+      ),
+    );
+    if (again == true && mounted) {
+      await generate();
+    }
   }
 
   bool _menuOpen = false;
@@ -517,7 +556,6 @@ class HomePageState extends State<HomePage> {
                             title: '核心指标仪表盘',
                             child: _Module6(data: d, ed: ed),
                           ),
-                          if (numberIssues.isNotEmpty) _IssueBanner(issues: numberIssues),
                           _EditorialStatus(edError: edError, edBusy: edBusy, isSample: edIsSample),
                           _Footer(data: d),
                         ],
@@ -2362,21 +2400,6 @@ class _MetricCard extends StatelessWidget {
 }
 
 // ---------- 其他 ----------
-class _IssueBanner extends StatelessWidget {
-  final List<String> issues;
-  const _IssueBanner({required this.issues});
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: const Color(0xFFFDF1F1), borderRadius: BorderRadius.circular(8), border: Border.all(color: const Color(0xFFE7C0C0))),
-      child: Text('⚠ 点评里有 ${issues.length} 个数字没在数据快照里出现（可能编造）：${issues.take(6).join('、')}。建议点设置里「重新生成今日点评」。',
-          style: sans(12, color: const Color(0xFFA04040), h: 1.6)),
-    );
-  }
-}
-
 class _EditorialStatus extends StatelessWidget {
   final String? edError;
   final bool edBusy;
