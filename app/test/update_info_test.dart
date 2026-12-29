@@ -29,7 +29,7 @@ void main() {
     final line = updateStatusLine(data: data, status: {'state': 'done'}, nowHkt: hk(2026, 12, 29, 10));
     expect(line, contains('下一期 12-30 06:30–10:30'));
     expect(line, contains('美东 12-29 16:00 收盘'));
-    expect(line, contains('香港 12-30 05:00')); // 冬令时
+    expect(line, contains('06:30–10:30 更新'));
   });
 
   test('顶栏文案：云端采集中 / 失败', () {

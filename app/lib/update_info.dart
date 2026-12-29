@@ -99,11 +99,10 @@ String updateStatusLine({
   // 下一期 = 数据日之后的第一个交易日
   final nextSession = nextTradingDay(dataDate);
   final windowDay = nextSession.add(const Duration(days: 1)); // 报告在美股收盘后的香港次日早上出来
-  final hkClose = usCloseHourHk(nextSession);
 
   if (ymd(dataDate) == ymd(lastClosed)) {
     // 已是最新
-    final nextTxt = '下一期 ${mdText(windowDay)} 06:30–10:30 更新（美东 ${mdText(nextSession)} 16:00 收盘 ＝ 香港 ${mdText(windowDay)} $hkClose）';
+    final nextTxt = '下一期 ${mdText(windowDay)} 06:30–10:30 更新（美东 ${mdText(nextSession)} 16:00 收盘）';
     if (isTradingDay(etToday) && et.hour < 16) {
       return '美股交易中 · $nextTxt';
     }
@@ -114,5 +113,5 @@ String updateStatusLine({
   }
 
   // 数据还没到（今日已收盘或昨天该出的还没出）
-  return '等今日更新：${mdText(windowDay)} 06:30–10:30 更新（美东 ${mdText(nextSession)} 16:00 收盘 ＝ 香港 ${mdText(windowDay)} $hkClose）';
+  return '等今日更新：${mdText(windowDay)} 06:30–10:30 更新（美东 ${mdText(nextSession)} 16:00 收盘）';
 }
