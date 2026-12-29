@@ -1110,26 +1110,32 @@ class _Module1 extends StatelessWidget {
         const _SubTitle('市场情绪'),
         _SentimentCard(
           label: 'VIX 恐慌指数',
-          hint: '（越低，市场越"不怕"）',
+          hint: '（低＝平静，高＝恐慌）',
           value: vix['value'] == null ? '—' : (vix['value'] as num).toStringAsFixed(2),
-          valueColor: (vix['value'] as num? ?? 20) >= 20 ? C.up : C.down,
+          valueColor: vix['value'] == null
+              ? C.inkLight
+              : ((vix['value'] as num) < 20
+                  ? C.down
+                  : ((vix['value'] as num) < 25 ? const Color(0xFFE8A33D) : C.up)),
           change: fmtPct(vix['chgPct'] as num?),
           changeColor: chgColor(vix['chgPct'] as num?),
           pointer: (((vix['value'] as num? ?? 15) - 10) / 20).clamp(0.0, 1.0).toDouble(),
-          labels: const ['恐慌', '中性', '麻木'],
+          ticks: const ['10', '20', '30'],
+          labels: const ['平静', '中性', '恐慌'],
           explain: ed?['vixNote'],
         ),
         const SizedBox(height: 12),
         if (fng != null)
           _SentimentCard(
             label: '加密恐惧贪婪',
-            hint: '（CMC，0=极度恐惧）',
+            hint: '（0＝极度恐惧，100＝极度贪婪）',
             value: '${fng['value']}',
             valueColor: C.accent,
             change: fng['prev'] != null ? '前值 ${fng['prev']}' : '',
             changeColor: C.inkLight,
             pointer: ((fng['value'] as num) / 100).clamp(0.0, 1.0).toDouble(),
-            labels: const ['极度恐惧', '恐惧', '中性', '贪婪', '极度贪婪'],
+            ticks: const ['0', '50', '100'],
+            labels: const ['极度恐惧', '中性', '极度贪婪'],
             explain: ed?['fngNote'],
           ),
         if (ed?['sentimentSummary'] != null) ...[
@@ -1165,11 +1171,13 @@ class _SentimentCard extends StatelessWidget {
   final String change;
   final Color changeColor;
   final double pointer;
+  final List<String> ticks;
   final List<String> labels;
   final dynamic explain;
   const _SentimentCard({
     required this.label, required this.hint, required this.value, required this.valueColor,
-    required this.change, required this.changeColor, required this.pointer, required this.labels, required this.explain,
+    required this.change, required this.changeColor, required this.pointer,
+    required this.ticks, required this.labels, required this.explain,
   });
 
   @override
@@ -1207,7 +1215,8 @@ class _SentimentCard extends StatelessWidget {
                     height: 8,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(4),
-                      gradient: const LinearGradient(colors: [C.down, Color(0xFFE88000), Color(0xFF999999), Color(0xFF00A050), C.up]),
+                      // 左低右高：绿（平静/恐惧）→ 黄（中性）→ 红（恐慌/贪婪）
+                      gradient: const LinearGradient(colors: [C.down, Color(0xFFE8A33D), C.up]),
                     ),
                   ),
                   Positioned(
@@ -1221,7 +1230,12 @@ class _SentimentCard extends StatelessWidget {
           const SizedBox(height: 4),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: labels.map((t) => Text(t, style: sans(9.5, color: C.inkLight))).toList(),
+            children: ticks.map((t) => Text(t, style: mono(9.5, w: FontWeight.w600, color: C.inkLight))).toList(),
+          ),
+          const SizedBox(height: 2),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: labels.map((t) => Text(t, style: sans(10.5, color: C.inkLight))).toList(),
           ),
           if (_hasNote(explain)) ...[
             const SizedBox(height: 11),
