@@ -1704,6 +1704,7 @@ class _Module4State extends State<_Module4> {
             isLocal: w['local'] == true,
             pending: pending,
             price: w['price'] as num?,
+            chg: w['chg'] as num?,
             chgPct: w['chgPct'] as num?,
             expanded: _openStocks.contains(code),
             onToggle: () => _toggleStock(code),
@@ -1711,19 +1712,22 @@ class _Module4State extends State<_Module4> {
             body: pending
                 ? null
                 : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      Container(height: 1, color: C.border, margin: const EdgeInsets.only(bottom: 10)),
+                      const _TableSection('AI 点评', accent: true),
                       if (note != null) ...[
-                        _stockRow('最新动态：', note['latest']?.toString() ?? ''),
-                        _stockRow('基本面：', note['fundamental']?.toString() ?? ''),
-                        _stockRow('估值：', note['peNote']?.toString() ?? ''),
-                        _stockRow('结论：', note['verdict']?.toString() ?? ''),
+                        _tableRow('最新动态', note['latest']?.toString() ?? '', strong: true),
+                        _tableRow('基本面', note['fundamental']?.toString() ?? '', strong: true),
+                        _tableRow('估值', note['peNote']?.toString() ?? '', strong: true),
+                        _tableRow('结论', note['verdict']?.toString() ?? '', strong: true),
                       ] else
-                        _stockRow('最新动态：', '填好 API Key 后点「保存并生成今日点评」，AI 会为每只自选股（含新加的）写「最新动态 / 基本面 / 估值 / 结论」。'),
-                      const Divider(height: 22, color: C.border),
-                      _stockRow('技术面：', _tech(w)),
-                      _stockRow('资金面：', _funds(w)),
-                      _stockRow('52 周位置：', _pos(w) + (w['pe'] != null ? '；PE（滚动）约 ${(w['pe'] as num).toStringAsFixed(1)} 倍。' : '')),
+                        _tableRow('最新动态', '填好 API Key 后点「保存并生成今日点评」，AI 会为每只自选股（含新加的）写「最新动态 / 基本面 / 估值 / 结论」。', strong: true),
+                      const SizedBox(height: 12),
+                      const _TableSection('盘面数据'),
+                      _tableRow('技术面', _tech(w)),
+                      _tableRow('资金面', _funds(w)),
+                      _tableRow('52周位置', _pos(w) + (w['pe'] != null ? '；PE（滚动）约 ${(w['pe'] as num).toStringAsFixed(1)} 倍。' : '')),
                     ],
                   ),
           );
@@ -1732,17 +1736,20 @@ class _Module4State extends State<_Module4> {
     );
   }
 
-  Widget _stockRow(String label, String text) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-      child: Text.rich(
-        TextSpan(
-          style: sans(13.5, h: 1.7),
-          children: [
-            TextSpan(text: label, style: sans(13.5, w: FontWeight.w700, color: C.accent)),
-            TextSpan(text: text),
-          ],
-        ),
+  Widget _tableRow(String label, String text, {bool strong = false}) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Color(0xFFF0EAE1)))),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 56,
+            child: Text(label, style: sans(11.5, w: strong ? FontWeight.w700 : FontWeight.w600, color: strong ? C.ink : C.inkSec, h: 1.5)),
+          ),
+          const SizedBox(width: 8),
+          Expanded(child: Text(text, style: sans(13, h: 1.7))),
+        ],
       ),
     );
   }
@@ -1792,6 +1799,18 @@ class _Module4State extends State<_Module4> {
   }
 }
 
+class _TableSection extends StatelessWidget {
+  final String text;
+  final bool accent;
+  const _TableSection(this.text, {this.accent = false});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 4),
+        child: Text(text, style: sans(10.5, w: FontWeight.w700, color: accent ? C.accent : C.inkLight, ls: 1.2)),
+      );
+}
+
 class _StockCard extends StatefulWidget {
   final String code;
   final String name;
@@ -1799,13 +1818,14 @@ class _StockCard extends StatefulWidget {
   final bool pending;
   final bool expanded;
   final num? price;
+  final num? chg;
   final num? chgPct;
   final VoidCallback onToggle;
   final VoidCallback onRemove;
   final Widget? body;
   const _StockCard({
     super.key, required this.code, required this.name, required this.isLocal, required this.pending,
-    required this.expanded, required this.price, required this.chgPct, required this.onToggle,
+    required this.expanded, required this.price, this.chg, this.chgPct, required this.onToggle,
     required this.onRemove, this.body,
   });
 
@@ -1851,85 +1871,91 @@ class _StockCardState extends State<_StockCard> with SingleTickerProviderStateMi
   @override
   Widget build(BuildContext context) {
     final expanded = widget.expanded;
+    final pct = widget.chgPct;
+    final col = chgColor(pct);
+    final chipBg = (pct == null || pct == 0) ? C.inkLight : (pct > 0 ? C.up : C.down);
+    final chg = widget.chg;
+    final chgTxt = chg == null ? '' : '${chg > 0 ? '+' : ''}${chg.toStringAsFixed(2)}';
+    final tnum = const [FontFeature.tabularFigures()];
+
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), border: Border.all(color: C.border)),
+      decoration: BoxDecoration(
+        color: C.card,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: C.border),
+      ),
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Material(
-            color: Colors.transparent,
+            color: C.card,
             child: InkWell(
               onTap: widget.onToggle,
-              splashColor: C.accent.withValues(alpha: 0.06),
-              highlightColor: C.bgSec.withValues(alpha: 0.5),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 280),
-                curve: Curves.easeOutCubic,
-                padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
-                decoration: BoxDecoration(
-                  color: C.bg,
-                  border: Border(bottom: BorderSide(color: expanded ? C.border : Colors.transparent)),
-                ),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 12, 10, 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    // 表头一行：左 名字（衬线大字）｜右 价格 + 涨跌额 + 涨跌幅色块 + 箭头
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Expanded(
-                          child: Row(
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  widget.name,
-                                  style: serif(18, w: FontWeight.w700),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(4), border: Border.all(color: C.border)),
-                                child: Text(widget.code, style: mono(11.5, color: C.inkLight)),
-                              ),
-                              if (widget.isLocal) ...[
-                                const SizedBox(width: 6),
-                                Text('本机', style: sans(10, color: C.inkLight)),
-                              ],
-                            ],
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(widget.name, style: serif(21, w: FontWeight.w700, h: 1.2), maxLines: 1),
                           ),
                         ),
+                        const SizedBox(width: 5),
+                        if (widget.pending)
+                          Text('加载中…', style: sans(12, color: C.inkLight))
+                        else ...[
+                          Text(
+                            '\$${fmtNum(widget.price)}',
+                            style: sans(18, w: FontWeight.w700, h: 1.1, ls: -0.3).copyWith(fontFeatures: tnum),
+                          ),
+                          if (chgTxt.isNotEmpty) ...[
+                            const SizedBox(width: 4),
+                            Text(chgTxt, style: sans(12, w: FontWeight.w600, color: col).copyWith(fontFeatures: tnum)),
+                          ],
+                          const SizedBox(width: 4),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                            decoration: BoxDecoration(color: chipBg, borderRadius: BorderRadius.circular(5)),
+                            child: Text(
+                              fmtPct(pct),
+                              style: sans(10.5, w: FontWeight.w700, color: Colors.white, h: 1.2).copyWith(fontFeatures: tnum),
+                            ),
+                          ),
+                        ],
                         AnimatedBuilder(
                           animation: _ctrl,
                           builder: (_, __) => Transform.rotate(
                             angle: _ctrl.value * 3.141592653589793,
-                            child: const Icon(Icons.keyboard_arrow_down, size: 18, color: C.inkLight),
+                            child: const Icon(Icons.keyboard_arrow_down, size: 17, color: C.inkLight),
                           ),
                         ),
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    Row(
+                      children: [
+                        Text(widget.code, style: mono(11.5, color: C.inkLight)),
+                        if (widget.isLocal) Text(' · 本机', style: sans(10.5, color: C.inkLight)),
+                        const Spacer(),
                         InkWell(
                           borderRadius: BorderRadius.circular(6),
                           onTap: widget.onRemove,
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
                             child: Text('删除', style: sans(11.5, color: C.inkLight)),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 6),
-                    if (!widget.pending)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Text('\$${fmtNum(widget.price)}', style: mono(20, w: FontWeight.w600)),
-                          const SizedBox(width: 8),
-                          Text(fmtPct(widget.chgPct), style: mono(13.5, w: FontWeight.w700, color: chgColor(widget.chgPct))),
-                        ],
-                      )
-                    else
-                      Text('加载中…', textAlign: TextAlign.right, style: sans(12, color: C.inkLight)),
                   ],
                 ),
               ),
@@ -1945,7 +1971,7 @@ class _StockCardState extends State<_StockCard> with SingleTickerProviderStateMi
                   child: IgnorePointer(
                     ignoring: !expanded,
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+                      padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
                       child: widget.body,
                     ),
                   ),
