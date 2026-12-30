@@ -1106,8 +1106,11 @@ class _ModuleCardState extends State<_ModuleCard> with SingleTickerProviderState
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(widget.en.toUpperCase(), style: sans(9.5, w: FontWeight.w600, color: C.inkLight, ls: 1.2, h: 1.2)),
+                          Text(widget.en.toUpperCase(), style: sans(9.5, w: FontWeight.w600, color: C.inkLight, ls: 1.2, h: 1.2, height: 1.2)),
+                          const SizedBox(height: 1),
                           Text(widget.title, style: serif(17, w: FontWeight.w700, h: 1.25)),
                         ],
                       ),
