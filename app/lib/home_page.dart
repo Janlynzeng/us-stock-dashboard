@@ -8,9 +8,12 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'ask_sheet.dart';
 import 'chat_page.dart';
 import 'editorial.dart';
+import 'ledger_prompt.dart';
 import 'fab.dart';
 import 'realtime.dart';
+import 'view_gauge.dart';
 import 'ledger_page.dart';
+import 'ledger_store.dart';
 import 'store.dart';
 import 'watchlist.dart';
 import 'theme.dart';
@@ -282,10 +285,24 @@ class HomePageState extends State<HomePage> {
       _edProgress = 0;
       _edThinking = false;
     });
+    // 打分参考：实时行情（含盘前盘后）+ 用户台账（成本价/持仓）
+    String extraContext = '';
+    try {
+      final codes = effectiveWatchlist.map((e) => (e['code'] ?? '').toString()).toList();
+      final rt = await RealtimeHub.fetchFresh(watchCodes: codes);
+      LedgerData? led;
+      try {
+        led = await loadLedger();
+      } catch (_) {}
+      extraContext = [buildRealtimePromptBlock(rt), buildLedgerPromptBlock(led, rt: rt)]
+          .where((t) => t.trim().isNotEmpty)
+          .join('\n\n');
+    } catch (_) {}
     final res = await generateEditorial(
       d,
       s,
       extra: extra,
+      extraContext: extraContext,
       watchlist: effectiveWatchlist,
       onPhase: (t) {
         if (mounted && t != _edThinking) setState(() => _edThinking = t);
@@ -293,7 +310,7 @@ class HomePageState extends State<HomePage> {
       onProgress: (chars) {
         if (!mounted) return;
         // 按 schema 实测约 5500 字符（含 JSON 键；gen_sample + 流式实测 5525）估百分比，封顶 99%
-        final p = (chars / 5500).clamp(0.0, 0.99);
+        final p = (chars / 6600).clamp(0.0, 0.99);
         if (p - _edProgress >= 0.01) {
           setState(() => _edProgress = p);
         }
@@ -1832,6 +1849,10 @@ class _Module4State extends State<_Module4> {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (note != null && note['score'] is num && (note['why']?.toString() ?? '').trim().isNotEmpty) ...[
+                        ViewGauge(score: (note['score'] as num).toDouble(), why: note['why'].toString()),
+                        const SizedBox(height: 14),
+                      ],
                       Container(height: 1, color: C.border, margin: const EdgeInsets.only(bottom: 10)),
                       const _TableSection('AI 点评', accent: true),
                       if (note != null) ...[

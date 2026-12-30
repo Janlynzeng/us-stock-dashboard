@@ -13,13 +13,19 @@ const String _systemPrompt = '''你是「美股新手看板」的编辑。每天
 
 硬性规则：
 1. 只能使用【快照】里出现的数字。快照里没有的数字（点位、涨跌、百分比、日期、指标值）一律不许写，新闻标题里出现的数字也不要引用。不确定就换一种说法，不带数字。
-2. 不推荐买卖、不给目标价、不预测点位。
+2. 不推荐具体买卖、不给目标价、不预测点位。唯一例外是 stocks 里的「买卖区间分数」score/why（见规则 7），它只是用 0–100 表示这只股票当天在「适合买入↔观望↔适合卖出」刻度上的位置，不是操作指令。
 3. 每一段解释都按同一个套路：先说结论 → 再说机制（为什么）→ 最后说「看什么 / 验证什么」。
 4. 短句、白话。专业名词第一次出现时，用一句人话解释（例：「贴现率，也就是把未来钱折回今天的尺子」）。
 5. 只输出一个 JSON 对象，不要 markdown 代码块、不要注释、不要多余文字。
 6. indexNotes 里每一只指数、以及 vixNote、fngNote 都必须是对象，且四个字段齐全、各自独立成一句：
    lead = 事实开头（点位/涨跌等），concl = 结论，mech = 机制（为什么），watch = 看什么/验证什么。
-   四个字段都不许为空，也不要把它们合成一大段文字。''';
+   四个字段都不许为空，也不要把它们合成一大段文字。
+7. stocks[代码] 除了四段点评，还要给两个字段：
+   - score：0–100 的整数（0=极度适合买入，50=观望，100=极度适合卖出），按这只股票在「买入↔观望↔卖出」刻度上的位置自行判断，不要求与他人一致；
+   - why：≤170 字，普通话讲清「为什么落在这个区间」，必须点出最关键的 1–2 个依据（估值贵不贵 / 52 周位置 / 均线趋势 / 资金面 / 当天大盘与板块环境），引用到的数字必须来自【快照】或【实时行情】【用户台账】。
+   打分参考：便宜（PE 偏低、靠近 52 周低位）、趋势转强、资金流入、大盘情绪转暖 → 分数低（偏买）；贵（接近 52 周高位、PE 偏高）、趋势转弱、利好出尽 → 分数高（偏卖）；两头都不明显就给 50 左右的观望分。
+   若给了【用户台账】里这只股票的成本价与持仓：深度浮盈且股价在高位 → 偏卖；明显浮亏但公司基本面未变坏、股价在低位 → 偏买；若给了【实时行情】的盘前盘后价，引用现价时用实时价并说明是盘前/盘后。
+   why 里不要写出 score 的数字本身，也不要写「评分」「分数」这类字眼，就像在跟新手解释这只股票现在的处境。''';
 
 String _schema() => '''{
  "pulse": {"one": "一句话总结今天（≤150字）", "source": "来源标签，如：新华社、东方财富"},
@@ -37,7 +43,7 @@ String _schema() => '''{
  "theme": {"main": "主线（≤160字，用快照里的板块涨跌与热度榜变化说话）", "source": "来源"},
  "hotWhy": [ {"code": "对应快照热度榜的代码", "why": "为什么热（≤55字）"} ],
  "tips": ["提醒一（≤75字）", "提醒二（≤75字）"],
- "stocks": {"代码": {"latest": "最新动态（≤110字）", "fundamental": "生意与关键变量（≤130字）", "peNote": "估值贵不贵（≤65字）", "verdict": "结论先行：位置+对什么敏感+往后看什么（≤170字）"}},
+ "stocks": {"代码": {"latest": "最新动态（≤110字）", "fundamental": "生意与关键变量（≤130字）", "peNote": "估值贵不贵（≤65字）", "verdict": "结论先行：位置+对什么敏感+往后看什么（≤170字）", "score": 50, "why": "为什么在买卖区间刻度的这个位置（≤170字，不露分数、不写评分字样）"}},
  "calendarImpacts": ["与快照 calendar 同顺序的「所以呢」（≤140字）"],
  "metrics": {"us10y": "10年期解读（≤110字）", "us2y": "2年期解读", "dxy": "美元指数解读", "corePce": "核心PCE解读",
              "fedFunds": "联邦基金利率解读", "spread": "2Y-10Y利差解读", "wti": "WTI解读", "gold": "黄金解读", "btc": "比特币解读",
@@ -75,14 +81,15 @@ Map<String, dynamic> buildSnapshot(Map<String, dynamic> d, {List<Map<String, dyn
   };
 }
 
-List<Map<String, String>> buildMessages(Map<String, dynamic> data, {List<Map<String, dynamic>>? watchlist}) {
+List<Map<String, String>> buildMessages(Map<String, dynamic> data, {List<Map<String, dynamic>>? watchlist, String extraContext = ''}) {
   final snap = jsonEncode(buildSnapshot(data, watchlist: watchlist));
   final news = (data['news'] as List? ?? []).take(24).map((e) => '- [${e['source']}] ${e['title']}').join('\n');
+  final extraTxt = extraContext.trim().isEmpty ? '' : '\n\n【实时行情 / 用户台账】（给 stocks 的 score 与 why 打分用，也是允许引用的数字来源）\n${extraContext.trim()}';
   final user = '''【快照】（唯一允许使用的数字来源）
 $snap
 
 【今日新闻标题】（用来判断"发生了什么"，标题里没有的事不要编）
-$news
+$news$extraTxt
 
 请按下面的 JSON 结构输出今天的内容（键名必须一致；stocks 的键必须是快照 watchlist 里每一只股票的代码；hotWhy 的 code 必须是热度榜里的代码；calendarImpacts 顺序与 calendar 一致）：
 ${_schema()}''';
@@ -142,10 +149,14 @@ String _norm(String s) {
 /// 文字里出现的「大数字」（带小数或 ≥100）必须能在快照里找到
 /// 放行三类误报：0–100 的量程/刻度（如「0 到 100 的情绪温度计」）、
 /// 快照数值的四舍五入写法（7418.97 → 7420）、与快照值相差 ≤0.5% 的近似写法。
-List<String> checkNumbers(Map<String, dynamic> editorial, Map<String, dynamic> data, {List<Map<String, dynamic>>? watchlist}) {
+List<String> checkNumbers(Map<String, dynamic> editorial, Map<String, dynamic> data,
+    {List<Map<String, dynamic>>? watchlist, List<String> extraSources = const []}) {
   final snap = buildSnapshot(data, watchlist: watchlist);
   final allowed = <String>{};
   _collectNumbers(snap, allowed);
+  for (final t in extraSources) {
+    _collectNumbers(t, allowed);
+  }
   final allowedVals = <double>[];
   void collectVals(dynamic v) {
     if (v is num) {
@@ -167,6 +178,9 @@ List<String> checkNumbers(Map<String, dynamic> editorial, Map<String, dynamic> d
   }
 
   collectVals(snap);
+  for (final t in extraSources) {
+    collectVals(t);
+  }
   // 允许 0–100 的小整数（含情绪温度计的 0–100 量程写法）& 年份
   for (var i = 0; i <= 100; i++) {
     allowed.add('$i');
@@ -241,6 +255,7 @@ Future<EditorialResult> generateEditorial(
   Map<String, dynamic> data,
   AppSettings s, {
   String extra = '',
+  String extraContext = '',
   List<Map<String, dynamic>>? watchlist,
   void Function(int chars)? onProgress,
   void Function(bool thinking)? onPhase,
@@ -252,7 +267,7 @@ Future<EditorialResult> generateEditorial(
   final uri = Uri.parse('$base/chat/completions');
   final client = http.Client();
   try {
-    final messages = buildMessages(data, watchlist: watchlist);
+    final messages = buildMessages(data, watchlist: watchlist, extraContext: extraContext);
     if (extra.isNotEmpty) {
       messages.last['content'] = (messages.last['content'] ?? '') + '\n\n【额外要求】' + extra;
     }
@@ -353,7 +368,7 @@ Future<EditorialResult> generateEditorial(
     }
     final ed = extractJson(content);
     if (ed == null) return EditorialResult(null, [], '模型输出不是合法 JSON');
-    final issues = checkNumbers(ed, data, watchlist: watchlist);
+    final issues = checkNumbers(ed, data, watchlist: watchlist, extraSources: [if (extraContext.trim().isNotEmpty) extraContext]);
     return EditorialResult(ed, issues, null);
   } catch (e) {
     return EditorialResult(null, [], '请求失败：$e');
