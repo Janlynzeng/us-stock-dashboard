@@ -210,21 +210,23 @@ class _AskSheetState extends State<AskSheet> with SingleTickerProviderStateMixin
   }
 
   Widget _sheet() {
-    return Container(
+    final full = _frac >= 0.995;
+    final topInset = MediaQuery.of(context).padding.top;
+    return _dragHandle(child: Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: C.card,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-        border: const Border(top: BorderSide(color: C.border), left: BorderSide(color: C.border), right: BorderSide(color: C.border)),
-        boxShadow: const [BoxShadow(color: Color(0x291A1A2E), blurRadius: 18, offset: Offset(0, -2))],
+        borderRadius: full ? BorderRadius.zero : const BorderRadius.vertical(top: Radius.circular(20)),
+        border: full
+            ? null
+            : const Border(top: BorderSide(color: C.border), left: BorderSide(color: C.border), right: BorderSide(color: C.border)),
+        boxShadow: full ? null : const [BoxShadow(color: Color(0x291A1A2E), blurRadius: 18, offset: Offset(0, -2))],
       ),
       child: Column(
         children: [
-          _dragHandle(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(0, 10, 0, 8),
-              child: Container(width: 38, height: 4, decoration: BoxDecoration(color: C.borderDark, borderRadius: BorderRadius.circular(2))),
-            ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(0, 10 + (full ? topInset - 6 : 0), 0, 8),
+            child: Container(width: 38, height: 4, decoration: BoxDecoration(color: C.borderDark, borderRadius: BorderRadius.circular(2))),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 4, 2),
@@ -276,7 +278,7 @@ class _AskSheetState extends State<AskSheet> with SingleTickerProviderStateMixin
           _inputRow(),
         ],
       ),
-    );
+    ));
   }
 
   Widget _messages() {
@@ -390,25 +392,20 @@ class _AskSheetState extends State<AskSheet> with SingleTickerProviderStateMixin
 
 
 /// 松手时窗该停在哪：返回目标高度比例；null = 关掉。
-/// 上拉很快（>700px/s）或往上拉了超过可用高度 22% → 全屏；
-/// 快速/大幅下拉 → 低于 45% 或速度 >1600 就关掉，否则回半屏；
-/// 慢速松手 → 就近吸附到半屏（0.58）或全屏（1.0）。
+/// 原则：慢速松手「停在你放手的那个高度」（无级）；
+/// 只有明显的甩动才自动吸附：向上快甩（>700px/s）或大幅上拉（>22% 屏高）→ 全屏；
+/// 向下快甩（<-1400px/s），或已经拉到最矮还继续往下拽 → 关掉。
 double? nextAskSheetFrac({
   required double frac,
   required double velocityUp, // 向上为正 px/s
   required double dragUpPx, // 本次拖动累计向上位移（向上为正）
   required double avail,
 }) {
-  const mid = 0.58;
   const minFrac = 0.34;
   const maxFrac = 1.0;
-  final fastUp = velocityUp > 700;
-  final bigUp = dragUpPx > 0.22 * avail;
-  if (fastUp || (bigUp && velocityUp > 0)) return maxFrac;
-  final fastDown = velocityUp < -900;
-  if (fastDown || dragUpPx < -0.25 * avail) {
-    if (frac < 0.45 || velocityUp < -1600) return null;
-    return mid;
-  }
-  return frac > 0.80 ? maxFrac : mid.clamp(minFrac, maxFrac).toDouble();
+  if (velocityUp > 700) return maxFrac;
+  if (dragUpPx > 0.30 * avail && velocityUp > 0) return maxFrac;
+  if (velocityUp < -1400) return null;
+  if (frac <= minFrac + 0.005 && dragUpPx < -0.10 * avail) return null;
+  return frac.clamp(minFrac, maxFrac);
 }

@@ -502,9 +502,11 @@ class HomePageState extends State<HomePage> {
     final d = data;
     return Material(
       color: C.bg,
-      child: SafeArea(
-        child: Stack(
-          children: [
+      child: Stack(
+        children: [
+          SafeArea(
+            child: Stack(
+              children: [
             if (_showLedger)
               const LedgerPage()
             else
@@ -648,22 +650,6 @@ class HomePageState extends State<HomePage> {
                 ),
               ),
             ),
-            // 选句问答：半屏悬浮窗（从 AI 按钮处升起，可上拖到全屏）
-            if (_ask != null && !_showLedger)
-              Positioned.fill(
-                child: AskSheet(
-                  key: ValueKey(_ask!.scope + _ask!.text),
-                  data: d!,
-                  ed: ed,
-                  settings: settings!,
-                  watchlist: effectiveWatchlist,
-                  scope: _ask!.scope,
-                  quote: _ask!.text,
-                  onClosed: () {
-                    if (mounted) setState(() => _ask = null);
-                  },
-                ),
-              ),
             // 底部悬浮胶囊：报告 ↔ 台账（选句问答窗打开时隐藏）
             if (_ask == null)
             Positioned(
@@ -684,8 +670,26 @@ class HomePageState extends State<HomePage> {
                 ),
               ),
             ),
-          ],
-        ),
+              ],
+            ),
+          ),
+          // 选句问答：半屏悬浮窗（在 SafeArea 之外，拉满时可盖住状态栏 = 真全屏）
+          if (_ask != null && !_showLedger)
+            Positioned.fill(
+              child: AskSheet(
+                key: ValueKey(_ask!.scope + _ask!.text),
+                data: data!,
+                ed: ed,
+                settings: settings!,
+                watchlist: effectiveWatchlist,
+                scope: _ask!.scope,
+                quote: _ask!.text,
+                onClosed: () {
+                  if (mounted) setState(() => _ask = null);
+                },
+              ),
+            ),
+        ],
       ),
     );
   }

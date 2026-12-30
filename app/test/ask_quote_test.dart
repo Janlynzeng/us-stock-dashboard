@@ -68,13 +68,14 @@ void main() {
     expect(nextAskSheetFrac(frac: 0.58, velocityUp: 1400, dragUpPx: 40, avail: avail), 1.0);
     // 幅度大但速度慢（拉了 250px = 31%）且方向向上
     expect(nextAskSheetFrac(frac: 0.6, velocityUp: 120, dragUpPx: 250, avail: avail), 1.0);
-    // 轻点一下没怎么动 → 回半屏
-    expect(nextAskSheetFrac(frac: 0.7, velocityUp: 50, dragUpPx: 30, avail: avail), 0.58);
-    // 慢速拉到 85% → 全屏
-    expect(nextAskSheetFrac(frac: 0.85, velocityUp: 20, dragUpPx: 100, avail: avail), 1.0);
-    // 快速下拉且已在低位 → 关掉
-    expect(nextAskSheetFrac(frac: 0.4, velocityUp: -1200, dragUpPx: -200, avail: avail), isNull);
-    // 快速下拉但还高 → 回半屏
-    expect(nextAskSheetFrac(frac: 0.75, velocityUp: -1000, dragUpPx: -100, avail: avail), 0.58);
+    // 慢速松手 → 停在放手的高度（无级）
+    expect(nextAskSheetFrac(frac: 0.7, velocityUp: 50, dragUpPx: 30, avail: avail), 0.7);
+    expect(nextAskSheetFrac(frac: 0.47, velocityUp: 0, dragUpPx: 60, avail: avail), 0.47);
+    // 已拉到最高 → 保持全屏
+    expect(nextAskSheetFrac(frac: 1.0, velocityUp: 0, dragUpPx: 0, avail: avail), 1.0);
+    // 快速下拉 → 关掉
+    expect(nextAskSheetFrac(frac: 0.75, velocityUp: -1500, dragUpPx: -100, avail: avail), isNull);
+    // 已是最矮还继续往下拽 → 关掉
+    expect(nextAskSheetFrac(frac: 0.34, velocityUp: -200, dragUpPx: -120, avail: avail), isNull);
   });
 }
