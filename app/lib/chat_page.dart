@@ -5,6 +5,8 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'editorial.dart';
+import 'ledger_prompt.dart';
+import 'ledger_store.dart';
 import 'realtime.dart';
 import 'store.dart';
 import 'theme.dart';
@@ -187,11 +189,16 @@ String buildChatSystemPrompt({
   String scope = 'all',
   String? quoted,
   RealtimeSnapshot? rt,
+  LedgerData? ledger,
 }) {
   var sys = _chatSystemPrompt(data, ed, watchlist, scope: scope);
   final rtb = buildRealtimePromptBlock(rt);
   if (rtb.isNotEmpty) {
     sys += '\n\n$rtb';
+  }
+  final lgb = buildLedgerPromptBlock(ledger, rt: rt);
+  if (lgb.isNotEmpty) {
+    sys += '\n\n$lgb';
   }
   final q = (quoted ?? '').trim();
   if (q.isNotEmpty) {
@@ -215,6 +222,7 @@ Future<String> streamChat({
   String scope = 'all',
   String? quoted,
   RealtimeSnapshot? rt,
+  LedgerData? ledger,
   required List<Map<String, String>> history, // 之前的多轮（不含 system）
   required void Function(String soFar) onDelta,
 }) async {
@@ -223,7 +231,7 @@ Future<String> streamChat({
   final client = http.Client();
   final buf = StringBuffer();
   try {
-    final sys = buildChatSystemPrompt(data: data, ed: ed, watchlist: watchlist, scope: scope, quoted: quoted, rt: rt);
+    final sys = buildChatSystemPrompt(data: data, ed: ed, watchlist: watchlist, scope: scope, quoted: quoted, rt: rt, ledger: ledger);
     final msgs = buildChatMessages(system: sys, history: history);
     final req = http.Request('POST', uri);
     req.headers.addAll({
@@ -372,6 +380,10 @@ class _ChatPageState extends State<ChatPage> {
         maxAge: const Duration(seconds: 10),
       ) ?? _rt;
       _rt = rt;
+      LedgerData? ledger;
+      try {
+        ledger = await loadLedger();
+      } catch (_) {}
       final full = await streamChat(
         s: widget.settings,
         data: widget.data,
@@ -379,6 +391,7 @@ class _ChatPageState extends State<ChatPage> {
         watchlist: widget.watchlist,
         scope: widget.scope,
         rt: rt,
+        ledger: ledger,
         history: history,
         onDelta: (soFar) {
           if (mounted) setState(() => _streaming = soFar);

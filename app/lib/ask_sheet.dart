@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'chat_page.dart';
+import 'ledger_store.dart';
 import 'realtime.dart';
 import 'store.dart';
 import 'theme.dart';
@@ -148,6 +149,10 @@ class _AskSheetState extends State<AskSheet> with SingleTickerProviderStateMixin
         watchCodes: widget.watchlist.map((e) => (e['code'] ?? '').toString()).toList(),
         maxAge: const Duration(seconds: 10),
       );
+      LedgerData? ledger;
+      try {
+        ledger = await loadLedger();
+      } catch (_) {}
       final full = await streamChat(
         s: widget.settings,
         data: widget.data,
@@ -156,6 +161,7 @@ class _AskSheetState extends State<AskSheet> with SingleTickerProviderStateMixin
         scope: widget.scope,
         quoted: _quote,
         rt: rt,
+        ledger: ledger,
         history: history,
         onDelta: (soFar) {
           if (mounted) setState(() => _streaming = soFar);
