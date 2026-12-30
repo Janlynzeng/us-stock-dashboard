@@ -607,7 +607,6 @@ class HomePageState extends State<HomePage> {
                             child: _SelectableBlock(scope: 'm6', resetTick: _selTick, onSelect: _onBlockSelection, child: _Module6(data: d, ed: ed)),
                           ),
                           _EditorialStatus(edError: edError, edBusy: edBusy, isSample: edIsSample),
-                          _Footer(data: d),
                         ],
                       ),
                     ),
@@ -2567,48 +2566,6 @@ class _EditorialStatus extends StatelessWidget {
     return const SizedBox.shrink();
   }
 }
-
-class _Footer extends StatelessWidget {
-  final Map<String, dynamic> data;
-  const _Footer({required this.data});
-
-  @override
-  Widget build(BuildContext context) {
-    final sources = (data['sources'] as List? ?? []).map((e) => e.toString()).toList();
-    final gen = (data['generatedAt'] as String?) ?? '';
-    String upd = '';
-    if (gen.length >= 16) {
-      upd = '数据生成于 ${gen.substring(0, 10)} ${gen.substring(11, 16)}';
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text('数据来源', style: sans(11, w: FontWeight.w600, color: C.inkLight, ls: 1.0)),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: sources
-              .map((s) => Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: C.bgSec,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: C.border),
-                    ),
-                    child: Text(s, style: sans(11.5, color: C.inkSec)),
-                  ))
-              .toList(),
-        ),
-        if (upd.isNotEmpty) ...[
-          const SizedBox(height: 10),
-          Text(upd, style: sans(11.5, color: C.inkLight)),
-        ],
-      ],
-    );
-  }
-}
-
 
 /// 一个板块的正文选区
 class QuoteSel {

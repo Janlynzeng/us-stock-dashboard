@@ -45,9 +45,10 @@ class _AppShellState extends State<AppShell> {
   Future<void> _openSettings() async {
     final s = await Store.load();
     if (!mounted) return;
+    final srcs = ((_homeKey.currentState?.data?['sources'] as List?) ?? const []).map((e) => e.toString()).toList();
     final result = await Navigator.push<String>(
       context,
-      MaterialPageRoute(builder: (_) => SettingsPage(settings: s)),
+      MaterialPageRoute(builder: (_) => SettingsPage(settings: s, sources: srcs)),
     );
     final home = _homeKey.currentState;
     if (home == null) return;

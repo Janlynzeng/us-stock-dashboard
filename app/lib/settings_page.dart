@@ -5,7 +5,8 @@ import 'theme.dart';
 
 class SettingsPage extends StatefulWidget {
   final AppSettings settings;
-  const SettingsPage({super.key, required this.settings});
+  final List<String> sources; // 数据来源（来自 data.json 的 sources）
+  const SettingsPage({super.key, required this.settings, this.sources = const []});
   @override
   State<SettingsPage> createState() => _SettingsPageState();
 }
@@ -218,6 +219,25 @@ class _SettingsPageState extends State<SettingsPage> {
           _section('数据'),
           _field('数据地址（data.json）', _dataUrl, hint: kDefaultDataUrl),
           _hint('每天 06:30 自动更新。默认地址打不开时会自动退回：上次缓存 → 安装包内置的当天快照。'),
+          if (widget.sources.isNotEmpty) ...[
+            const SizedBox(height: 22),
+            _section('数据来源'),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: widget.sources
+                  .map((x) => Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: C.bgSec,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: C.border),
+                        ),
+                        child: Text(x, style: sans(11.5, color: C.inkSec)),
+                      ))
+                  .toList(),
+            ),
+          ],
         ],
       ),
     );
