@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
 import 'theme.dart'; // 只为复用 sans() 字体函数
+import 'fab.dart';
 import 'ledger_model.dart';
 import 'ledger_store.dart';
 
@@ -32,7 +33,8 @@ const lIndigo50 = Color(0xFFEEF2FF);
 const lIndigo200 = Color(0xFFC7D2FE);
 
 class LedgerPage extends StatefulWidget {
-  const LedgerPage({super.key});
+  final VoidCallback? onOpenChat; // 右下角 AI 问答按钮（由主页传入，打开整份报告问答）
+  const LedgerPage({super.key, this.onOpenChat});
   @override
   State<LedgerPage> createState() => LedgerPageState();
 }
@@ -181,10 +183,10 @@ class LedgerPageState extends State<LedgerPage> {
             for (final h in vis) _holdingCard(dd, h),
           ],
         ),
-        // 右下角两个圆形按钮：货币切换 + 新增批次
+        // 右下角两个圆形按钮：货币切换 + 新增批次（整体上移，给下方 AI 按钮让位）
         Positioned(
           right: 16,
-          bottom: 66,
+          bottom: 96,
           child: Column(
             children: [
               GestureDetector(
@@ -222,6 +224,12 @@ class LedgerPageState extends State<LedgerPage> {
             ],
           ),
         ),
+        if (widget.onOpenChat != null)
+          Positioned(
+            right: 16,
+            bottom: 16,
+            child: ChatFab(onTap: widget.onOpenChat!),
+          ),
       ],
     );
   }
