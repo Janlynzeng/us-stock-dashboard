@@ -53,11 +53,11 @@ void main() {
 
   testWidgets('ChatFab：有选区显示「?」，没选区显示聊天气泡', (t) async {
     await t.pumpWidget(MaterialApp(home: Scaffold(body: ChatFab(onTap: () {}, asking: true))));
-    expect(find.text('?'), findsOneWidget);
+    expect(find.byIcon(Icons.question_mark), findsOneWidget);
     expect(find.byIcon(Icons.chat_bubble_outline), findsNothing);
     await t.pumpWidget(MaterialApp(home: Scaffold(body: ChatFab(onTap: () {}, asking: false))));
     await t.pumpAndSettle();
     expect(find.byIcon(Icons.chat_bubble_outline), findsOneWidget);
-    expect(find.text('?'), findsNothing);
+    expect(find.byIcon(Icons.question_mark), findsNothing);
   });
 }
