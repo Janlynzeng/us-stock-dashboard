@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'chat_page.dart';
+import 'realtime.dart';
 import 'store.dart';
 import 'theme.dart';
 
@@ -55,6 +56,7 @@ class _AskSheetState extends State<AskSheet> with SingleTickerProviderStateMixin
   @override
   void initState() {
     super.initState();
+    RealtimeHub.ensureFresh(watchCodes: widget.watchlist.map((e) => (e['code'] ?? '').toString()).toList());
     _anim = AnimationController(vsync: this, duration: const Duration(milliseconds: 260));
     _anim.forward();
     _snapCtl = AnimationController(vsync: this, duration: const Duration(milliseconds: 220));
@@ -142,6 +144,10 @@ class _AskSheetState extends State<AskSheet> with SingleTickerProviderStateMixin
     _scrollToEnd();
     try {
       final history = _msgs.map((e) => {'role': e['role']!, 'content': e['content']!}).toList();
+      final rt = await RealtimeHub.ensureFresh(
+        watchCodes: widget.watchlist.map((e) => (e['code'] ?? '').toString()).toList(),
+        maxAge: const Duration(seconds: 10),
+      );
       final full = await streamChat(
         s: widget.settings,
         data: widget.data,
@@ -149,6 +155,7 @@ class _AskSheetState extends State<AskSheet> with SingleTickerProviderStateMixin
         watchlist: widget.watchlist,
         scope: widget.scope,
         quoted: _quote,
+        rt: rt,
         history: history,
         onDelta: (soFar) {
           if (mounted) setState(() => _streaming = soFar);

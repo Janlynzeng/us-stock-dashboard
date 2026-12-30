@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'editorial.dart';
+import 'realtime.dart';
 import 'store.dart';
 import 'theme.dart';
 
@@ -185,8 +186,13 @@ String buildChatSystemPrompt({
   List<Map<String, dynamic>>? watchlist,
   String scope = 'all',
   String? quoted,
+  RealtimeSnapshot? rt,
 }) {
   var sys = _chatSystemPrompt(data, ed, watchlist, scope: scope);
+  final rtb = buildRealtimePromptBlock(rt);
+  if (rtb.isNotEmpty) {
+    sys += '\n\n$rtb';
+  }
   final q = (quoted ?? '').trim();
   if (q.isNotEmpty) {
     sys += '\n\n【用户在板块里选中的句子】\n$q\n\n用户接下来会就这句话提问：先用白话解释这句话本身在当前板块里是什么意思，再结合上面【今日快照】和【今日 AI 点评】里整个板块的内容来回答，不要只看这一句。';
@@ -208,6 +214,7 @@ Future<String> streamChat({
   List<Map<String, dynamic>>? watchlist,
   String scope = 'all',
   String? quoted,
+  RealtimeSnapshot? rt,
   required List<Map<String, String>> history, // 之前的多轮（不含 system）
   required void Function(String soFar) onDelta,
 }) async {
@@ -216,7 +223,7 @@ Future<String> streamChat({
   final client = http.Client();
   final buf = StringBuffer();
   try {
-    final sys = buildChatSystemPrompt(data: data, ed: ed, watchlist: watchlist, scope: scope, quoted: quoted);
+    final sys = buildChatSystemPrompt(data: data, ed: ed, watchlist: watchlist, scope: scope, quoted: quoted, rt: rt);
     final msgs = buildChatMessages(system: sys, history: history);
     final req = http.Request('POST', uri);
     req.headers.addAll({
@@ -286,11 +293,20 @@ class _ChatPageState extends State<ChatPage> {
   bool _sending = false;
   String _streaming = '';
   String? _error;
+  RealtimeSnapshot? _rt;
 
   @override
   void initState() {
     super.initState();
     _init();
+    _primeRt();
+  }
+
+  // 打开问答即拉一次实时行情（之后每次提问前若超过 10 秒也会刷新）
+  Future<void> _primeRt() async {
+    final codes = widget.watchlist.map((e) => (e['code'] ?? '').toString()).toList();
+    final rt = await RealtimeHub.ensureFresh(watchCodes: codes);
+    if (mounted) _rt = rt;
   }
 
   String get _today => (widget.data['marketDate'] ?? '').toString();
@@ -351,12 +367,18 @@ class _ChatPageState extends State<ChatPage> {
     _scrollToEnd();
     try {
       final history = _msgs.map((e) => {'role': e['role']!, 'content': e['content']!}).toList();
+      final rt = await RealtimeHub.ensureFresh(
+        watchCodes: widget.watchlist.map((e) => (e['code'] ?? '').toString()).toList(),
+        maxAge: const Duration(seconds: 10),
+      ) ?? _rt;
+      _rt = rt;
       final full = await streamChat(
         s: widget.settings,
         data: widget.data,
         ed: widget.ed,
         watchlist: widget.watchlist,
         scope: widget.scope,
+        rt: rt,
         history: history,
         onDelta: (soFar) {
           if (mounted) setState(() => _streaming = soFar);

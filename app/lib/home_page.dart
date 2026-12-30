@@ -8,6 +8,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'ask_sheet.dart';
 import 'chat_page.dart';
 import 'editorial.dart';
+import 'realtime.dart';
 import 'ledger_page.dart';
 import 'store.dart';
 import 'watchlist.dart';
@@ -474,6 +475,11 @@ class HomePageState extends State<HomePage> {
                       onRefresh: () async {
                         await refreshRemote();
                         await loadCloudStatus();
+                        // 下拉刷新时顺手拉一份实时行情（不做定时轮询）
+                        await RealtimeHub.ensureFresh(
+                          watchCodes: effectiveWatchlist.map((e) => (e['code'] ?? '').toString()).toList(),
+                          maxAge: Duration.zero,
+                        );
                       },
                       child: ListView(
                         controller: _scroll,

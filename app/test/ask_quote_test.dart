@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:us_dashboard/ask_sheet.dart';
+import 'package:us_dashboard/realtime.dart';
 import 'package:us_dashboard/chat_page.dart';
 import 'package:us_dashboard/home_page.dart';
 
@@ -77,5 +78,15 @@ void main() {
     expect(nextAskSheetFrac(frac: 0.75, velocityUp: -1500, dragUpPx: -100, avail: avail), isNull);
     // 已是最矮还继续往下拽 → 关掉
     expect(nextAskSheetFrac(frac: 0.34, velocityUp: -200, dragUpPx: -120, avail: avail), isNull);
+  });
+
+  test('chat system prompt 带上实时行情块（无快照则没有）', () {
+    final q = parseCnbcQuotes(r'{"FormattedQuoteResult":{"FormattedQuote":[{"symbol":"MU","name":"Micron","last":"712.35","change_pct":"-4.54%","last_time":"2026-12-29","ExtendedMktQuote":{"last":"715.65","change_pct":"+0.46%","type":"PRE_MKT","last_timedate":"4:27 AM EST"}}]}}');
+    final rt = RealtimeSnapshot(fetchedAt: DateTime(2026, 12, 30, 17, 42), quotes: q, watchSyms: ['MU'], holdSyms: const []);
+    final sys = buildChatSystemPrompt(data: data, ed: null, watchlist: null, rt: rt);
+    expect(sys, contains('【实时行情】'));
+    expect(sys, contains('盘前 715.65 (+0.46%)'));
+    final sys0 = buildChatSystemPrompt(data: data, ed: null, watchlist: null);
+    expect(sys0.contains('【实时行情】'), isFalse);
   });
 }
