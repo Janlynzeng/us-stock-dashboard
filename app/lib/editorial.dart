@@ -50,7 +50,8 @@ Map<String, dynamic> buildSnapshot(Map<String, dynamic> d, {List<Map<String, dyn
   return {
     'marketDate': d['marketDate'],
     'indices': (d['indices'] as List? ?? []).map((e) => {
-          'id': e['id'], 'name': e['name'], 'value': e['value'], 'chg': e['chg'], 'chgPct': e['chgPct'],
+          'id': e['id'], 'name': e['name'], 'value': e['value'], 'prev': e['prev'], 'chg': e['chg'], 'chgPct': e['chgPct'],
+          'high': e['high'], 'low': e['low'],
         }).toList(),
     'vix': {'value': d['vix']?['value'], 'chgPct': d['vix']?['chgPct']},
     'cryptoFng': d['cryptoFng'] == null ? null : {'value': d['cryptoFng']['value'], 'label': d['cryptoFng']['label'], 'prev': d['cryptoFng']['prev']},
@@ -139,25 +140,61 @@ String _norm(String s) {
 }
 
 /// 文字里出现的「大数字」（带小数或 ≥100）必须能在快照里找到
+/// 放行三类误报：0–100 的量程/刻度（如「0 到 100 的情绪温度计」）、
+/// 快照数值的四舍五入写法（7418.97 → 7420）、与快照值相差 ≤0.5% 的近似写法。
 List<String> checkNumbers(Map<String, dynamic> editorial, Map<String, dynamic> data, {List<Map<String, dynamic>>? watchlist}) {
+  final snap = buildSnapshot(data, watchlist: watchlist);
   final allowed = <String>{};
-  _collectNumbers(buildSnapshot(data, watchlist: watchlist), allowed);
-  // 允许常见小整数 & 年份/日期/字数
-  for (var i = 0; i <= 40; i++) {
+  _collectNumbers(snap, allowed);
+  final allowedVals = <double>[];
+  void collectVals(dynamic v) {
+    if (v is num) {
+      allowedVals.add(v.toDouble());
+    } else if (v is String) {
+      for (final m in RegExp(r'-?\d[\d,]*(?:\.\d+)?').allMatches(v)) {
+        final d = double.tryParse(m.group(0)!.replaceAll(',', ''));
+        if (d != null) allowedVals.add(d);
+      }
+    } else if (v is List) {
+      for (final e in v) {
+        collectVals(e);
+      }
+    } else if (v is Map) {
+      for (final e in v.values) {
+        collectVals(e);
+      }
+    }
+  }
+
+  collectVals(snap);
+  // 允许 0–100 的小整数（含情绪温度计的 0–100 量程写法）& 年份
+  for (var i = 0; i <= 100; i++) {
     allowed.add('$i');
   }
   for (var y = 2020; y <= 2032; y++) {
     allowed.add('$y');
   }
+  bool roundedFrom(double x) {
+    for (final a in allowedVals) {
+      if ((x - a).abs() <= a.abs() * 0.005) return true; // ±0.5% 近似/四舍五入
+      for (final step in [10.0, 100.0, 1000.0]) {
+        if ((a / step).roundToDouble() * step == x) return true; // 取整到十/百/千位
+      }
+    }
+    return false;
+  }
+
   final issues = <String>{};
   void scan(dynamic v) {
     if (v is String) {
       for (final m in RegExp(r'\d[\d,]*(?:\.\d+)?').allMatches(v)) {
         final raw = _norm(m.group(0)!);
-        final isBig = raw.contains('.') || (double.tryParse(raw) ?? 0) >= 100;
-        if (isBig && !allowed.contains(raw)) {
-          issues.add(m.group(0)!);
-        }
+        final x = double.tryParse(raw);
+        final isBig = raw.contains('.') || (x ?? 0) >= 100;
+        if (!isBig) continue;
+        if (allowed.contains(raw)) continue;
+        if (x != null && roundedFrom(x)) continue;
+        issues.add(m.group(0)!);
       }
     } else if (v is List) {
       for (final e in v) {
