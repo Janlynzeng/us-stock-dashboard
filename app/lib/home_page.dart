@@ -355,6 +355,8 @@ class HomePageState extends State<HomePage> {
 
   bool _menuOpen = false;
 
+  double _cardH = 54; // 折叠卡标题行高度（LayoutBuilder 里按视口算）
+
   /// 选句问答：当前选区（正文里选中一段文字后，右下角 AI 按钮变成「?」）
   final ValueNotifier<QuoteSel?> _sel = ValueNotifier(null);
 
@@ -463,7 +465,11 @@ class HomePageState extends State<HomePage> {
             Expanded(
               child: loading || d == null
                   ? const Center(child: CircularProgressIndicator(color: C.accent))
-                  : RefreshIndicator(
+                  : LayoutBuilder(builder: (ctx, cons) {
+                      // 6 张折叠卡刚好铺满到悬浮胶囊之上：
+                      // 可用高 = 视口高；减顶部 16、底部留给胶囊 72、6 个 12 间距
+                      _cardH = ((cons.maxHeight - 16 - 72 - 72) / 6).clamp(46.0, 96.0).toDouble();
+                      return RefreshIndicator(
                       color: C.accent,
                       onRefresh: () async {
                         await refreshRemote();
@@ -471,10 +477,12 @@ class HomePageState extends State<HomePage> {
                       },
                       child: ListView(
                         controller: _scroll,
-                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 104),
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+                        physics: const AlwaysScrollableScrollPhysics(),
                         children: [
                           _ModuleCard(
                             key: _keys['m1'],
+                            collapsedHeight: _cardH,
                             expanded: _expanded.contains('m1'),
                             onToggle: () => _toggle('m1'),
                             num: '01',
@@ -484,6 +492,7 @@ class HomePageState extends State<HomePage> {
                           ),
                           _ModuleCard(
                             key: _keys['m2'],
+                            collapsedHeight: _cardH,
                             expanded: _expanded.contains('m2'),
                             onToggle: () => _toggle('m2'),
                             num: '02',
@@ -493,6 +502,7 @@ class HomePageState extends State<HomePage> {
                           ),
                           _ModuleCard(
                             key: _keys['m3'],
+                            collapsedHeight: _cardH,
                             expanded: _expanded.contains('m3'),
                             onToggle: () => _toggle('m3'),
                             num: '03',
@@ -502,6 +512,7 @@ class HomePageState extends State<HomePage> {
                           ),
                           _ModuleCard(
                             key: _keys['m4'],
+                            collapsedHeight: _cardH,
                             expanded: _expanded.contains('m4'),
                             onToggle: () => _toggle('m4'),
                             num: '04',
@@ -525,6 +536,7 @@ class HomePageState extends State<HomePage> {
                           ),
                           _ModuleCard(
                             key: _keys['m5'],
+                            collapsedHeight: _cardH,
                             expanded: _expanded.contains('m5'),
                             onToggle: () => _toggle('m5'),
                             num: '05',
@@ -534,6 +546,7 @@ class HomePageState extends State<HomePage> {
                           ),
                           _ModuleCard(
                             key: _keys['m6'],
+                            collapsedHeight: _cardH,
                             expanded: _expanded.contains('m6'),
                             onToggle: () => _toggle('m6'),
                             num: '06',
@@ -544,7 +557,8 @@ class HomePageState extends State<HomePage> {
                           _EditorialStatus(edError: edError, edBusy: edBusy, isSample: edIsSample),
                         ],
                       ),
-                    ),
+                    );
+                    }),
             ),
           ],
         ),
@@ -1003,9 +1017,10 @@ class _ModuleCard extends StatefulWidget {
   final bool expanded;
   final VoidCallback onToggle;
   final Widget child;
+  final double collapsedHeight; // 折叠态标题行高度（按一屏刚好放下 6 张算出来的）
   const _ModuleCard({
     super.key, required this.num, required this.en, required this.title, required this.child,
-    required this.expanded, required this.onToggle,
+    required this.expanded, required this.onToggle, this.collapsedHeight = 54,
   });
 
   @override
@@ -1071,7 +1086,8 @@ class _ModuleCardState extends State<_ModuleCard> with SingleTickerProviderState
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 280),
                 curve: Curves.easeOutCubic,
-                padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+                height: widget.collapsedHeight,
+                padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
                 decoration: BoxDecoration(
                   border: Border(bottom: BorderSide(color: expanded ? C.border : Colors.transparent)),
                 ),
