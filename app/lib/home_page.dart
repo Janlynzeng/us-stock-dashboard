@@ -467,8 +467,8 @@ class HomePageState extends State<HomePage> {
                   ? const Center(child: CircularProgressIndicator(color: C.accent))
                   : LayoutBuilder(builder: (ctx, cons) {
                       // 6 张折叠卡刚好铺满到悬浮胶囊之上：
-                      // 可用高 = 视口高；减顶部 16、底部留给胶囊 72、6 个 12 间距
-                      _cardH = ((cons.maxHeight - 16 - 72 - 72) / 6).clamp(46.0, 96.0).toDouble();
+                      // 可用高 = 视口高；减顶部 16、底部留给胶囊的余量 88、6 个 12 间距
+                      _cardH = ((cons.maxHeight - 16 - 88 - 72) / 6).clamp(46.0, 96.0).toDouble();
                       return RefreshIndicator(
                       color: C.accent,
                       onRefresh: () async {
@@ -1087,6 +1087,7 @@ class _ModuleCardState extends State<_ModuleCard> with SingleTickerProviderState
                 duration: const Duration(milliseconds: 280),
                 curve: Curves.easeOutCubic,
                 height: widget.collapsedHeight,
+                alignment: Alignment.centerLeft,
                 padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
                 decoration: BoxDecoration(
                   border: Border(bottom: BorderSide(color: expanded ? C.border : Colors.transparent)),
