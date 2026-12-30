@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T14:58:11+08:00",
+ "generatedAt": "2026-12-30T17:40:39+08:00",
  "marketDate": "2026-12-29",
  "indices": [
   {
@@ -37,10 +37,10 @@
   }
  ],
  "vix": {
-  "value": 15.55,
-  "chg": 0.12,
-  "chgPct": 0.78,
-  "prev": 15.430000000000001
+  "value": 15.7,
+  "chg": 0.15,
+  "chgPct": 0.96,
+  "prev": 15.549999999999999
  },
  "cryptoFng": {
   "value": 10,
@@ -62,30 +62,30 @@
    "value": 0.22
   },
   "dxy": {
-   "value": 106.799,
-   "chg": -0.007,
-   "chgPct": -0.01,
+   "value": 106.879,
+   "chg": 0.073,
+   "chgPct": 0.07,
    "decimals": 3,
    "name": "ICE U.S. Dollar Index"
   },
   "wti": {
-   "value": 78.12,
-   "chg": -0.81,
-   "chgPct": -1.03,
+   "value": 77.77,
+   "chg": -1.16,
+   "chgPct": -1.47,
    "decimals": 2,
    "name": "WTI Crude (Feb'27)"
   },
   "gold": {
-   "value": 3578.4,
-   "chg": 14.2,
-   "chgPct": 0.4,
+   "value": 3561.5,
+   "chg": -2.7,
+   "chgPct": -0.08,
    "decimals": 2,
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 48641.2,
-   "chg": 534.85,
-   "chgPct": 1.11,
+   "value": 48669.28,
+   "chg": 562.93,
+   "chgPct": 1.17,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -179,7 +179,7 @@
    "heat": 96.0,
    "heatPrev": 0.0,
    "tradeIndex": 100.0,
-   "searchIndex": 87.0,
+   "searchIndex": 89.0,
    "newsIndex": 100.0,
    "newsTitle": "英伟达AI芯片市场主导地位面临挑战 客户转向替代芯片"
   },
@@ -189,11 +189,11 @@
    "name": "Anthropic",
    "price": 150.34,
    "chgPct": -2.48,
-   "heat": 94.0,
+   "heat": 95.0,
    "heatPrev": 0.0,
-   "tradeIndex": 94.0,
+   "tradeIndex": 97.0,
    "searchIndex": 100.0,
-   "newsIndex": 86.0,
+   "newsIndex": 88.0,
    "newsTitle": "头部AI厂商首次公开披露前沿闭源模型代码被窃取，FBI介入追查；网络安全概念指数再度刷新历史新高"
   },
   {
@@ -202,11 +202,11 @@
    "name": "美光科技",
    "price": 712.35,
    "chgPct": -4.54,
-   "heat": 78.0,
+   "heat": 80.0,
    "heatPrev": 0.0,
-   "tradeIndex": 92.0,
+   "tradeIndex": 95.0,
    "searchIndex": 57.0,
-   "newsIndex": 84.0,
+   "newsIndex": 87.0,
    "newsTitle": "存储热潮迎拐点！机构预测：明年Q1 DRAM合约价涨幅收敛 NAND转跌"
   },
   {
@@ -215,11 +215,11 @@
    "name": "SpaceX",
    "price": 154.5,
    "chgPct": 0.02,
-   "heat": 70.0,
+   "heat": 73.0,
    "heatPrev": 0.0,
-   "tradeIndex": 95.0,
-   "searchIndex": 39.0,
-   "newsIndex": 74.0,
+   "tradeIndex": 98.0,
+   "searchIndex": 42.0,
+   "newsIndex": 78.0,
    "newsTitle": "马斯克要把“星链”搬上月球！SpaceX申请部署605颗卫星，打造地月高速通信网络"
   },
   {
@@ -228,15 +228,15 @@
    "name": "谷歌-C",
    "price": 281.75,
    "chgPct": -1.4,
-   "heat": 35.0,
-   "heatPrev": 5.0,
-   "tradeIndex": 30.0,
-   "searchIndex": 43.0,
-   "newsIndex": 31.0,
+   "heat": 40.0,
+   "heatPrev": 6.0,
+   "tradeIndex": 32.0,
+   "searchIndex": 51.0,
+   "newsIndex": 36.0,
    "newsTitle": "平安夜被偷家，5TB截图疯传，谷歌到底丢了什么？最值钱的模型权重丢没丢？"
   }
  ],
- "hotAt": "2026-12-30T14:58:11+08:00",
+ "hotAt": "2026-12-30T17:40:39+08:00",
  "watchlist": [
   {
    "code": "AAPL",
@@ -400,6 +400,12 @@
    "source": "CNBC"
   },
   {
+   "title": "Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike",
+   "url": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
+   "ts": "Wed, 30 Dec 2026 07:49:43 GMT",
+   "source": "CNBC"
+  },
+  {
    "title": "Google says attacker stole code of Gemini AI models in cyber breach",
    "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
    "ts": "Tue, 29 Dec 2026 21:08:46 GMT",
@@ -414,19 +420,13 @@
   {
    "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
    "url": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
-   "ts": "Wed, 30 Dec 2026 06:44:16 GMT",
+   "ts": "Wed, 30 Dec 2026 07:50:23 GMT",
    "source": "CNBC"
   },
   {
    "title": "From diamonds to wine, luxury investments are in a downturn — but &apos;emotional dividends&apos; are paying out",
    "url": "https://www.cnbc.com/2026/12/30/luxury-collectibles-investment-emotional-yield.html",
    "ts": "Wed, 30 Dec 2026 06:00:01 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "China&apos;s stock market is headed for its worst year since 2022. Here’s what to expect in 2027",
-   "url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
-   "ts": "Wed, 30 Dec 2026 04:51:27 GMT",
    "source": "CNBC"
   },
   {
@@ -439,6 +439,12 @@
    "title": "Here&apos;s when it may make sense to reduce your 401(k) contributions",
    "url": "https://www.cnbc.com/2026/12/28/when-to-reduce-401k-contributions.html",
    "ts": "Mon, 28 Dec 2026 15:15:10 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "China&apos;s stock market is headed for its worst year since 2022. Here’s what to expect in 2027",
+   "url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+   "ts": "Wed, 30 Dec 2026 04:51:27 GMT",
    "source": "CNBC"
   },
   {
@@ -457,12 +463,6 @@
    "title": "Amazon shares are doing something unusual",
    "url": "https://www.cnbc.com/2026/12/29/amazon-shares-are-doing-something-unusual.html",
    "ts": "Tue, 29 Dec 2026 16:55:33 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "Corporate insiders used trusts to avoid gift tax and pass at least $178 billion to heirs, study finds",
-   "url": "https://www.cnbc.com/2026/12/29/executives-passed-178-billion-to-heirs-tax-free-using-trusts-new-study.html",
-   "ts": "Tue, 29 Dec 2026 14:12:06 GMT",
    "source": "CNBC"
   },
   {
@@ -514,87 +514,87 @@
    "source": "CNBC Markets"
   },
   {
-   "title": "欧洲难以在俄乌冲突谈判中争取席位",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfwyun1368459.shtml",
-   "ts": 1798613564,
+   "title": "Anthropic、OpenAI等AI公司首席执行官将出席2月听证会",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfxfak1385435.shtml",
+   "ts": 1798623537,
    "source": "新浪财经"
   },
   {
-   "title": "美国法官认定特朗普出售帖文优先访问权可能违宪",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfwyue9313187.shtml",
-   "ts": 1798613468,
+   "title": "政策东风“点火”！“宁王”万亿元市值归来→",
+   "url": "https://finance.sina.com.cn/stock/s/2026-12-30/doc-inkfxfae5178808.shtml",
+   "ts": 1798623292,
    "source": "新浪财经"
   },
   {
-   "title": "美国法院叫停个股永续合约交易，特朗普政府金融监管改革遭遇挫折",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfwyue9310960.shtml",
-   "ts": 1798613310,
+   "title": "这位分析师精准预判了伊朗战争对油价的影响。她认为接下来会怎样？",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfxfae5175253.shtml",
+   "ts": 1798623290,
    "source": "新浪财经"
   },
   {
-   "title": "一系列迹象白哦名，美考虑重启对伊朗大规模军事行动",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfwyun1361389.shtml",
-   "ts": 1798613067,
+   "title": "揭秘“真相机器”：Kalshi没有告诉你的事",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfxfah0797506.shtml",
+   "ts": 1798623020,
    "source": "新浪财经"
   },
   {
-   "title": "受古巴遭袭影响，韩国股市在年内最后一个交易日下跌逾1%",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfwyuh5152264.shtml",
-   "ts": 1798612909,
+   "title": "苹果接受三星约30%的手机内存涨价，AI服务器挤压移动DRAM供应",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfxfah0795696.shtml",
+   "ts": 1798622828,
    "source": "新浪财经"
   },
   {
-   "title": "日本股市迎来十余年来最惨淡上市年",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfwyuk0776921.shtml",
-   "ts": 1798612795,
+   "title": "美联储会议纪要公布前，美债收益率小幅上行，交易员权衡1月加息可能",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfxfaa9319692.shtml",
+   "ts": 1798622623,
    "source": "新浪财经"
   },
   {
-   "title": "OpenAI基金会提前实现10亿美元拨款承诺目标",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfwyun1356530.shtml",
-   "ts": 1798612711,
+   "title": "甲骨文拟从博通融资157亿美元，用于采购OpenAI芯片",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfxfah0791461.shtml",
+   "ts": 1798622520,
    "source": "新浪财经"
   },
   {
-   "title": "鲁比奥与劳尔·卡斯特罗外孙通话，美国以进一步军事打击向古巴施压",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfwyuh5148524.shtml",
-   "ts": 1798612602,
+   "title": "2027年比特币最大胆预测出炉：2.5万美元至15万美元",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfxfah0789761.shtml",
+   "ts": 1798622393,
    "source": "新浪财经"
   },
   {
-   "title": "伊朗战争拖累海湾地区交易活动降至八年来最低水平",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfwyuk0773538.shtml",
-   "ts": 1798612510,
+   "title": "从钻石到葡萄酒：奢侈品投资进入下行周期，但“情绪红利”仍在兑现",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfxfah0788065.shtml",
+   "ts": 1798622243,
    "source": "新浪财经"
   },
   {
-   "title": "博通拟向甲骨文提供157亿美元融资，OpenAI自研芯片迎来首笔大规模融资支持",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfwyuk0771713.shtml",
-   "ts": 1798612337,
+   "title": "4000点狂飙、9000点见顶、5000点收官：韩国股市走过历史性的一年",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfxfaa9312514.shtml",
+   "ts": 1798622064,
    "source": "新浪财经"
   },
   {
-   "title": "韩国出台指引，以保护公共呼叫中心工作人员免受AI来电骚扰",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfwyun1351450.shtml",
-   "ts": 1798612249,
+   "title": "Claude Desktop隐私争议，考验Anthropic的安全叙事",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfxfaa9309920.shtml",
+   "ts": 1798621878,
    "source": "新浪财经"
   },
   {
-   "title": "AI驱动巨型并购，2026年全球并购总额突破5万亿美元",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfwyue9297133.shtml",
-   "ts": 1798612211,
+   "title": "炼油商恢复购汇 卢比料走出25年来最差连跌行情",
+   "url": "https://finance.sina.com.cn/world/2026-12-30/doc-inkfxfah0781414.shtml",
+   "ts": 1798621738,
    "source": "新浪财经"
   },
   {
-   "title": "Anthropic IPO遭美国证券交易委员会密集问询",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfwyun1348594.shtml",
-   "ts": 1798611937,
+   "title": "亚洲航运股上涨 市场押注古巴风险推高运费",
+   "url": "https://finance.sina.com.cn/world/2026-12-30/doc-inkfxfak1361342.shtml",
+   "ts": 1798621685,
    "source": "新浪财经"
   },
   {
-   "title": "以低价闻名的亚马逊，如今却因涉嫌抬高商品售价而走上被告席",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfwyun1343622.shtml",
-   "ts": 1798611488,
+   "title": "印度发布国际航班绿色航油政策草案",
+   "url": "https://finance.sina.com.cn/world/2026-12-30/doc-inkfxfaa9306690.shtml",
+   "ts": 1798621623,
    "source": "新浪财经"
   }
  ],
