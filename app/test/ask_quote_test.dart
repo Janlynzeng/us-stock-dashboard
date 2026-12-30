@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:us_dashboard/ask_sheet.dart';
 import 'package:us_dashboard/chat_page.dart';
 import 'package:us_dashboard/home_page.dart';
 
@@ -59,5 +60,21 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byIcon(Icons.chat_bubble_outline), findsOneWidget);
     expect(find.byIcon(Icons.question_mark), findsNothing);
+  });
+
+  test('松手吸附：快速上拉/大幅上拉 → 全屏；快速下拉 → 关掉；慢速就近吸附', () {
+    const avail = 800.0;
+    // 快速上拉（-1400px/s → up 1400）
+    expect(nextAskSheetFrac(frac: 0.58, velocityUp: 1400, dragUpPx: 40, avail: avail), 1.0);
+    // 幅度大但速度慢（拉了 250px = 31%）且方向向上
+    expect(nextAskSheetFrac(frac: 0.6, velocityUp: 120, dragUpPx: 250, avail: avail), 1.0);
+    // 轻点一下没怎么动 → 回半屏
+    expect(nextAskSheetFrac(frac: 0.7, velocityUp: 50, dragUpPx: 30, avail: avail), 0.58);
+    // 慢速拉到 85% → 全屏
+    expect(nextAskSheetFrac(frac: 0.85, velocityUp: 20, dragUpPx: 100, avail: avail), 1.0);
+    // 快速下拉且已在低位 → 关掉
+    expect(nextAskSheetFrac(frac: 0.4, velocityUp: -1200, dragUpPx: -200, avail: avail), isNull);
+    // 快速下拉但还高 → 回半屏
+    expect(nextAskSheetFrac(frac: 0.75, velocityUp: -1000, dragUpPx: -100, avail: avail), 0.58);
   });
 }
