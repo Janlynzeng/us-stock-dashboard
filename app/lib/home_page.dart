@@ -438,65 +438,6 @@ class HomePageState extends State<HomePage> {
     });
   }
 
-  /// 收起时标题栏下面那一行关键数字摘要
-  String _summaryFor(String key) {
-    final d = data;
-    if (d == null) return '';
-    try {
-      switch (key) {
-        case 'm1':
-          final idx = (d['indices'] as List? ?? []).cast<Map>();
-          Map? find(String id) {
-            for (final i in idx) {
-              if (i['id'] == id) return i;
-            }
-            return null;
-          }
-
-          final sp = find('INX');
-          final nq = find('IXIC');
-          final vix = d['vix'] as Map?;
-          final parts = <String>[];
-          if (sp != null) parts.add('标普 ${fmtPct(sp['chgPct'] as num?)}');
-          if (nq != null) parts.add('纳指 ${fmtPct(nq['chgPct'] as num?)}');
-          if (vix?['value'] != null) parts.add('VIX ${(vix!['value'] as num).toStringAsFixed(2)}');
-          return parts.join(' · ');
-        case 'm2':
-          final ev = ed?['events'] as List?;
-          if (ev == null || ev.isEmpty) return '点评待生成';
-          return '${ev.length} 件大事';
-        case 'm3':
-          final sectors = (d['sectors'] as List? ?? []).cast<Map>();
-          final hot = (d['hot'] as List? ?? []).cast<Map>();
-          final parts = <String>[];
-          if (sectors.isNotEmpty) parts.add('领涨 ${sectors.first['name']} ${fmtPct(sectors.first['chgPct'] as num?)}');
-          if (hot.isNotEmpty) parts.add('热度 #1 ${hot.first['code']}');
-          return parts.join(' · ');
-        case 'm4':
-          final wl = effectiveWatchlist;
-          if (wl.isEmpty) return '空';
-          final first = wl.first;
-          return '${wl.length} 只 · ${first['code']} ${fmtPct(first['chgPct'] as num?)}';
-        case 'm5':
-          final cal = futureCalendar(d['calendar'] as List? ?? []);
-          if (cal.isEmpty) return '接下来暂无日程';
-          final c = cal.first;
-          return '${c['md']} ${c['weekday']} ${c['title']}';
-        case 'm6':
-          final m = (d['metrics'] as Map?) ?? {};
-          final parts = <String>[];
-          final t10 = m['us10y'] as Map?;
-          if (t10 != null) parts.add('10Y ${(t10['value'] as num).toStringAsFixed(2)}%');
-          final g = m['gold'] as Map?;
-          if (g?['value'] != null) parts.add('金 \$${fmtNum(g!['value'] as num?, d: 0)}');
-          final b = m['btc'] as Map?;
-          if (b?['value'] != null) parts.add('币 \$${fmtNum(b!['value'] as num?, d: 0)}');
-          return parts.join(' · ');
-      }
-    } catch (_) {}
-    return '';
-  }
-
   @override
   Widget build(BuildContext context) {
     final d = data;
@@ -536,7 +477,6 @@ class HomePageState extends State<HomePage> {
                             key: _keys['m1'],
                             expanded: _expanded.contains('m1'),
                             onToggle: () => _toggle('m1'),
-                            summary: _summaryFor('m1'),
                             num: '01',
                             en: 'Market Pulse',
                             title: '昨夜市场怎么样？',
@@ -546,7 +486,6 @@ class HomePageState extends State<HomePage> {
                             key: _keys['m2'],
                             expanded: _expanded.contains('m2'),
                             onToggle: () => _toggle('m2'),
-                            summary: _summaryFor('m2'),
                             num: '02',
                             en: 'What Moved the Market',
                             title: '发生了什么大事？',
@@ -556,7 +495,6 @@ class HomePageState extends State<HomePage> {
                             key: _keys['m3'],
                             expanded: _expanded.contains('m3'),
                             onToggle: () => _toggle('m3'),
-                            summary: _summaryFor('m3'),
                             num: '03',
                             en: 'Market Theme',
                             title: '大家在交易和关注什么？',
@@ -566,7 +504,6 @@ class HomePageState extends State<HomePage> {
                             key: _keys['m4'],
                             expanded: _expanded.contains('m4'),
                             onToggle: () => _toggle('m4'),
-                            summary: _summaryFor('m4'),
                             num: '04',
                             en: 'Watchlist',
                             title: '我的自选股怎么样了？',
@@ -590,7 +527,6 @@ class HomePageState extends State<HomePage> {
                             key: _keys['m5'],
                             expanded: _expanded.contains('m5'),
                             onToggle: () => _toggle('m5'),
-                            summary: _summaryFor('m5'),
                             num: '05',
                             en: 'Coming Up',
                             title: '接下来要注意什么？',
@@ -600,7 +536,6 @@ class HomePageState extends State<HomePage> {
                             key: _keys['m6'],
                             expanded: _expanded.contains('m6'),
                             onToggle: () => _toggle('m6'),
-                            summary: _summaryFor('m6'),
                             num: '06',
                             en: 'Dashboard',
                             title: '核心指标仪表盘',
@@ -1065,13 +1000,12 @@ class _ModuleCard extends StatefulWidget {
   final String num;
   final String en;
   final String title;
-  final String? summary;
   final bool expanded;
   final VoidCallback onToggle;
   final Widget child;
   const _ModuleCard({
     super.key, required this.num, required this.en, required this.title, required this.child,
-    required this.expanded, required this.onToggle, this.summary,
+    required this.expanded, required this.onToggle,
   });
 
   @override
@@ -1117,7 +1051,7 @@ class _ModuleCardState extends State<_ModuleCard> with SingleTickerProviderState
   Widget build(BuildContext context) {
     final expanded = widget.expanded;
     return Container(
-      margin: const EdgeInsets.only(bottom: 20),
+      margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
         color: C.card,
         borderRadius: BorderRadius.circular(14),
@@ -1137,7 +1071,7 @@ class _ModuleCardState extends State<_ModuleCard> with SingleTickerProviderState
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 280),
                 curve: Curves.easeOutCubic,
-                padding: const EdgeInsets.fromLTRB(18, 14, 12, 14),
+                padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
                 decoration: BoxDecoration(
                   border: Border(bottom: BorderSide(color: expanded ? C.border : Colors.transparent)),
                 ),
@@ -1145,40 +1079,19 @@ class _ModuleCardState extends State<_ModuleCard> with SingleTickerProviderState
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Container(
-                      width: 42,
-                      height: 42,
+                      width: 34,
+                      height: 34,
                       alignment: Alignment.center,
                       decoration: const BoxDecoration(color: C.ink, shape: BoxShape.circle),
-                      child: Text(widget.num, style: serif(18, w: FontWeight.w900, color: Colors.white)),
+                      child: Text(widget.num, style: serif(14, w: FontWeight.w900, color: Colors.white)),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(widget.en.toUpperCase(), style: sans(10, w: FontWeight.w600, color: C.inkLight, ls: 1.4)),
-                          Text(widget.title, style: serif(19, w: FontWeight.w700, h: 1.3)),
-                          if ((widget.summary ?? '').isNotEmpty)
-                            AnimatedBuilder(
-                              animation: _size,
-                              builder: (_, __) {
-                                final s = (1 - _size.value).clamp(0.0, 1.0);
-                                if (s <= 0.001) return const SizedBox.shrink();
-                                return ClipRect(
-                                  child: Align(
-                                    alignment: Alignment.topLeft,
-                                    heightFactor: s,
-                                    child: Opacity(
-                                      opacity: s,
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(top: 4),
-                                        child: Text(widget.summary!, style: mono(11.5, w: FontWeight.w500, color: C.inkSec, h: 1.5)),
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
+                          Text(widget.en.toUpperCase(), style: sans(9.5, w: FontWeight.w600, color: C.inkLight, ls: 1.2, h: 1.2)),
+                          Text(widget.title, style: serif(17, w: FontWeight.w700, h: 1.25)),
                         ],
                       ),
                     ),
