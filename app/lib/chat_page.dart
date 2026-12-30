@@ -178,6 +178,28 @@ $edTxt
 $news''';
 }
 
+/// 拼 system 提示词（对外可测）。quoted = 用户在板块里选中的原句
+String buildChatSystemPrompt({
+  required Map<String, dynamic> data,
+  Map<String, dynamic>? ed,
+  List<Map<String, dynamic>>? watchlist,
+  String scope = 'all',
+  String? quoted,
+}) {
+  var sys = _chatSystemPrompt(data, ed, watchlist, scope: scope);
+  final q = (quoted ?? '').trim();
+  if (q.isNotEmpty) {
+    sys += '\n\n【用户在板块里选中的句子】\n$q\n\n用户接下来会就这句话提问：先用白话解释这句话本身在当前板块里是什么意思，再结合上面【今日快照】和【今日 AI 点评】里整个板块的内容来回答，不要只看这一句。';
+  }
+  return sys;
+}
+
+/// 组装最终发给模型的 messages（system 在最前，再接多轮 history）
+List<Map<String, String>> buildChatMessages({required String system, required List<Map<String, String>> history}) => [
+      {'role': 'system', 'content': system},
+      ...history,
+    ];
+
 /// 流式对话：返回最终全文；中间每来一段调用 onDelta
 Future<String> streamChat({
   required AppSettings s,
@@ -185,6 +207,7 @@ Future<String> streamChat({
   required Map<String, dynamic>? ed,
   List<Map<String, dynamic>>? watchlist,
   String scope = 'all',
+  String? quoted,
   required List<Map<String, String>> history, // 之前的多轮（不含 system）
   required void Function(String soFar) onDelta,
 }) async {
@@ -193,11 +216,8 @@ Future<String> streamChat({
   final client = http.Client();
   final buf = StringBuffer();
   try {
-    final sys = _chatSystemPrompt(data, ed, watchlist, scope: scope);
-    final msgs = <Map<String, String>>[
-      {'role': 'system', 'content': sys},
-      ...history,
-    ];
+    final sys = buildChatSystemPrompt(data: data, ed: ed, watchlist: watchlist, scope: scope, quoted: quoted);
+    final msgs = buildChatMessages(system: sys, history: history);
     final req = http.Request('POST', uri);
     req.headers.addAll({
       'Content-Type': 'application/json',

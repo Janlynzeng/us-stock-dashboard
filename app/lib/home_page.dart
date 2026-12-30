@@ -5,6 +5,7 @@ import 'dart:ui' show FontFeature;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
+import 'ask_sheet.dart';
 import 'chat_page.dart';
 import 'editorial.dart';
 import 'ledger_page.dart';
@@ -354,6 +355,41 @@ class HomePageState extends State<HomePage> {
 
   bool _menuOpen = false;
 
+  /// 选句问答：当前选区（正文里选中一段文字后，右下角 AI 按钮变成「?」）
+  final ValueNotifier<QuoteSel?> _sel = ValueNotifier(null);
+
+  /// 已打开的半屏问答窗的引用
+  AskQuote? _ask;
+  void _onBlockSelection(String scope, String text) {
+    final t = text.trim();
+    if (t.isEmpty) {
+      final cur = _sel.value;
+      if (cur != null && cur.scope == scope) {
+        // 等一帧：若新的选区已经落在别的板块，就不要把它清掉
+        Future.microtask(() {
+          if (identical(_sel.value, cur)) _sel.value = null;
+        });
+      }
+      return;
+    }
+    _sel.value = QuoteSel(scope, t);
+  }
+
+  Future<void> _openAsk(QuoteSel sel) async {
+    final s = settings;
+    final d = data;
+    if (s == null || d == null) return;
+    if (s.apiKey.trim().isEmpty) {
+      await _openChat(); // 复用「先填 API Key」的提示
+      return;
+    }
+    _sel.value = null;
+    setState(() {
+      _menuOpen = false;
+      _ask = AskQuote(sel.scope, sel.text);
+    });
+  }
+
   Future<void> _openChat() async {
     final s = settings;
     final d = data;
@@ -500,7 +536,7 @@ class HomePageState extends State<HomePage> {
                             num: '01',
                             en: 'Market Pulse',
                             title: '昨夜市场怎么样？',
-                            child: _Module1(data: d, ed: ed),
+                            child: _SelectableBlock(scope: 'm1', onSelect: _onBlockSelection, child: _Module1(data: d, ed: ed)),
                           ),
                           _ModuleCard(
                             key: _keys['m2'],
@@ -510,7 +546,7 @@ class HomePageState extends State<HomePage> {
                             num: '02',
                             en: 'What Moved the Market',
                             title: '发生了什么大事？',
-                            child: _Module2(ed: ed, onGenerate: () => generate(), edBusy: edBusy),
+                            child: _SelectableBlock(scope: 'm2', onSelect: _onBlockSelection, child: _Module2(ed: ed, onGenerate: () => generate(), edBusy: edBusy)),
                           ),
                           _ModuleCard(
                             key: _keys['m3'],
@@ -520,7 +556,7 @@ class HomePageState extends State<HomePage> {
                             num: '03',
                             en: 'Market Theme',
                             title: '大家在交易和关注什么？',
-                            child: _Module3(data: d, ed: ed),
+                            child: _SelectableBlock(scope: 'm3', onSelect: _onBlockSelection, child: _Module3(data: d, ed: ed)),
                           ),
                           _ModuleCard(
                             key: _keys['m4'],
@@ -530,15 +566,19 @@ class HomePageState extends State<HomePage> {
                             num: '04',
                             en: 'Watchlist',
                             title: '我的自选股怎么样了？',
-                            child: _Module4(
-                              watchlist: effectiveWatchlist,
-                              ed: ed,
-                              onAdd: addStock,
-                              onRemove: removeStock,
-                              onReset: resetWatchlist,
-                              msg: wlMsg,
-                              busy: wlBusy,
-                              isCustom: wlOverride != null,
+                            child: _SelectableBlock(
+                              scope: 'm4',
+                              onSelect: _onBlockSelection,
+                              child: _Module4(
+                                watchlist: effectiveWatchlist,
+                                ed: ed,
+                                onAdd: addStock,
+                                onRemove: removeStock,
+                                onReset: resetWatchlist,
+                                msg: wlMsg,
+                                busy: wlBusy,
+                                isCustom: wlOverride != null,
+                              ),
                             ),
                           ),
                           _ModuleCard(
@@ -549,7 +589,7 @@ class HomePageState extends State<HomePage> {
                             num: '05',
                             en: 'Coming Up',
                             title: '接下来要注意什么？',
-                            child: _Module5(data: d, ed: ed),
+                            child: _SelectableBlock(scope: 'm5', onSelect: _onBlockSelection, child: _Module5(data: d, ed: ed)),
                           ),
                           _ModuleCard(
                             key: _keys['m6'],
@@ -559,7 +599,7 @@ class HomePageState extends State<HomePage> {
                             num: '06',
                             en: 'Dashboard',
                             title: '核心指标仪表盘',
-                            child: _Module6(data: d, ed: ed),
+                            child: _SelectableBlock(scope: 'm6', onSelect: _onBlockSelection, child: _Module6(data: d, ed: ed)),
                           ),
                           _EditorialStatus(edError: edError, edBusy: edBusy, isSample: edIsSample),
                           _Footer(data: d),
@@ -596,8 +636,31 @@ class HomePageState extends State<HomePage> {
             Positioned(
               right: 16,
               bottom: 16,
-              child: _ChatFab(onTap: _openChat, open: _menuOpen),
+              child: ValueListenableBuilder<QuoteSel?>(
+                valueListenable: _sel,
+                builder: (_, sel, __) => ChatFab(
+                  onTap: sel == null ? _openChat : () => _openAsk(sel),
+                  open: _menuOpen,
+                  asking: sel != null,
+                ),
+              ),
             ),
+            // 选句问答：半屏悬浮窗（从 AI 按钮处升起，可上拖到全屏）
+            if (_ask != null && !_showLedger)
+              Positioned.fill(
+                child: AskSheet(
+                  key: ValueKey(_ask!.scope + _ask!.text),
+                  data: d!,
+                  ed: ed,
+                  settings: settings!,
+                  watchlist: effectiveWatchlist,
+                  scope: _ask!.scope,
+                  quote: _ask!.text,
+                  onClosed: () {
+                    if (mounted) setState(() => _ask = null);
+                  },
+                ),
+              ),
             // 底部悬浮胶囊：报告 ↔ 台账
             Positioned(
               left: 0,
@@ -608,6 +671,7 @@ class HomePageState extends State<HomePage> {
                   showLedger: _showLedger,
                   onChanged: (v) {
                     if (v == _showLedger) return;
+                    _sel.value = null;
                     setState(() {
                       _showLedger = v;
                       _menuOpen = false;
@@ -915,10 +979,11 @@ class _ChatMenuState extends State<_ChatMenu> with SingleTickerProviderStateMixi
   }
 }
 
-class _ChatFab extends StatelessWidget {
+class ChatFab extends StatelessWidget {
   final VoidCallback onTap;
   final bool open;
-  const _ChatFab({required this.onTap, this.open = false});
+  final bool asking; // 有选区时变成「?」
+  const ChatFab({super.key, required this.onTap, this.open = false, this.asking = false});
 
   @override
   Widget build(BuildContext context) {
@@ -938,12 +1003,14 @@ class _ChatFab extends StatelessWidget {
             turns: Tween<double>(begin: 0.85, end: 1).animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic)),
             child: FadeTransition(opacity: anim, child: child),
           ),
-          child: Icon(
-            open ? Icons.close : Icons.chat_bubble_outline,
-            key: ValueKey<bool>(open),
-            color: Colors.white,
-            size: 24,
-          ),
+          child: asking
+              ? Text('?', key: const ValueKey('ask'), style: serif(26, w: FontWeight.w700, color: Colors.white, h: 1.0))
+              : Icon(
+                  open ? Icons.close : Icons.chat_bubble_outline,
+                  key: ValueKey<bool>(open),
+                  color: Colors.white,
+                  size: 24,
+                ),
         ),
       ),
     );
@@ -2530,6 +2597,36 @@ class _Footer extends StatelessWidget {
           Text(upd, style: sans(11.5, color: C.inkLight)),
         ],
       ],
+    );
+  }
+}
+
+
+/// 一个板块的正文选区
+class QuoteSel {
+  final String scope;
+  final String text;
+  const QuoteSel(this.scope, this.text);
+}
+
+class AskQuote {
+  final String scope;
+  final String text;
+  const AskQuote(this.scope, this.text);
+}
+
+/// 给一个板块正文包上「可长按选中」
+class _SelectableBlock extends StatelessWidget {
+  final String scope;
+  final void Function(String scope, String text) onSelect;
+  final Widget child;
+  const _SelectableBlock({required this.scope, required this.onSelect, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return SelectionArea(
+      onSelectionChanged: (c) => onSelect(scope, c?.plainText ?? ''),
+      child: child,
     );
   }
 }

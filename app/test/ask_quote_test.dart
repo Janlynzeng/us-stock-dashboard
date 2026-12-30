@@ -1,0 +1,63 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:us_dashboard/chat_page.dart';
+import 'package:us_dashboard/home_page.dart';
+
+void main() {
+  final data = {
+    'marketDate': '2026-12-28',
+    'indices': [
+      {'id': 'INX', 'name': '标普500', 'value': 7418.97, 'prev': 7430.93, 'chg': -11.96, 'chgPct': -0.16, 'high': 7422.55, 'low': 7379.1},
+    ],
+    'vix': {'value': 15.85, 'chgPct': 2.72},
+    'sectors': [
+      {'name': '能源', 'chgPct': 0.35}
+    ],
+    'metrics': {
+      'us10y': {'value': 5.04, 'chgPp': 0.0}
+    },
+    'news': [],
+    'calendar': [],
+    'hot': [],
+    'watchlist': [],
+  };
+  final ed = {
+    'pulse': {'one': '三大指数小幅收低'},
+    'theme': {'main': '主线是防守'},
+    'metrics': {'us10y': '10年期5.04%'},
+  };
+
+  test('问句 prompt：带选中句 + 板块快照 + 板块点评，且不带别的板块', () {
+    final sys = buildChatSystemPrompt(data: data, ed: ed, watchlist: [], scope: 'm1', quoted: '标普500跌0.16%');
+    expect(sys.contains('【用户在板块里选中的句子】'), true);
+    expect(sys.contains('标普500跌0.16%'), true);
+    expect(sys.contains('7418.97'), true); // m1 快照
+    expect(sys.contains('三大指数小幅收低'), true); // m1 点评
+    expect(sys.contains('主线是防守'), false); // 别的板块点评不应出现
+    expect(sys.contains('5.04'), false); // 别的板块快照不应出现
+  });
+
+  test('messages 顺序：system 在最前，多轮历史原样接在后面', () {
+    final m = buildChatMessages(system: 'SYS', history: [
+      {'role': 'user', 'content': 'q1'},
+      {'role': 'assistant', 'content': 'a1'},
+      {'role': 'user', 'content': 'q2'},
+    ]);
+    expect(m.length, 4);
+    expect(m[0]['role'], 'system');
+    expect(m[0]['content'], 'SYS');
+    expect(m[1]['content'], 'q1');
+    expect(m[2]['role'], 'assistant');
+    expect(m[3]['content'], 'q2');
+  });
+
+  testWidgets('ChatFab：有选区显示「?」，没选区显示聊天气泡', (t) async {
+    await t.pumpWidget(MaterialApp(home: Scaffold(body: ChatFab(onTap: () {}, asking: true))));
+    expect(find.text('?'), findsOneWidget);
+    expect(find.byIcon(Icons.chat_bubble_outline), findsNothing);
+    await t.pumpWidget(MaterialApp(home: Scaffold(body: ChatFab(onTap: () {}, asking: false))));
+    await t.pumpAndSettle();
+    expect(find.byIcon(Icons.chat_bubble_outline), findsOneWidget);
+    expect(find.text('?'), findsNothing);
+  });
+}
