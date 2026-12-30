@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:us_dashboard/ask_sheet.dart';
 import 'package:us_dashboard/fab.dart';
+import 'package:us_dashboard/ledger_model.dart';
+import 'package:us_dashboard/ledger_store.dart';
 import 'package:us_dashboard/realtime.dart';
 import 'package:us_dashboard/chat_page.dart';
 import 'package:us_dashboard/home_page.dart';
@@ -89,5 +91,24 @@ void main() {
     expect(sys, contains('盘前 715.65 (+0.46%)'));
     final sys0 = buildChatSystemPrompt(data: data, ed: null, watchlist: null);
     expect(sys0.contains('【实时行情】'), isFalse);
+  });
+
+  test('ledger 范围：标签「投资台账」，prompt 同时带整份报告+实时行情+台账，并让 AI 自行判断用哪些', () {
+    expect(ChatScope.byId('ledger').label, '投资台账');
+    final rt = RealtimeSnapshot(fetchedAt: DateTime(2026, 12, 30, 17, 42), quotes: parseCnbcQuotes(
+        r'{"FormattedQuoteResult":{"FormattedQuote":[{"symbol":"MU","name":"Micron","last":"712.35","change_pct":"-4.54%","last_time":"2026-12-29"}]}}'));
+    final ld = LedgerData(holdings: [
+      Holding(ticker: 'MU', lots: [Lot(id: 1, buyPrice: 700, quantity: 1, buyFee: 1.0)], pos: Pos()..qty = 1 ..buyAmount = 700),
+    ]);
+    final sys = buildChatSystemPrompt(data: data, ed: null, watchlist: null, scope: 'ledger', rt: rt, ledger: ld);
+    expect(sys, contains('「投资台账」页面点进来的'));
+    expect(sys, contains('请自己判断该引用哪些数据'));
+    expect(sys, contains('【实时行情】'));
+    expect(sys, contains('【用户投资台账】'));
+    expect(sys, contains('持股 1 股，成本价 700.00 USD'));
+    expect(sys, contains('【今日快照】')); // ledger 范围仍看到整份报告
+    // 普通板块仍带着旧的「不在本板块里」规则
+    final m1 = buildChatSystemPrompt(data: data, ed: null, watchlist: null, scope: 'm1');
+    expect(m1, contains('这不在本板块里'));
   });
 }

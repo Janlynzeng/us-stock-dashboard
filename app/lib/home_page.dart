@@ -417,6 +417,11 @@ class HomePageState extends State<HomePage> {
       return;
     }
     if (!mounted) return;
+    // 台账页没有板块菜单：点 AI 直接进「投资台账」问答
+    if (_showLedger) {
+      _pickScope('ledger');
+      return;
+    }
     // 在当前 FAB 本体上展开 / 收起（同一个按钮，点一下开、再点一下关）
     setState(() => _menuOpen = !_menuOpen);
   }
@@ -453,7 +458,7 @@ class HomePageState extends State<HomePage> {
             child: Stack(
               children: [
             if (_showLedger)
-              LedgerPage(onOpenChat: _openChat)
+              const LedgerPage()
             else
               Column(
           children: [
@@ -592,16 +597,16 @@ class HomePageState extends State<HomePage> {
                 child: _ChatMenu(open: _menuOpen, onPick: _pickScope),
               ),
             ),
-            if (!_showLedger)
+            // AI 按钮常驻（报告 / 台账共用同一个，切换时不重建 → 不闪）
             Positioned(
               right: 16,
               bottom: 16,
               child: ValueListenableBuilder<QuoteSel?>(
                 valueListenable: _sel,
                 builder: (_, sel, __) => ChatFab(
-                  onTap: sel == null ? _openChat : () => _openAsk(sel),
-                  open: _menuOpen,
-                  asking: sel != null,
+                  onTap: _showLedger ? _openChat : (sel == null ? _openChat : () => _openAsk(sel)),
+                  open: !_showLedger && _menuOpen,
+                  asking: !_showLedger && sel != null,
                 ),
               ),
             ),
