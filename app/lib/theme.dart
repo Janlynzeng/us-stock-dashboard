@@ -3,8 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 /// 原站 CSS 变量 1:1 搬过来
 class C {
-  static const bg = Color(0xFFFAF6F0);
-  static const bgSec = Color(0xFFF3EEE6);
+  static const bg = Color(0xFFFFFFFF); // 报纸白
+  static const bgSec = Color(0xFFF4F4F3);
   static const card = Color(0xFFFFFFFF);
   static const ink = Color(0xFF1A1A2E);
   static const inkSec = Color(0xFF5E5E6B);
@@ -14,12 +14,12 @@ class C {
   static const gold = Color(0xFFB8860B);
   static const up = Color(0xFFD02020);
   static const down = Color(0xFF00874C);
-  static const border = Color(0xFFE8E0D5);
-  static const borderDark = Color(0xFFD5CBBD);
+  static const border = Color(0xFFE4E4E2);
+  static const borderDark = Color(0xFFCFCFCB);
   static const tipBg = Color(0xFFFBF3E4);
   static const tipBorder = Color(0xFFE8D9B0);
   static const tipInk = Color(0xFF7A5A00);
-  static const macroBg = Color(0xFFFCF8EF);
+  static const macroBg = Color(0xFFFAFAF8);
   static const goldLight = Color(0xFFFFD700);
 }
 

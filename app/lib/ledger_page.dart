@@ -9,7 +9,7 @@ import 'ledger_model.dart';
 import 'ledger_store.dart';
 
 // ---- 旧 App（tailwind slate）配色 ----
-const lBg = Color(0xFFF1F5F9);
+const lBg = Color(0xFFFFFFFF); // 与报告页一致的报纸白
 const lCard = Colors.white;
 const lBorder = Color(0xFFE2E8F0);
 const lInk = Color(0xFF1E293B);
