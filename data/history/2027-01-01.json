@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T15:26:12+08:00",
+ "generatedAt": "2027-01-01T17:58:43+08:00",
  "marketDate": "2026-12-31",
  "indices": [
   {
@@ -73,9 +73,9 @@
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 49258.23,
-   "chg": -94.73,
-   "chgPct": -0.1919,
+   "value": 49422.26,
+   "chg": 69.3,
+   "chgPct": 0.14,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -170,7 +170,7 @@
    "heatPrev": 1.0,
    "tradeIndex": 100.0,
    "searchIndex": 100.0,
-   "newsIndex": 94.0,
+   "newsIndex": 95.0,
    "newsTitle": "Anthropic CEO：新的一年将安全列为最高优先，即使拖慢模型开发也在所不惜"
   },
   {
@@ -179,10 +179,10 @@
    "name": "英伟达",
    "price": 134.85,
    "chgPct": -1.33,
-   "heat": 84.0,
+   "heat": 83.0,
    "heatPrev": -1.0,
-   "tradeIndex": 84.0,
-   "searchIndex": 68.0,
+   "tradeIndex": 80.0,
+   "searchIndex": 69.0,
    "newsIndex": 100.0,
    "newsTitle": "一念天堂一念地狱？英伟达目标价相差逾167%，2027年AI交易上演“算力新王之争”"
   },
@@ -192,11 +192,11 @@
    "name": "美光科技",
    "price": 680.03,
    "chgPct": -2.61,
-   "heat": 51.0,
-   "heatPrev": 2.0,
-   "tradeIndex": 57.0,
+   "heat": 49.0,
+   "heatPrev": 1.0,
+   "tradeIndex": 53.0,
    "searchIndex": 53.0,
-   "newsIndex": 44.0,
+   "newsIndex": 43.0,
    "newsTitle": "同乘AI存储“过山车”，闪迪为何不及美光抗跌？"
   },
   {
@@ -209,7 +209,7 @@
    "heatPrev": -3.0,
    "tradeIndex": 51.0,
    "searchIndex": 31.0,
-   "newsIndex": 50.0,
+   "newsIndex": 51.0,
    "newsTitle": "SpaceX Grok 5发布，2.9万个智能体重建曼哈顿，科技投资人：Grok已跻身“AI四强”"
   },
   {
@@ -218,15 +218,15 @@
    "name": "特斯拉",
    "price": 389.99,
    "chgPct": 0.63,
-   "heat": 39.0,
+   "heat": 41.0,
    "heatPrev": 5.0,
    "tradeIndex": 30.0,
-   "searchIndex": 51.0,
-   "newsIndex": 36.0,
+   "searchIndex": 55.0,
+   "newsIndex": 38.0,
    "newsTitle": "特斯拉亮出第三代“擎天柱”，全自主踢球、抬沙发，网友：“真实得像在骗人”"
   }
  ],
- "hotAt": "2027-01-01T15:26:12+08:00",
+ "hotAt": "2027-01-01T17:58:43+08:00",
  "watchlist": [
   {
    "code": "AAPL",
@@ -378,6 +378,18 @@
    "source": "CNBC"
   },
   {
+   "title": "The strongest El Niño in decades is set to push up shipping and food prices in 2027",
+   "url": "https://www.cnbc.com/2027/01/01/el-nino-shipping-costs-food-prices-2027.html",
+   "ts": "Fri, 01 Jan 2027 05:01:01 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Will the Iran war end in 2027? Why experts see a prolonged standoff",
+   "url": "https://www.cnbc.com/2027/01/01/will-the-iran-war-end-in-2027.html",
+   "ts": "Fri, 01 Jan 2027 08:05:30 GMT",
+   "source": "CNBC"
+  },
+  {
    "title": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
    "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
    "ts": "Thu, 31 Dec 2026 17:03:21 GMT",
@@ -408,9 +420,15 @@
    "source": "CNBC"
   },
   {
-   "title": "Copper prices jump the most since July 2025 after Trump’s 15% tariff",
-   "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
-   "ts": "Thu, 31 Dec 2026 19:21:31 GMT",
+   "title": "Booming pharma stocks face a testing year of cheaper GLP-1s, cancer trials, and patent cliffs",
+   "url": "https://www.cnbc.com/2026/12/31/pharma-2027-obesity-drugs-cancer.html",
+   "ts": "Thu, 31 Dec 2026 06:00:01 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "China&apos;s stock market is headed for its worst year since 2022. Here’s what to expect in 2027",
+   "url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+   "ts": "Wed, 30 Dec 2026 04:51:27 GMT",
    "source": "CNBC"
   },
   {
@@ -426,33 +444,15 @@
    "source": "CNBC"
   },
   {
+   "title": "Copper prices jump the most since July 2025 after Trump’s 15% tariff",
+   "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+   "ts": "Thu, 31 Dec 2026 19:21:31 GMT",
+   "source": "CNBC"
+  },
+  {
    "title": "New Medicaid work requirements are about to go into effect. Many states are not ready",
    "url": "https://www.cnbc.com/2026/12/31/medicaid-work-requirements-eligibility.html",
    "ts": "Thu, 31 Dec 2026 16:20:58 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "Hassett says cyber risks have dropped even as NSA urges faster security upgrades",
-   "url": "https://www.cnbc.com/2026/12/31/-us-ai-post-quantum-cryptography-upgrade-guidance.html",
-   "ts": "Thu, 31 Dec 2026 17:37:44 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card",
-   "url": "https://www.cnbc.com/2026/12/31/2027-housing-market-forecast-mortgage-rates-home-prices-and-ai.html",
-   "ts": "Thu, 31 Dec 2026 18:06:35 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "Nike: Just buy it — for less, says Mike Khouw",
-   "url": "https://www.cnbc.com/2026/12/31/nike-just-buy-it-for-less-says-mike-khouw.html",
-   "ts": "Thu, 31 Dec 2026 13:28:05 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "Google says the Gemini hack was material. It hasn’t said why",
-   "url": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
-   "ts": "Wed, 30 Dec 2026 18:24:15 GMT",
    "source": "CNBC"
   },
   {
@@ -504,6 +504,66 @@
    "source": "CNBC Markets"
   },
   {
+   "title": "以太坊研究员预警：5亿美元加密隐私池面临密码学攻击风险",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhctha4188659.shtml",
+   "ts": 1798797461,
+   "source": "新浪财经"
+  },
+  {
+   "title": "数十年最强厄尔尼诺或将推高2027年航运与食品价格",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcthh0368491.shtml",
+   "ts": 1798794693,
+   "source": "新浪财经"
+  },
+  {
+   "title": "印巴交换囚犯与核设施清单",
+   "url": "https://finance.sina.com.cn/world/2027-01-01/doc-inkhcnym5524719.shtml",
+   "ts": 1798791168,
+   "source": "新浪财经"
+  },
+  {
+   "title": "2027年趋势一览 AI、能源、消费、汽车、私募有这些标的值得关注",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnym5518439.shtml",
+   "ts": 1798790531,
+   "source": "新浪财经"
+  },
+  {
+   "title": "澳大利亚经济步履蹒跚，衰退担忧加剧",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyk0460086.shtml",
+   "ts": 1798790192,
+   "source": "新浪财经"
+  },
+  {
+   "title": "印度央行强化网络安全举措，保护国内银行",
+   "url": "https://finance.sina.com.cn/world/2027-01-01/doc-inkhcnye4252098.shtml",
+   "ts": 1798790048,
+   "source": "新浪财经"
+  },
+  {
+   "title": "土耳其提高券商、资管机构资本要求",
+   "url": "https://finance.sina.com.cn/world/2027-01-01/doc-inkhcnyk0458068.shtml",
+   "ts": 1798789951,
+   "source": "新浪财经"
+  },
+  {
+   "title": "SemiAnalysis专家预测：2027年Anthropic的估值有望轻松达到4.75万亿美元",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnye4249487.shtml",
+   "ts": 1798789778,
+   "source": "新浪财经"
+  },
+  {
+   "title": "PC内存价格连涨八个月后停止上涨",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnym5503832.shtml",
+   "ts": 1798789127,
+   "source": "新浪财经"
+  },
+  {
+   "title": "大雪、强风扰乱日本航空与铁路出行",
+   "url": "https://finance.sina.com.cn/world/2027-01-01/doc-inkhcnye4238130.shtml",
+   "ts": 1798788762,
+   "source": "新浪财经"
+  },
+  {
    "title": "莫德纳赢得关键专利诉讼，有望免除13亿美元赔偿，美银维持中性评级",
    "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnye4230510.shtml",
    "ts": 1798788030,
@@ -525,66 +585,6 @@
    "title": "罕见四连阴却逆势收红！标普500指数2026年全年收涨6.14% 创历史独特纪录",
    "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnym5487732.shtml",
    "ts": 1798787527,
-   "source": "新浪财经"
-  },
-  {
-   "title": "美国30年期固定抵押贷款平均利率升至六周新高",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyk0431527.shtml",
-   "ts": 1798787395,
-   "source": "新浪财经"
-  },
-  {
-   "title": "道达尔向与阿达尼合资的可再生能源企业追加注资约1.66亿美元",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnye4223856.shtml",
-   "ts": 1798787286,
-   "source": "新浪财经"
-  },
-  {
-   "title": "亚马逊卫星互联网商业化遇阻，新年首次发射仍需借助竞争对手SpaceX",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyk0425743.shtml",
-   "ts": 1798786704,
-   "source": "新浪财经"
-  },
-  {
-   "title": "AI芯片狂潮引爆出口奇迹！韩国12月出口同比暴增103.3%，创53年来最强年度表现",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyf9844747.shtml",
-   "ts": 1798786651,
-   "source": "新浪财经"
-  },
-  {
-   "title": "SpaceX发布Grok 5，马斯克称其“未受削弱”，暗讽Anthropic",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnym5480229.shtml",
-   "ts": 1798786627,
-   "source": "新浪财经"
-  },
-  {
-   "title": "韩国12月芯片出口暴增258.5%创历史新高",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnye4218405.shtml",
-   "ts": 1798786597,
-   "source": "新浪财经"
-  },
-  {
-   "title": "从领涨美股到拖累大盘，2026年科技七巨头集体失色",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnye4217894.shtml",
-   "ts": 1798786522,
-   "source": "新浪财经"
-  },
-  {
-   "title": "瑞士银行从业者过剩：金融业失业率创历史新高",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyk0424365.shtml",
-   "ts": 1798786484,
-   "source": "新浪财经"
-  },
-  {
-   "title": "美国今起正式对进口精炼铜加征15%关税！2028年将翻倍至30%，全球铜市供应链剧震",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyf9842836.shtml",
-   "ts": 1798786363,
-   "source": "新浪财经"
-  },
-  {
-   "title": "全球主权财富基金大调仓！削减对美投资至1070亿美元 对华投资翻四倍猛攻AI",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyk0422104.shtml",
-   "ts": 1798786243,
    "source": "新浪财经"
   }
  ],
