@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T17:58:43+08:00",
+ "generatedAt": "2027-01-02T10:48:37+08:00",
  "marketDate": "2026-12-31",
  "indices": [
   {
@@ -43,7 +43,7 @@
   "prev": null
  },
  "cryptoFng": {
-  "value": 19,
+  "value": 12,
   "label": "Extreme Fear",
   "prev": 19
  },
@@ -73,9 +73,9 @@
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 49422.26,
-   "chg": 69.3,
-   "chgPct": 0.14,
+   "value": 47278.28,
+   "chg": -543.29,
+   "chgPct": -1.1361,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -162,42 +162,42 @@
  "hot": [
   {
    "rank": 1,
-   "code": "ANT",
-   "name": "Anthropic",
-   "price": 144.7,
-   "chgPct": -5.65,
-   "heat": 98.0,
-   "heatPrev": 1.0,
-   "tradeIndex": 100.0,
-   "searchIndex": 100.0,
-   "newsIndex": 95.0,
-   "newsTitle": "Anthropic CEO：新的一年将安全列为最高优先，即使拖慢模型开发也在所不惜"
-  },
-  {
-   "rank": 2,
    "code": "NVDA",
    "name": "英伟达",
    "price": 134.85,
    "chgPct": -1.33,
-   "heat": 83.0,
-   "heatPrev": -1.0,
-   "tradeIndex": 80.0,
-   "searchIndex": 69.0,
+   "heat": 91.0,
+   "heatPrev": 1.0,
+   "tradeIndex": 96.0,
+   "searchIndex": 76.0,
    "newsIndex": 100.0,
-   "newsTitle": "一念天堂一念地狱？英伟达目标价相差逾167%，2027年AI交易上演“算力新王之争”"
+   "newsTitle": "英伟达创2022年以来最差年度表现，2027年能靠什么翻身？"
+  },
+  {
+   "rank": 2,
+   "code": "ANT",
+   "name": "Anthropic",
+   "price": 144.7,
+   "chgPct": -5.65,
+   "heat": 77.0,
+   "heatPrev": -1.0,
+   "tradeIndex": 65.0,
+   "searchIndex": 100.0,
+   "newsIndex": 66.0,
+   "newsTitle": "Anthropic CEO：新的一年将安全列为最高优先，即使拖慢模型开发也在所不惜"
   },
   {
    "rank": 3,
-   "code": "MU",
-   "name": "美光科技",
-   "price": 680.03,
-   "chgPct": -2.61,
-   "heat": 49.0,
+   "code": "TSLA",
+   "name": "特斯拉",
+   "price": 389.99,
+   "chgPct": 0.63,
+   "heat": 63.0,
    "heatPrev": 1.0,
-   "tradeIndex": 53.0,
-   "searchIndex": 53.0,
-   "newsIndex": 43.0,
-   "newsTitle": "同乘AI存储“过山车”，闪迪为何不及美光抗跌？"
+   "tradeIndex": 26.0,
+   "searchIndex": 74.0,
+   "newsIndex": 87.0,
+   "newsTitle": "特斯拉亮出第三代“擎天柱”，全自主踢球、抬沙发，网友：“真实得像在骗人”"
   },
   {
    "rank": 4,
@@ -205,28 +205,28 @@
    "name": "SpaceX",
    "price": 152.34,
    "chgPct": 0.89,
-   "heat": 44.0,
-   "heatPrev": -3.0,
-   "tradeIndex": 51.0,
-   "searchIndex": 31.0,
-   "newsIndex": 51.0,
+   "heat": 57.0,
+   "heatPrev": -1.0,
+   "tradeIndex": 39.0,
+   "searchIndex": 47.0,
+   "newsIndex": 86.0,
    "newsTitle": "SpaceX Grok 5发布，2.9万个智能体重建曼哈顿，科技投资人：Grok已跻身“AI四强”"
   },
   {
    "rank": 5,
-   "code": "TSLA",
-   "name": "特斯拉",
-   "price": 389.99,
-   "chgPct": 0.63,
-   "heat": 41.0,
-   "heatPrev": 5.0,
-   "tradeIndex": 30.0,
+   "code": "MU",
+   "name": "美光科技",
+   "price": 680.03,
+   "chgPct": -2.61,
+   "heat": 35.0,
+   "heatPrev": -1.0,
+   "tradeIndex": 18.0,
    "searchIndex": 55.0,
-   "newsIndex": 38.0,
-   "newsTitle": "特斯拉亮出第三代“擎天柱”，全自主踢球、抬沙发，网友：“真实得像在骗人”"
+   "newsIndex": 31.0,
+   "newsTitle": "韩国12月存储芯片出口狂飙324%，“周期见顶”笼罩下的存储股反弹在望？"
   }
  ],
- "hotAt": "2027-01-01T17:58:43+08:00",
+ "hotAt": "2027-01-02T10:48:37+08:00",
  "watchlist": [
   {
    "code": "AAPL",
@@ -331,19 +331,6 @@
  ],
  "calendar": [
   {
-   "date": "2027-01-01",
-   "md": "1/1",
-   "weekday": "周五",
-   "tz": "美东",
-   "us": "美东 1/1（周五）全天休市",
-   "hk": "香港 1/1 22:30 – 1/2 05:00 无美股交易",
-   "usChip": "美东 1/1 全天休市",
-   "hkChip": "香港 1/1 22:30 – 1/2 05:00 无美股交易",
-   "title": "元旦休市",
-   "desc": "美股全天休市，无交易。",
-   "source": "NYSE 假日表"
-  },
-  {
    "date": "2027-01-27",
    "md": "1/27",
    "weekday": "周三",
@@ -372,9 +359,15 @@
  ],
  "news": [
   {
-   "title": "Trump hikes Canada auto tariffs to 35%",
-   "url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
-   "ts": "Thu, 31 Dec 2026 23:22:08 GMT",
+   "title": "Trump says the U.S. has launched airstrikes against Iran",
+   "url": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html",
+   "ts": "Sat, 02 Jan 2027 01:47:44 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York&apos;s RAISE Act, which goes into effect Jan. 1",
+   "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+   "ts": "Fri, 01 Jan 2027 17:22:10 GMT",
    "source": "CNBC"
   },
   {
@@ -384,9 +377,9 @@
    "source": "CNBC"
   },
   {
-   "title": "Will the Iran war end in 2027? Why experts see a prolonged standoff",
-   "url": "https://www.cnbc.com/2027/01/01/will-the-iran-war-end-in-2027.html",
-   "ts": "Fri, 01 Jan 2027 08:05:30 GMT",
+   "title": "Trump hikes Canada auto tariffs to 35%",
+   "url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+   "ts": "Thu, 31 Dec 2026 23:22:08 GMT",
    "source": "CNBC"
   },
   {
@@ -396,9 +389,15 @@
    "source": "CNBC"
   },
   {
-   "title": "FAA strikes deal for potential stake in AI firm Air Space Intelligence",
-   "url": "https://www.cnbc.com/2026/12/31/faa-air-space-intelligence-deal-equity-stake.html",
-   "ts": "Thu, 31 Dec 2026 21:18:13 GMT",
+   "title": "Booming pharma stocks face a testing year of cheaper GLP-1s, cancer trials, and patent cliffs",
+   "url": "https://www.cnbc.com/2026/12/31/pharma-2027-obesity-drugs-cancer.html",
+   "ts": "Thu, 31 Dec 2026 06:00:01 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "China&apos;s stock market is headed for its worst year since 2022. Here’s what to expect in 2027",
+   "url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+   "ts": "Wed, 30 Dec 2026 04:51:27 GMT",
    "source": "CNBC"
   },
   {
@@ -420,18 +419,6 @@
    "source": "CNBC"
   },
   {
-   "title": "Booming pharma stocks face a testing year of cheaper GLP-1s, cancer trials, and patent cliffs",
-   "url": "https://www.cnbc.com/2026/12/31/pharma-2027-obesity-drugs-cancer.html",
-   "ts": "Thu, 31 Dec 2026 06:00:01 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "China&apos;s stock market is headed for its worst year since 2022. Here’s what to expect in 2027",
-   "url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
-   "ts": "Wed, 30 Dec 2026 04:51:27 GMT",
-   "source": "CNBC"
-  },
-  {
    "title": "This tiny Asian country is set to be the first to fly tourists in air taxis",
    "url": "https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html",
    "ts": "Wed, 30 Dec 2026 23:13:14 GMT",
@@ -450,9 +437,9 @@
    "source": "CNBC"
   },
   {
-   "title": "New Medicaid work requirements are about to go into effect. Many states are not ready",
-   "url": "https://www.cnbc.com/2026/12/31/medicaid-work-requirements-eligibility.html",
-   "ts": "Thu, 31 Dec 2026 16:20:58 GMT",
+   "title": "Our top and bottom 3 stocks this year — and what the laggards need to get back on track",
+   "url": "https://www.cnbc.com/investingclub/2026/12/31/our-top-and-bottom-3-stocks-this-year-and-what-the-laggards-need-to-get-back-on-track.html",
+   "ts": "Thu, 31 Dec 2026 19:29:07 GMT",
    "source": "CNBC"
   },
   {
@@ -504,87 +491,87 @@
    "source": "CNBC Markets"
   },
   {
-   "title": "以太坊研究员预警：5亿美元加密隐私池面临密码学攻击风险",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhctha4188659.shtml",
-   "ts": 1798797461,
+   "title": "“火力两倍于‘史诗怒火’”！特朗普：对伊军事行动远未结束",
+   "url": "https://finance.sina.com.cn/stock/2027-01-02/doc-inkhfmrr0719027.shtml",
+   "ts": 1798857887,
    "source": "新浪财经"
   },
   {
-   "title": "数十年最强厄尔尼诺或将推高2027年航运与食品价格",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcthh0368491.shtml",
-   "ts": 1798794693,
+   "title": "国际油价暗盘飙升8%，伊朗对中东美军基地发动大规模无人机打击，向以色列发射约30枚导弹",
+   "url": "https://finance.sina.com.cn/stock/2027-01-02/doc-inkhfmrp4864436.shtml",
+   "ts": 1798856772,
    "source": "新浪财经"
   },
   {
-   "title": "印巴交换囚犯与核设施清单",
-   "url": "https://finance.sina.com.cn/world/2027-01-01/doc-inkhcnym5524719.shtml",
-   "ts": 1798791168,
+   "title": "以官员称以方正在评估伊朗最高领袖是否在袭击中死亡",
+   "url": "https://finance.sina.com.cn/stock/2027-01-02/doc-inkhffip9932316.shtml",
+   "ts": 1798855968,
    "source": "新浪财经"
   },
   {
-   "title": "2027年趋势一览 AI、能源、消费、汽车、私募有这些标的值得关注",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnym5518439.shtml",
-   "ts": 1798790531,
+   "title": "利空突袭！英伟达、英特尔、SK海力士、闪迪，直线跳水！美军使用GBU-43炸弹，伊朗果断回击",
+   "url": "https://finance.sina.com.cn/stock/2027-01-02/doc-inkhffir4980898.shtml",
+   "ts": 1798855290,
    "source": "新浪财经"
   },
   {
-   "title": "澳大利亚经济步履蹒跚，衰退担忧加剧",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyk0460086.shtml",
-   "ts": 1798790192,
+   "title": "以媒：美军打击伊朗镐山",
+   "url": "https://finance.sina.com.cn/world/2027-01-02/doc-inkhffim9339098.shtml",
+   "ts": 1798854810,
    "source": "新浪财经"
   },
   {
-   "title": "印度央行强化网络安全举措，保护国内银行",
-   "url": "https://finance.sina.com.cn/world/2027-01-01/doc-inkhcnye4252098.shtml",
-   "ts": 1798790048,
+   "title": "美国候任众议长呼吁暂停先进AI模型开发，五大科技巨头下月将罕见同时出席众议院听证会",
+   "url": "https://finance.sina.com.cn/world/2027-01-02/doc-inkhffir4971845.shtml",
+   "ts": 1798854413,
    "source": "新浪财经"
   },
   {
-   "title": "土耳其提高券商、资管机构资本要求",
-   "url": "https://finance.sina.com.cn/world/2027-01-01/doc-inkhcnyk0458068.shtml",
-   "ts": 1798789951,
+   "title": "10连跌停！昔日“步行街之王”，锁定退市",
+   "url": "https://finance.sina.com.cn/stock/relnews/cn/2027-01-02/doc-inkhffim9329475.shtml",
+   "ts": 1798853293,
    "source": "新浪财经"
   },
   {
-   "title": "SemiAnalysis专家预测：2027年Anthropic的估值有望轻松达到4.75万亿美元",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnye4249487.shtml",
-   "ts": 1798789778,
+   "title": "美国民主党称将设法阻止特朗普升级对伊战争 议员拟提弹劾案",
+   "url": "https://finance.sina.com.cn/world/2027-01-02/doc-inkhffim9323617.shtml",
+   "ts": 1798853245,
    "source": "新浪财经"
   },
   {
-   "title": "PC内存价格连涨八个月后停止上涨",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnym5503832.shtml",
-   "ts": 1798789127,
+   "title": "美媒称美军对伊朗使用“炸弹之母”",
+   "url": "https://finance.sina.com.cn/world/2027-01-02/doc-inkhffip9902928.shtml",
+   "ts": 1798853066,
    "source": "新浪财经"
   },
   {
-   "title": "大雪、强风扰乱日本航空与铁路出行",
-   "url": "https://finance.sina.com.cn/world/2027-01-01/doc-inkhcnye4238130.shtml",
-   "ts": 1798788762,
+   "title": "私自上传用户未提交代码？OpenAI回应",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-02/doc-inkhffip9890213.shtml",
+   "ts": 1798851803,
    "source": "新浪财经"
   },
   {
-   "title": "莫德纳赢得关键专利诉讼，有望免除13亿美元赔偿，美银维持中性评级",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnye4230510.shtml",
-   "ts": 1798788030,
+   "title": "688100披露：中标9个项目",
+   "url": "https://finance.sina.com.cn/stock/zqgd/2027-01-02/doc-inkhffir4946511.shtml",
+   "ts": 1798851271,
    "source": "新浪财经"
   },
   {
-   "title": "SK集团会长崔泰源瞄准AI模型与代币经济",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnym5491196.shtml",
-   "ts": 1798787904,
+   "title": "A股业绩利好，最高预增340%",
+   "url": "https://finance.sina.com.cn/stock/2027-01-02/doc-inkhffip9886283.shtml",
+   "ts": 1798851199,
    "source": "新浪财经"
   },
   {
-   "title": "阿曼苏哈尔港外一艘油轮遭不明抛射物击中发生爆炸，海湾航运警报再响",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnym5488677.shtml",
-   "ts": 1798787613,
+   "title": "以军总参谋长下令大规模增兵应对潜在多战线局势",
+   "url": "https://finance.sina.com.cn/world/2027-01-02/doc-inkhffit0783301.shtml",
+   "ts": 1798850511,
    "source": "新浪财经"
   },
   {
-   "title": "罕见四连阴却逆势收红！标普500指数2026年全年收涨6.14% 创历史独特纪录",
-   "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnym5487732.shtml",
-   "ts": 1798787527,
+   "title": "美国国会民主党领袖称将动用一切宪法工具制约特朗普",
+   "url": "https://finance.sina.com.cn/world/2027-01-02/doc-inkhffit0765340.shtml",
+   "ts": 1798848838,
    "source": "新浪财经"
   }
  ],
