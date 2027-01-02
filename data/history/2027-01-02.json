@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T14:55:16+08:00",
+ "generatedAt": "2027-01-02T17:26:09+08:00",
  "marketDate": "2026-12-31",
  "indices": [
   {
@@ -73,9 +73,9 @@
    "name": "Gold COMEX (Feb'27)"
   },
   "btc": {
-   "value": 46912.93,
-   "chg": -908.64,
-   "chgPct": -1.9001,
+   "value": 46903.83,
+   "chg": -917.74,
+   "chgPct": -1.9191,
    "decimals": 0,
    "name": "Bitcoin/US Dollar FX Spot Rate"
   },
@@ -179,11 +179,11 @@
    "name": "Anthropic",
    "price": 144.7,
    "chgPct": -5.65,
-   "heat": 52.0,
+   "heat": 49.0,
    "heatPrev": -1.0,
    "tradeIndex": 0.0,
-   "searchIndex": 93.0,
-   "newsIndex": 62.0,
+   "searchIndex": 88.0,
+   "newsIndex": 58.0,
    "newsTitle": "Anthropic CEO：新的一年将安全列为最高优先，即使拖慢模型开发也在所不惜"
   },
   {
@@ -192,41 +192,41 @@
    "name": "特斯拉",
    "price": 389.99,
    "chgPct": 0.63,
-   "heat": 46.0,
-   "heatPrev": 1.0,
+   "heat": 39.0,
+   "heatPrev": 0.0,
    "tradeIndex": 0.0,
-   "searchIndex": 64.0,
-   "newsIndex": 74.0,
+   "searchIndex": 49.0,
+   "newsIndex": 68.0,
    "newsTitle": "特斯拉亮出第三代“擎天柱”，全自主踢球、抬沙发，网友：“真实得像在骗人”"
   },
   {
    "rank": 4,
-   "code": "AVGO",
-   "name": "博通",
-   "price": 386.85,
-   "chgPct": -1.74,
-   "heat": 45.0,
-   "heatPrev": 12.0,
-   "tradeIndex": 99.0,
-   "searchIndex": 28.0,
-   "newsIndex": 9.0,
-   "newsTitle": "博通，急了！"
-  },
-  {
-   "rank": 5,
    "code": "SPCX",
    "name": "SpaceX",
    "price": 152.34,
    "chgPct": 0.89,
-   "heat": 41.0,
+   "heat": 37.0,
    "heatPrev": -2.0,
    "tradeIndex": 0.0,
-   "searchIndex": 50.0,
-   "newsIndex": 72.0,
+   "searchIndex": 47.0,
+   "newsIndex": 66.0,
    "newsTitle": "SpaceX Grok 5发布，2.9万个智能体重建曼哈顿，科技投资人：Grok已跻身“AI四强”"
+  },
+  {
+   "rank": 5,
+   "code": "YMAX",
+   "name": "YIELDMAX UNIVERSE FUND OF OPTION INCOME ETFS",
+   "price": 6.11,
+   "chgPct": 0.0,
+   "heat": 33.0,
+   "heatPrev": 537.0,
+   "tradeIndex": 99.0,
+   "searchIndex": 1.0,
+   "newsIndex": 0.0,
+   "newsTitle": null
   }
  ],
- "hotAt": "2027-01-02T14:55:16+08:00",
+ "hotAt": "2027-01-02T17:26:09+08:00",
  "watchlist": [
   {
    "code": "AAPL",
@@ -359,9 +359,15 @@
  ],
  "news": [
   {
-   "title": "Trump says the U.S. has launched airstrikes against Iran",
+   "title": "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
    "url": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html",
-   "ts": "Sat, 02 Jan 2027 01:47:44 GMT",
+   "ts": "Sat, 02 Jan 2027 08:16:55 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "Flights across the Middle East disrupted after U.S. and Israel resume Iran strikes",
+   "url": "https://www.cnbc.com/2027/01/02/middle-east-flights-disrupted-as-us-and-israel-resume-iran-strikes-.html",
+   "ts": "Sat, 02 Jan 2027 08:56:20 GMT",
    "source": "CNBC"
   },
   {
@@ -383,12 +389,6 @@
    "source": "CNBC"
   },
   {
-   "title": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
-   "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
-   "ts": "Thu, 31 Dec 2026 17:03:21 GMT",
-   "source": "CNBC"
-  },
-  {
    "title": "Booming pharma stocks face a testing year of cheaper GLP-1s, cancer trials, and patent cliffs",
    "url": "https://www.cnbc.com/2026/12/31/pharma-2027-obesity-drugs-cancer.html",
    "ts": "Thu, 31 Dec 2026 06:00:01 GMT",
@@ -398,6 +398,12 @@
    "title": "China&apos;s stock market is headed for its worst year since 2022. Here’s what to expect in 2027",
    "url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
    "ts": "Wed, 30 Dec 2026 04:51:27 GMT",
+   "source": "CNBC"
+  },
+  {
+   "title": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
+   "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
+   "ts": "Thu, 31 Dec 2026 17:03:21 GMT",
    "source": "CNBC"
   },
   {
@@ -428,12 +434,6 @@
    "title": "Your boss can put $5,400 toward your student loans in 2027. Here&apos;s what to know",
    "url": "https://www.cnbc.com/2026/12/31/employer-student-loan-repayment-benefits-2027.html",
    "ts": "Thu, 31 Dec 2026 15:23:57 GMT",
-   "source": "CNBC"
-  },
-  {
-   "title": "Copper prices jump the most since July 2025 after Trump’s 15% tariff",
-   "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
-   "ts": "Thu, 31 Dec 2026 19:21:31 GMT",
    "source": "CNBC"
   },
   {
@@ -489,6 +489,24 @@
    "url": "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html",
    "ts": "Thu, 17 Dec 2026 08:56:23 GMT",
    "source": "CNBC Markets"
+  },
+  {
+   "title": "外交部发言人就美国、以色列再次打击伊朗答记者问",
+   "url": "https://finance.sina.com.cn/china/2027-01-02/doc-inkhfwfc9167398.shtml",
+   "ts": 1798880739,
+   "source": "新浪财经"
+  },
+  {
+   "title": "外交部回应美以再次打击伊朗：立即停止军事行动 避免局面恶化",
+   "url": "https://finance.sina.com.cn/china/2027-01-02/doc-inkhhapc9622073.shtml",
+   "ts": 1798880700,
+   "source": "新浪财经"
+  },
+  {
+   "title": "2027年生猪供给有望收缩，猪价何时回升？",
+   "url": "https://finance.sina.com.cn/jjxw/2027-01-02/doc-inkhfwfi4773210.shtml",
+   "ts": 1798877340,
+   "source": "新浪财经"
   },
   {
    "title": "西安国资，开始向太空“撒钱”",
@@ -554,24 +572,6 @@
    "title": "“火力两倍于‘史诗怒火’”！特朗普：对伊军事行动远未结束",
    "url": "https://finance.sina.com.cn/stock/2027-01-02/doc-inkhfmrr0719027.shtml",
    "ts": 1798857887,
-   "source": "新浪财经"
-  },
-  {
-   "title": "国际油价暗盘飙升8%，伊朗对中东美军基地发动大规模无人机打击，向以色列发射约30枚导弹",
-   "url": "https://finance.sina.com.cn/stock/2027-01-02/doc-inkhfmrp4864436.shtml",
-   "ts": 1798856772,
-   "source": "新浪财经"
-  },
-  {
-   "title": "以官员称以方正在评估伊朗最高领袖是否在袭击中死亡",
-   "url": "https://finance.sina.com.cn/stock/2027-01-02/doc-inkhffip9932316.shtml",
-   "ts": 1798855968,
-   "source": "新浪财经"
-  },
-  {
-   "title": "利空突袭！英伟达、英特尔、SK海力士、闪迪，直线跳水！美军使用GBU-43炸弹，伊朗果断回击",
-   "url": "https://finance.sina.com.cn/stock/2027-01-02/doc-inkhffir4980898.shtml",
-   "ts": 1798855290,
    "source": "新浪财经"
   }
  ],
